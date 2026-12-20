@@ -29,13 +29,13 @@ public class RecallDeviceDestruction extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float radius = getEffectRadius(Global.getSector().getPlayerPerson(), selectedVariant.getHullSize());
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RecallDeviceDestruction")).params(getSystemName(), (int) radius);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.RecallDeviceDestruction")).params(getSystemName(), (int) radius);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.RecallDeviceDestructionPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.RecallDeviceDestructionPost"), 0f);
     }
 
     @Override

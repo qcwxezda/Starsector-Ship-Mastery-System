@@ -19,7 +19,7 @@ public class DEMBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.DEMBoost"));
+        return MasteryDescription.init(Utils.getString("descriptions.DEMBoost"));
     }
 
     @Override
@@ -27,7 +27,7 @@ public class DEMBoost extends BaseMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Utils.getString("sms_descriptions.DEMBoostPost"),
+                Utils.getString("descriptions.DEMBoostPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asFloatOneDecimal(1f / getRegenRate(selectedVariant, WeaponAPI.WeaponSize.SMALL)),

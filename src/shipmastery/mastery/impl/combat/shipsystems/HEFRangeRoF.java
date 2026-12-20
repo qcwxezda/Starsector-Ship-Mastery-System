@@ -13,13 +13,13 @@ public class HEFRangeRoF extends ShipSystemEffect {
     static final float[] FLUX_PER_SECOND = new float[] {100f, 200f, 300f, 400f};
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFRangeRoF")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.HEFRangeRoF")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.HEFRangeRoFPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.HEFRangeRoFPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.asInt(FLUX_PER_SECOND[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }
 
@@ -63,8 +63,8 @@ public class HEFRangeRoF extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/high_energy_focus.png",
-                    Utils.getString("sms_descriptions.HEFRangeRoFTitle"),
-                    String.format(Utils.getString("sms_descriptions.HEFRangeRoFDesc1"), Utils.asPercentNoDecimal(effectLevel)),
+                    Utils.getString("descriptions.HEFRangeRoFTitle"),
+                    String.format(Utils.getString("descriptions.HEFRangeRoFDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                     false);
         }
     }

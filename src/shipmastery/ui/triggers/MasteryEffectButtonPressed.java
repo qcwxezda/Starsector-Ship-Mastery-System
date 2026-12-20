@@ -48,7 +48,7 @@ public class MasteryEffectButtonPressed extends ActionListener {
                     if (!MasteryUtils.canDisable(effect)) {
                         button.setChecked(false);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                                Utils.getString("sms_misc.effectCantBeDeactivated"),
+                                Utils.getString("misc.effectCantBeDeactivated"),
                                 Misc.getNegativeHighlightColor());
                         Global.getSoundPlayer().playUISound("ui_button_disabled_pressed", 1f, 1f);
                         return;
@@ -62,7 +62,7 @@ public class MasteryEffectButtonPressed extends ActionListener {
 
             if (!canDeactivate) {
                 Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                        Utils.getString("sms_misc.effectCantBeDeactivatedWarning"),
+                        Utils.getString("misc.effectCantBeDeactivatedWarning"),
                         Misc.getNegativeHighlightColor());
             }
         }
@@ -70,7 +70,7 @@ public class MasteryEffectButtonPressed extends ActionListener {
             if (Objects.equals(optionId, activeMasteries.get(level))  && !canDeactivate) {
                 button.setChecked(true);
                 Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                        Utils.getString("sms_misc.effectCantBeDeactivated"),
+                        Utils.getString("misc.effectCantBeDeactivated"),
                         Misc.getNegativeHighlightColor());
                 Global.getSoundPlayer().playUISound("ui_button_disabled_pressed", 1f, 1f);
             }

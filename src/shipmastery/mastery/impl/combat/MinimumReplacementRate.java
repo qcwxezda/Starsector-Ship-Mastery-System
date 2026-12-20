@@ -22,7 +22,7 @@ public class MinimumReplacementRate extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.MinimumReplacementRate"))
+        return MasteryDescription.init(Utils.getString("descriptions.MinimumReplacementRate"))
                                  .colors(Misc.getTextColor(),Settings.POSITIVE_HIGHLIGHT_COLOR)
                                  .params(Utils.asPercent(0), Utils.asPercent(BASE_REPLACEMENT_RATE_MIN + getStrength(selectedVariant)));
     }
@@ -30,7 +30,7 @@ public class MinimumReplacementRate extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.MinimumReplacementRatePost"), 0f, Misc.getTextColor(), Utils.asPercent(BASE_REPLACEMENT_RATE_MIN));
+        tooltip.addPara(Utils.getString("descriptions.MinimumReplacementRatePost"), 0f, Misc.getTextColor(), Utils.asPercent(BASE_REPLACEMENT_RATE_MIN));
     }
 
     @Override

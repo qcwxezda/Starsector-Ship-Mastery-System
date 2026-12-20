@@ -15,7 +15,7 @@ import shipmastery.util.Utils;
 public class ConvertedHangarNoPenalty extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedHangarNoPenalty")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ConvertedHangarNoPenalty")).params(
                 Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName());
     }
 

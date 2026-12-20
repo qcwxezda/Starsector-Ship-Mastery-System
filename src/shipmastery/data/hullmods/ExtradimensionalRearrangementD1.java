@@ -24,7 +24,7 @@ public class ExtradimensionalRearrangementD1 extends BaseHullMod {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
         tooltip.addPara(
-                Utils.getString("sms_hullmods.rearrangementD1Effect"),
+                Utils.getString("hullmods.rearrangementD1Effect"),
                 8f,
                 Settings.NEGATIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(getStrength(ship == null ? null : ship.getMutableStats())));

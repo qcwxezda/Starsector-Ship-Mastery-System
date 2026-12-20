@@ -24,13 +24,13 @@ public class BurnDriveImpulse extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BurnDriveImpulse")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BurnDriveImpulse")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.BurnDriveImpulsePost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.BurnDriveImpulsePost"), 0f);
     }
 
     @Override

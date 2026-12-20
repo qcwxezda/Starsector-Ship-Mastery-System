@@ -21,7 +21,7 @@ import java.util.List;
 public class FasterActiveFlares extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FasterActiveFlares")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FasterActiveFlares")).params(
                 Utils.asPercentNoDecimal(getStrength(selectedVariant)));
     }
 

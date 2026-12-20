@@ -19,7 +19,7 @@ public class PlasmaBurnEngineRepair extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PlasmaBurnEngineRepair")).params(getSystemName(),
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.PlasmaBurnEngineRepair")).params(getSystemName(),
                                                                                                            Utils.asFloatOneDecimal(2f * getStrengthForPlayer()));
     }
 
@@ -27,7 +27,7 @@ public class PlasmaBurnEngineRepair extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        tooltip.addPara(Utils.getString("sms_descriptions.PlasmaBurnEngineRepairPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(strength), Utils.asPercent(strength));
+        tooltip.addPara(Utils.getString("descriptions.PlasmaBurnEngineRepairPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(strength), Utils.asPercent(strength));
     }
 
     @Override
@@ -74,8 +74,8 @@ public class PlasmaBurnEngineRepair extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     getSystemSpec().getIconSpriteName(),
-                    Utils.getString("sms_descriptions.PlasmaBurnEngineRepairTitle"),
-                    String.format(Utils.getString("sms_descriptions.PlasmaBurnEngineRepairDesc1"), Utils.asFloatOneDecimal(repairSpeedMult)),
+                    Utils.getString("descriptions.PlasmaBurnEngineRepairTitle"),
+                    String.format(Utils.getString("descriptions.PlasmaBurnEngineRepairDesc1"), Utils.asFloatOneDecimal(repairSpeedMult)),
                     false);
         }
 
@@ -88,14 +88,14 @@ public class PlasmaBurnEngineRepair extends ShipSystemEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id,
                         getSystemSpec().getIconSpriteName(),
-                        Utils.getString("sms_descriptions.PlasmaBurnEngineRepairTitle"),
-                        String.format(Utils.getString("sms_descriptions.PlasmaBurnEngineRepairDesc1"), Utils.asFloatOneDecimal(repairSpeedMult)),
+                        Utils.getString("descriptions.PlasmaBurnEngineRepairTitle"),
+                        String.format(Utils.getString("descriptions.PlasmaBurnEngineRepairDesc1"), Utils.asFloatOneDecimal(repairSpeedMult)),
                         false);
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "2",
                         getSystemSpec().getIconSpriteName(),
-                        Utils.getString("sms_descriptions.PlasmaBurnEngineRepairTitle"),
-                        String.format(Utils.getString("sms_descriptions.PlasmaBurnEngineRepairDesc2"), Utils.asPercentNoDecimal(turnRateMult * postEffectLevel)),
+                        Utils.getString("descriptions.PlasmaBurnEngineRepairTitle"),
+                        String.format(Utils.getString("descriptions.PlasmaBurnEngineRepairDesc2"), Utils.asPercentNoDecimal(turnRateMult * postEffectLevel)),
                         false);
                 postEffectLevel -= amount / turnRateTime;
             } else {

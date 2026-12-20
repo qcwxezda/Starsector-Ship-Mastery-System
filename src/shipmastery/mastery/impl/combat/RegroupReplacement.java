@@ -14,7 +14,7 @@ public class RegroupReplacement extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         String str = Utils.asPercent(getStrength(selectedVariant));
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RegroupReplacement")).params(str, str);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.RegroupReplacement")).params(str, str);
     }
 
     @Override

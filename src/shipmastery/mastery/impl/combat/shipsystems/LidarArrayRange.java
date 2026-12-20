@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 public class LidarArrayRange extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.LidarArrayRange")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.LidarArrayRange")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
@@ -32,8 +32,8 @@ public class LidarArrayRange extends ShipSystemEffect {
                     Utils.maintainStatusForPlayerShip(ship,
                             id,
                             "graphics/icons/hullsys/lidar_barrage.png",
-                            Utils.getString("sms_descriptions.LidarArrayRangeTitle"),
-                            String.format(Utils.getString("sms_descriptions.LidarArrayRangeDesc1"), Utils.asPercent(bonus)),
+                            Utils.getString("descriptions.LidarArrayRangeTitle"),
+                            String.format(Utils.getString("descriptions.LidarArrayRangeDesc1"), Utils.asPercent(bonus)),
                             false);
                     ship.getMutableStats().getBallisticWeaponRangeBonus().modifyPercent(id, 100f * bonus);
                     ship.getMutableStats().getEnergyWeaponRangeBonus().modifyPercent(id, 100f * bonus);

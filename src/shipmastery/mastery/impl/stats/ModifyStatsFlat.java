@@ -54,10 +54,10 @@ public class ModifyStatsFlat extends ModifyStatsEffect {
 
     void modify(Object stat, String id, float amount) {
         if (stat instanceof StatBonus) {
-            ((StatBonus) stat).modifyFlat(id, amount, Utils.getString("sms_misc.shipMasteryEffect"));
+            ((StatBonus) stat).modifyFlat(id, amount, Utils.getString("misc.shipMasteryEffect"));
         }
         else if (stat instanceof MutableStat) {
-            ((MutableStat) stat).modifyFlat(id, amount, Utils.getString("sms_misc.shipMasteryEffect"));
+            ((MutableStat) stat).modifyFlat(id, amount, Utils.getString("misc.shipMasteryEffect"));
         }
         else {
             for (Object o : (Object[]) stat) {

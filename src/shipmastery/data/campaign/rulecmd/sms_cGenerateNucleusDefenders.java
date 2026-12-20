@@ -57,7 +57,7 @@ public class sms_cGenerateNucleusDefenders extends BaseCommandPlugin {
 
         defenders = FleetFactoryV3.createFleet(fParams);
         defenders.getInflater().setRemoveAfterInflating(false);
-        defenders.setName(Utils.getString("sms_campaign.swarm"));
+        defenders.setName(Utils.getString("campaign.swarm"));
         defenders.clearAbilities();
         defenders.getFleetData().sort();
         if (defenders.getCommander() != null) {

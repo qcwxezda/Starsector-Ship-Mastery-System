@@ -13,7 +13,7 @@ public class TargetingFeedBoost extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.TargetingFeedBoost"))
+                .initDefaultHighlight(Utils.getString("descriptions.TargetingFeedBoost"))
                 .params(getSystemName(), Utils.asPercent(strength), Utils.asPercent(2f * strength));
     }
 
@@ -69,15 +69,15 @@ public class TargetingFeedBoost extends ShipSystemEffect {
                     ship,
                     id,
                     "graphics/icons/hullsys/targeting_feed.png",
-                    Utils.getString("sms_descriptions.TargetingFeedBoostTitle"),
-                    String.format(Utils.getString("sms_descriptions.TargetingFeedBoostDesc1"), Utils.asPercentNoDecimal(speedIncrease)),
+                    Utils.getString("descriptions.TargetingFeedBoostTitle"),
+                    String.format(Utils.getString("descriptions.TargetingFeedBoostDesc1"), Utils.asPercentNoDecimal(speedIncrease)),
                     false);
             Utils.maintainStatusForPlayerShip(
                     ship,
                     id + "2",
                     "graphics/icons/hullsys/targeting_feed.png",
-                    Utils.getString("sms_descriptions.TargetingFeedBoostTitle"),
-                    String.format(Utils.getString("sms_descriptions.TargetingFeedBoostDesc2"), Utils.asPercentNoDecimal(damageToFightersIncrease)),
+                    Utils.getString("descriptions.TargetingFeedBoostTitle"),
+                    String.format(Utils.getString("descriptions.TargetingFeedBoostDesc2"), Utils.asPercentNoDecimal(damageToFightersIncrease)),
                     false);
         }
     }

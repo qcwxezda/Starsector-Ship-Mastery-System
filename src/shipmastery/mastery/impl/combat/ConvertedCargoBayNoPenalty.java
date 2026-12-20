@@ -16,7 +16,7 @@ import shipmastery.util.Utils;
 public class ConvertedCargoBayNoPenalty extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedCargoBayNoPenalty")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ConvertedCargoBayNoPenalty")).params(
                 Global.getSettings().getHullModSpec(HullMods.CONVERTED_BAY).getDisplayName(),
                 Global.getSettings().getHullModSpec(HullMods.DEFECTIVE_MANUFACTORY).getDisplayName());
     }

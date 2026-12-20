@@ -14,14 +14,14 @@ import java.awt.Color;
 public class ManeuveringJetsMobility extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ManeuveringJetsMobility")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ManeuveringJetsMobility")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        tooltip.addPara(Utils.getString("sms_descriptions.ManeuveringJetsMobilityPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(strength), Utils.asFloatOneDecimal(2f*strength));
+        tooltip.addPara(Utils.getString("descriptions.ManeuveringJetsMobilityPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(strength), Utils.asFloatOneDecimal(2f*strength));
     }
 
     @Override
@@ -66,8 +66,8 @@ public class ManeuveringJetsMobility extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/maneuvering_jets.png",
-                    Utils.getString("sms_descriptions.ManeuveringJetsMobilityTitle"),
-                    String.format(Utils.getString("sms_descriptions.ManeuveringJetsMobilityDesc1"), Utils.asFloatOneDecimal(effectAmount)),
+                    Utils.getString("descriptions.ManeuveringJetsMobilityTitle"),
+                    String.format(Utils.getString("descriptions.ManeuveringJetsMobilityDesc1"), Utils.asFloatOneDecimal(effectAmount)),
                     false);
         }
     }

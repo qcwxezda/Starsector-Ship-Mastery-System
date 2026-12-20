@@ -67,9 +67,9 @@ public class SharedKnowledge {
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             init(stats, skill);
             // Needed because codex doesn't like \n character
-            info.addPara(Utils.getString("sms_skills.sharedKnowledgeStandardEffect1"), 0f, hc, hc, Utils.asPercent(DP_REDUCTION));
-            info.addPara(Utils.getString("sms_skills.sharedKnowledgeStandardEffect2"), tc, 0f);
-            info.addPara(Utils.getString("sms_skills.sharedKnowledgeStandardEffect3"), 0f, nhc, nhc, Utils.asPercent(DAMAGE_REDUCTION));
+            info.addPara(Utils.getString("skills.sharedKnowledgeStandardEffect1"), 0f, hc, hc, Utils.asPercent(DP_REDUCTION));
+            info.addPara(Utils.getString("skills.sharedKnowledgeStandardEffect2"), tc, 0f);
+            info.addPara(Utils.getString("skills.sharedKnowledgeStandardEffect3"), 0f, nhc, nhc, Utils.asPercent(DAMAGE_REDUCTION));
         }
     }
 
@@ -153,11 +153,11 @@ public class SharedKnowledge {
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             initElite(stats, skill);
             // Need custom description due to elite effect taking multiple lines
-            info.addPara(Utils.getString("sms_skills.sharedKnowledgeEliteEffect1"), 0f, hc, hc,
+            info.addPara(Utils.getString("skills.sharedKnowledgeEliteEffect1"), 0f, hc, hc,
                     Utils.asPercent(MAX_FIRE_RATE),
                     Utils.asInt(FIRE_RATE_RANGE));
-            info.addPara(Utils.getString("sms_skills.sharedKnowledgeEliteEffect2"), 0f, tc, hc, Utils.asInt(MAX_FIRE_RATE_STACKS));
-            info.addPara(Utils.getString("sms_skills.sharedKnowledgeEliteEffect3"), tc, 0f);
+            info.addPara(Utils.getString("skills.sharedKnowledgeEliteEffect2"), 0f, tc, hc, Utils.asInt(MAX_FIRE_RATE_STACKS));
+            info.addPara(Utils.getString("skills.sharedKnowledgeEliteEffect3"), tc, 0f);
         }
     }
 

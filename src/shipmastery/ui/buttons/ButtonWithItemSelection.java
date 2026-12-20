@@ -71,8 +71,8 @@ public abstract class ButtonWithItemSelection<T> extends ButtonWithCost {
 
         var dialogData = ReflectionUtils.showGenericDialog(
                 "",
-                Utils.getString("sms_misc.confirm"),
-                Utils.getString("sms_misc.cancel"),
+                Utils.getString("misc.confirm"),
+                Utils.getString("misc.cancel"),
                 buttonListWidth+100f, buttonListHeight+155f + (isStoryOption ? 30f : 0f),
                 new DialogDismissedListener() {
                     @Override
@@ -159,7 +159,7 @@ public abstract class ButtonWithItemSelection<T> extends ButtonWithCost {
 
         @Override
         public String getTooltipTitle() {
-            return Utils.getString("sms_masteryPanel.toggleAllButton");
+            return Utils.getString("masteryPanel.toggleAllButton");
         }
 
         @Override

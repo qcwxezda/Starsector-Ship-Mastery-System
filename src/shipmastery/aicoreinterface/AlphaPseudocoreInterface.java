@@ -19,7 +19,7 @@ public class AlphaPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.alphaPseudocoreIntegrationEffect"),
+        tooltip.addPara(Utils.getString("items.alphaPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Global.getSettings().getSkillSpec("sms_shared_knowledge").getName(),
@@ -36,7 +36,7 @@ public class AlphaPseudocoreInterface implements AICoreInterfacePlugin {
         boolean hasEliteSharedKnowledge = SharedKnowledge.hasEliteSharedKnowledge(captain);
         if (!hasEliteSharedKnowledge) {
             SharedKnowledge.Elite.applyEffectsToStats(stats, FIRE_RATE_INCREASE, id);
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("items.integratedDesc"));
         }
     }
 

@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 public class MissileAutoforgeExtraCharge extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MissileAutoforgeExtraCharge")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.MissileAutoforgeExtraCharge")).params(getSystemName());
     }
 
     @Override

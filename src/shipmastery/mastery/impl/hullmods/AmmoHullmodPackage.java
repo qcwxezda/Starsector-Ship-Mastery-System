@@ -16,12 +16,12 @@ public class AmmoHullmodPackage extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Utils.getString("sms_descriptions.AmmoHullmodPackage");
+        return Utils.getString("descriptions.AmmoHullmodPackage");
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.AmmoHullmodPackagePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercentNoDecimal(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("descriptions.AmmoHullmodPackagePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercentNoDecimal(getStrength(selectedVariant)));
     }
 
     @Override

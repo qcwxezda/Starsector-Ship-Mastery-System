@@ -24,6 +24,6 @@ public class GammaCoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.gammaCoreIntegrationEffect"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(REDUCTION));
+        tooltip.addPara(Utils.getString("items.gammaCoreIntegrationEffect"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(REDUCTION));
     }
 }

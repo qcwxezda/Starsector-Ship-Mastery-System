@@ -15,7 +15,7 @@ public class SModCapacity extends AdditiveMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.SModCapacity"))
+                .init(Utils.getString("descriptions.SModCapacity"))
                 .params(getIncreasePlayer())
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR);
     }

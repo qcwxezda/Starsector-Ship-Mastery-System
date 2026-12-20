@@ -16,7 +16,7 @@ public class BuiltInHSA extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Utils.getString("sms_descriptions.BuiltInHSA");
+        return Utils.getString("descriptions.BuiltInHSA");
     }
 
     @Override
@@ -29,7 +29,7 @@ public class BuiltInHSA extends HullmodPackage {
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.BuiltInHSAPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
+        tooltip.addPara(Utils.getString("descriptions.BuiltInHSAPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
     }
 
     @Override

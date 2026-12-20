@@ -14,7 +14,7 @@ public class DroneStrikeBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.DroneStrikeBoost"))
+                .initDefaultHighlight(Utils.getString("descriptions.DroneStrikeBoost"))
                 .params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

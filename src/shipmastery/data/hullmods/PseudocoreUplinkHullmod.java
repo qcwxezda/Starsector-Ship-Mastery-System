@@ -46,7 +46,7 @@ public class PseudocoreUplinkHullmod extends BaseHullMod implements PlayerFleetS
 
         float penalty = penaltyData.crPenalty();
         if (penalty > 0f) {
-            stats.getMaxCombatReadiness().modifyFlat(id, -penalty, Utils.getString("sms_items.uplinkPenaltyDesc"));
+            stats.getMaxCombatReadiness().modifyFlat(id, -penalty, Utils.getString("items.uplinkPenaltyDesc"));
         } else {
             stats.getMaxCombatReadiness().unmodify(id);
         }

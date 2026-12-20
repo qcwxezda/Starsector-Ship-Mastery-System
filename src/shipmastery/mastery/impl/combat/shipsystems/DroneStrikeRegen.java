@@ -20,7 +20,7 @@ public class DroneStrikeRegen extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.DroneStrikeRegen"))
+                .initDefaultHighlight(Utils.getString("descriptions.DroneStrikeRegen"))
                 .params(getSystemName(), Utils.asPercent(strength), Utils.asPercent(strength));
     }
 
@@ -35,7 +35,7 @@ public class DroneStrikeRegen extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.DroneStrikeRegenPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.DroneStrikeRegenPost"), 0f);
     }
 
     @Override

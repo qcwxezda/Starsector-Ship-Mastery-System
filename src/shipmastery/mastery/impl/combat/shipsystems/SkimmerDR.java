@@ -19,7 +19,7 @@ public class SkimmerDR extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.SkimmerDR")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.SkimmerDR")).params(
                 getSystemName(),
                 Utils.asPercent(strength),
                 Utils.asFloatOneDecimal(15f * strength));
@@ -28,7 +28,7 @@ public class SkimmerDR extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.SkimmerDRPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.SkimmerDRPost"), 0f);
     }
 
     @Override
@@ -85,8 +85,8 @@ public class SkimmerDR extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Utils.getString("sms_descriptions.SkimmerDRTitle"),
-                        String.format(Utils.getString("sms_descriptions.SkimmerDRDesc1"), (int) (100f * (1f - damageMult) * effectLevel) + "%"),
+                        Utils.getString("descriptions.SkimmerDRTitle"),
+                        String.format(Utils.getString("descriptions.SkimmerDRDesc1"), (int) (100f * (1f - damageMult) * effectLevel) + "%"),
                         false);
 
                 emitter.width = 25f * effectLevel;

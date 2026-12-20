@@ -33,10 +33,10 @@ public class PilumSalamanderBoost extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.PilumSalamanderBoost"))
+                .initDefaultHighlight(Utils.getString("descriptions.PilumSalamanderBoost"))
                 .params(
-                        Utils.getString("sms_descriptions.PilumName"),
-                        Utils.getString("sms_descriptions.SalamanderName"),
+                        Utils.getString("descriptions.PilumName"),
+                        Utils.getString("descriptions.SalamanderName"),
                         Utils.asPercent(strength / 300f),
                         Utils.asInt(strength),
                         Utils.asInt(3f * strength));

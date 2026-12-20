@@ -42,11 +42,11 @@ public class sms_cConcealedProbeAddBreadcrumb extends BaseCommandPlugin {
         String stationName = parent.getCustomEntitySpec().getNameInText();
         String stationNameTitle = parent.getCustomEntitySpec().getDefaultName();
 
-        String text = String.format(Utils.getString("sms_campaign.probeBreadcrumb"), shortName, stationName, BreadcrumbSpecial.getLocatedString(parent, true));
-        String intelText = String.format(Utils.getString("sms_campaign.probeBreadcrumbForIntel"), longName, stationName, BreadcrumbSpecial.getLocatedString(parent, false));
+        String text = String.format(Utils.getString("campaign.probeBreadcrumb"), shortName, stationName, BreadcrumbSpecial.getLocatedString(parent, true));
+        String intelText = String.format(Utils.getString("campaign.probeBreadcrumbForIntel"), longName, stationName, BreadcrumbSpecial.getLocatedString(parent, false));
 
         BreadcrumbIntelV2 intel = new BreadcrumbIntelV2(parent);
-        intel.setTitle(String.format(Utils.getString("sms_campaign.probeBreadcrumbIntelTitle"), stationNameTitle));
+        intel.setTitle(String.format(Utils.getString("campaign.probeBreadcrumbIntelTitle"), stationNameTitle));
         intel.setText(intelText);
         //intel.setIcon(Global.getSettings().getSpriteName("intel", "leading_to_larger_domain_derelict"));
         intel.setIconId("link_to_orbital_installation");

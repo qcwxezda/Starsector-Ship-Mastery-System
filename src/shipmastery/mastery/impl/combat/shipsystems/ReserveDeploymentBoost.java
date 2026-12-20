@@ -14,14 +14,14 @@ import shipmastery.util.Utils;
 public class ReserveDeploymentBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ReserveDeploymentBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ReserveDeploymentBoost")).params(
                 Utils.asInt(getCount(selectedVariant)), getSystemName(), Utils.asPercent(getRefitTimeDecrease(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ReserveDeploymentBoostPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.ReserveDeploymentBoostPost"), 0f);
     }
 
     @Override

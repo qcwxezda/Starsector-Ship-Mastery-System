@@ -15,7 +15,7 @@ import shipmastery.util.Utils;
 public class MissileAutoloaderCapacity extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MissileAutoloaderCapacity")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.MissileAutoloaderCapacity")).params(
                 Global.getSettings().getHullModSpec(HullMods.MISSILE_AUTOLOADER).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

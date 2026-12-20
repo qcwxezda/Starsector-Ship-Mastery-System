@@ -119,13 +119,13 @@ public class Generator {
     public void generateRemoteSystem() {
 
         Vector2f remoteBeaconLocation = new Vector2f(-SECTOR_WIDTH/2f-15500f, SECTOR_HEIGHT/2f-14500f);
-        var system = Global.getSector().createStarSystem(Utils.getString("sms_campaign.remoteBeacon"));
+        var system = Global.getSector().createStarSystem(Utils.getString("campaign.remoteBeacon"));
         system.getLocation().set(remoteBeaconLocation.x, remoteBeaconLocation.y);
         Global.getSector().getMemoryWithoutUpdate().set("$sms_RemoteBeaconLocation", remoteBeaconLocation);
 
         var center = Global.getSettings().createLocationToken(0f, 0f);
         system.addEntity(center);
-        var planet = system.addPlanet("sms_remote_beacon", center, Utils.getString("sms_campaign.remoteBeacon"), Planets.BARREN_CASTIRON, 0f, 300f, 0.01f, 100f);
+        var planet = system.addPlanet("sms_remote_beacon", center, Utils.getString("campaign.remoteBeacon"), Planets.BARREN_CASTIRON, 0f, 300f, 0.01f, 100f);
         planet.setCustomDescriptionId("sms_remote_beacon");
         // add picked conditions to market
         MarketAPI market = Global.getFactory().createMarket(planet.getId(), planet.getName(), 1);
@@ -326,7 +326,7 @@ public class Generator {
         List<CampaignFleetAPI> stations = themeGenerator.addBattlestations(systemData, 1f, 1, 1, themeGenerator.createStringPicker("remnant_station2_Standard", 10f));
         for (CampaignFleetAPI station : stations) {
             station.setFaction("sms_curator");
-            station.setName(Utils.getString("sms_campaign.convertedNexus"));
+            station.setName(Utils.getString("campaign.convertedNexus"));
             FleetParamsV3 stationParams = new FleetParamsV3();
             stationParams.aiCores = HubMissionWithTriggers.OfficerQuality.AI_OMEGA;
             new CuratorOfficerPlugin().addCommanderAndOfficers(station, stationParams, StarSystemGenerator.random);

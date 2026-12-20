@@ -15,14 +15,14 @@ public class FrontArmorBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FrontArmorBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FrontArmorBoost")).params(
                 Utils.asPercent(getStrength(selectedVariant)*HULL_SIZE_MULTS[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FrontArmorBoostPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.FrontArmorBoostPost"), 0f);
     }
 
     @Override

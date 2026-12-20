@@ -211,7 +211,7 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
 
             // AI Core selection buttons
             float corePanelWidth = 306f, corePanelHeight = 188f, itemPad = 10f;
-            createOutlineAndTitle(panel, allowAnyCore ? Utils.getString("sms_items.uplinkMk2CoreSelect") : Utils.getString("sms_items.uplinkPseudocoreSelect"), corePanelWidth, corePanelHeight, itemPad).one.inTL(itemPad, itemPad);
+            createOutlineAndTitle(panel, allowAnyCore ? Utils.getString("items.uplinkMk2CoreSelect") : Utils.getString("items.uplinkPseudocoreSelect"), corePanelWidth, corePanelHeight, itemPad).one.inTL(itemPad, itemPad);
             float itemSize = 64f;
             var corePicker = panel.createUIElement(corePanelWidth, corePanelHeight-20f-2f*itemPad, true);
             //corePicker.getPosition().setXAlignOffset(-itemPad);
@@ -272,7 +272,7 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
                         }
                         tooltip.addPara(str, 10f);
                         ListenerUtil.addCommodityTooltipSectionAfterPrice(tooltip, 600f, false, stack);
-                        tooltip.addPara(Utils.getString("sms_items.cargoCount"), 10f, Misc.getGrayColor(), Misc.getHighlightColor(), "" + (int) helper.getNumItems(CargoAPI.CargoItemType.RESOURCES, spec.getId()));
+                        tooltip.addPara(Utils.getString("items.cargoCount"), 10f, Misc.getGrayColor(), Misc.getHighlightColor(), "" + (int) helper.getNumItems(CargoAPI.CargoItemType.RESOURCES, spec.getId()));
                     }
                 }, TooltipMakerAPI.TooltipLocation.RIGHT, false);
 
@@ -336,7 +336,7 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
             float fleetPanelWidth = 850f, fleetPanelHeight = 388f;
             int fleetMembersPerRow = 6;
             float fleetMemberIconSize = 2f*itemSize + 4f;
-            var pos = createOutlineAndTitle(panel, Utils.getString("sms_misc.selectAShip"), fleetPanelWidth, fleetPanelHeight, itemPad).one;
+            var pos = createOutlineAndTitle(panel, Utils.getString("misc.selectAShip"), fleetPanelWidth, fleetPanelHeight, itemPad).one;
             pos.inBL(itemPad, 0f);
             plugin.fleetPos = pos;
             var fleetMemberPicker = panel.createUIElement(fleetPanelWidth-15f, fleetPanelHeight-20f-2f*itemPad, true);
@@ -406,12 +406,12 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
 
         @Override
         public String getConfirmText() {
-            return Utils.getString("sms_misc.confirm");
+            return Utils.getString("misc.confirm");
         }
 
         @Override
         public String getCancelText() {
-            return Utils.getString("sms_misc.cancel");
+            return Utils.getString("misc.cancel");
         }
 
         @Override
@@ -514,7 +514,7 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
         }
 
         private void updateTitleLabel() {
-            skillsTitle.setText(String.format(Utils.getString("sms_items.uplinkSkillSelect"), numCheckedSkills, maxSkills));
+            skillsTitle.setText(String.format(Utils.getString("items.uplinkSkillSelect"), numCheckedSkills, maxSkills));
             skillsTitle.setHighlight("" + numCheckedSkills, "" + maxSkills);
         }
 

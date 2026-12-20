@@ -27,7 +27,7 @@ public class TimeFlowNearbyEnemies extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.TimeFlowNearbyEnemies"))
+                .init(Utils.getString("descriptions.TimeFlowNearbyEnemies"))
                 .params(Utils.asPercent(getStrength(selectedVariant)), Utils.asInt(getRange(selectedVariant)))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -36,7 +36,7 @@ public class TimeFlowNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.TimeFlowNearbyEnemiesPost"),
+                Utils.getString("descriptions.TimeFlowNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 "" + MAX_EFFECT_STACKS,
@@ -105,8 +105,8 @@ public class TimeFlowNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/temporal_shell.png",
-                        Utils.getString("sms_descriptions.TimeFlowNearbyEnemiesTitle"),
-                        String.format(Utils.getString("sms_descriptions.TimeFlowNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
+                        Utils.getString("descriptions.TimeFlowNearbyEnemiesTitle"),
+                        String.format(Utils.getString("descriptions.TimeFlowNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
                         false);
                 burstInterval.advance(amount);
                 if (burstInterval.intervalElapsed()) {

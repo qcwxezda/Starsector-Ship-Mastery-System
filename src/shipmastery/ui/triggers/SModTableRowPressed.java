@@ -85,7 +85,7 @@ public class SModTableRowPressed extends TriggerableProxy {
                                 true,
                                 bonusXPFraction,
                                 String.format(
-                                        Utils.getString("sms_refitScreen.sModAutofitSPText"),
+                                        Utils.getString("refitScreen.sModAutofitSPText"),
                                         module.getName(),
                                         module.getHullSpec().getNameWithDesignationWithDashClass(),
                                         spec.getDisplayName()));
@@ -103,7 +103,7 @@ public class SModTableRowPressed extends TriggerableProxy {
                     if (isEnhance) {
                         variant.getSModdedBuiltIns().add(rowData.hullModSpecId);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                                Utils.getString("sms_masteryPanel.enhanceConfirm") + name, Settings.MASTERY_COLOR);
+                                Utils.getString("masteryPanel.enhanceConfirm") + " " + name, Settings.MASTERY_COLOR);
                     }
                     else {
 //                        if (module.getFleetMember() != null && cur >= limit && !logisticDontTrack) {
@@ -111,7 +111,7 @@ public class SModTableRowPressed extends TriggerableProxy {
 //                        }
                         variant.addPermaMod(rowData.hullModSpecId, true);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                                Utils.getString("sms_masteryPanel.builtInConfirm") + name, masteryPanel.isUsingSP() ? Misc.getStoryBrightColor() : Settings.MASTERY_COLOR);
+                                Utils.getString("masteryPanel.builtInConfirm") + " " + name, masteryPanel.isUsingSP() ? Misc.getStoryBrightColor() : Settings.MASTERY_COLOR);
                     }
 
                     if (masteryPanel.isUsingSP()) {

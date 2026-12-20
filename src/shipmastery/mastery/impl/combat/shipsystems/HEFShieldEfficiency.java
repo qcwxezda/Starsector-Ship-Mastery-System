@@ -13,7 +13,7 @@ import java.awt.Color;
 public class HEFShieldEfficiency extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFShieldEfficiency")).params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.HEFShieldEfficiency")).params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -53,9 +53,9 @@ public class HEFShieldEfficiency extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/fortress_shield.png",
-                        Utils.getString("sms_descriptions.HEFShieldEfficiencyTitle"),
+                        Utils.getString("descriptions.HEFShieldEfficiencyTitle"),
                         String.format(
-                                Utils.getString("sms_descriptions.HEFShieldEfficiencyDesc1"), Utils.asPercentNoDecimal(mult)),
+                                Utils.getString("descriptions.HEFShieldEfficiencyDesc1"), Utils.asPercentNoDecimal(mult)),
                         false);
             }
             else {

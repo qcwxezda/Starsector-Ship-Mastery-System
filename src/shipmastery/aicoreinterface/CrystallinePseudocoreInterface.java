@@ -38,14 +38,14 @@ public class CrystallinePseudocoreInterface implements AICoreInterfacePlugin {
             stats.getHighExplosiveDamageTakenMult().modifyMult(id, 1f-DAMAGE_TAKEN_REDUCTION);
             stats.getFragmentationDamageTakenMult().modifyMult(id, 1f-DAMAGE_TAKEN_REDUCTION);
             stats.getFragmentationShieldDamageTakenMult().modifyMult(id, 1f-DAMAGE_TAKEN_REDUCTION);
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("items.integratedDesc"));
         }
     }
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
         tooltip.addPara(
-                Utils.getString("sms_items.crystallinePseudocoreIntegrationEffect"),
+                Utils.getString("items.crystallinePseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Global.getSettings().getSkillSpec("sms_crystalline_knowledge").getName(),

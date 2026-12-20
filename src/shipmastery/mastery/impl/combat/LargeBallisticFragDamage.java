@@ -36,7 +36,7 @@ public class LargeBallisticFragDamage extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.LargeBallisticFragDamage")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.LargeBallisticFragDamage")).params(
                 Utils.asPercent(DAMAGE_FRAC), Utils.asInt(getStrength(selectedVariant)))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
@@ -44,7 +44,7 @@ public class LargeBallisticFragDamage extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.LargeBallisticFragDamagePost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.LargeBallisticFragDamagePost"), 0f);
     }
 
     @Override

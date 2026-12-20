@@ -36,7 +36,7 @@ public class ConvertedHangarBays extends AdditiveMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         if (getIncreasePlayer() > 0) {
             tooltip.addPara(
-                    Utils.getString("sms_descriptions.ConvertedHangarBaysPost"), 0f, Misc.getTextColor(),
+                    Utils.getString("descriptions.ConvertedHangarBaysPost"), 0f, Misc.getTextColor(),
                     Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName());
         }
     }
@@ -44,12 +44,12 @@ public class ConvertedHangarBays extends AdditiveMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         if (getIncreasePlayer() > 0) {
-            return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedHangarBays"))
+            return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ConvertedHangarBays"))
                                      .params(Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName(), getIncreasePlayer());
         }
         else {
             return MasteryDescription
-                    .initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedHangarBaysPost"))
+                    .initDefaultHighlight(Utils.getString("descriptions.ConvertedHangarBaysPost"))
                     .params(Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName());
         }
     }

@@ -28,7 +28,7 @@ public class RejectHumanity extends BaseCharacterBackground {
         if (isUnlocked()) {
             return super.getShortDescription(factionSpec, factionConfig);
         }
-        return Utils.getString("sms_campaign.questionMarks");
+        return Utils.getString("campaign.questionMarks");
     }
 
     public boolean isUnlocked() {
@@ -39,8 +39,8 @@ public class RejectHumanity extends BaseCharacterBackground {
     @Override
     public void canNotBeSelectedReason(TooltipMakerAPI tooltip, FactionSpecAPI factionSpec, NexFactionConfig factionConfig) {
         var achievement = MagicAchievementManager.getInstance().getAchievement("sms_PseudocoreCrewedShip");
-        String name = achievement == null ? Utils.getString("sms_campaign.unknown") : achievement.getName();
-        tooltip.addPara(Utils.getString("sms_backgrounds.cannotSelectBackground"), -20f, Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), name);
+        String name = achievement == null ? Utils.getString("campaign.unknown") : achievement.getName();
+        tooltip.addPara(Utils.getString("backgrounds.cannotSelectBackground"), -20f, Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), name);
     }
 
     @Override
@@ -57,12 +57,12 @@ public class RejectHumanity extends BaseCharacterBackground {
 
     public void addToTooltip(TooltipMakerAPI tooltip, boolean forIntel) {
         if (forIntel || isUnlocked()) {
-            tooltip.addPara(Utils.getString("sms_backgrounds.rejectHumanityDesc1"), -15f);
-            tooltip.addPara(Utils.getString("sms_backgrounds.rejectHumanityDesc2"), 10f);
-            tooltip.addPara(Utils.getString("sms_backgrounds.rejectHumanityDesc3"), 10f, Misc.getNegativeHighlightColor(), Utils.asPercent(OFFICER_REDUCTION));
-            tooltip.addPara(Utils.getString("sms_backgrounds.rejectHumanityDesc4"), 0f, Misc.getNegativeHighlightColor(), Utils.asPercent(CREWED_CR_REDUCTION));
-            tooltip.addPara(Utils.getString("sms_backgrounds.rejectHumanityDesc5"), 0f, Misc.getHighlightColor(), Global.getSettings().getSpecialItemSpec("sms_pseudocore_uplink_mk2").getName());
-            tooltip.addPara(Utils.getString("sms_backgrounds.rejectHumanityDesc6"), 10f, Misc.getHighlightColor(), Utils.asPercent(MAX_DP_BONUS), Global.getSettings().getSkillSpec("best_of_the_best").getName());
+            tooltip.addPara(Utils.getString("backgrounds.rejectHumanityDesc1"), -15f);
+            tooltip.addPara(Utils.getString("backgrounds.rejectHumanityDesc2"), 10f);
+            tooltip.addPara(Utils.getString("backgrounds.rejectHumanityDesc3"), 10f, Misc.getNegativeHighlightColor(), Utils.asPercent(OFFICER_REDUCTION));
+            tooltip.addPara(Utils.getString("backgrounds.rejectHumanityDesc4"), 0f, Misc.getNegativeHighlightColor(), Utils.asPercent(CREWED_CR_REDUCTION));
+            tooltip.addPara(Utils.getString("backgrounds.rejectHumanityDesc5"), 0f, Misc.getHighlightColor(), Global.getSettings().getSpecialItemSpec("sms_pseudocore_uplink_mk2").getName());
+            tooltip.addPara(Utils.getString("backgrounds.rejectHumanityDesc6"), 10f, Misc.getHighlightColor(), Utils.asPercent(MAX_DP_BONUS), Global.getSettings().getSkillSpec("best_of_the_best").getName());
         }
     }
 

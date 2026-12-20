@@ -13,7 +13,7 @@ public class PlasmaJetsDissipation extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PlasmaJetsDissipation"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.PlasmaJetsDissipation"))
                                  .params(getSystemName(), Utils.asFloatTwoDecimals(1f + strength), Utils.asPercent(0.5f*strength));
     }
 

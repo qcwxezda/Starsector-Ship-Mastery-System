@@ -27,20 +27,20 @@ public class MasterySharingButton extends ButtonWithIcon {
 
     @Override
     public String getTooltipTitle() {
-        return Utils.getString("sms_masteryPanel.masterySharing");
+        return Utils.getString("masteryPanel.masterySharing");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
-        String active = thisButton.isChecked() ? Utils.getString("sms_masteryPanel.active") : Utils.getString("sms_masteryPanel.inactive");
+        String active = thisButton.isChecked() ? Utils.getString("masteryPanel.active") : Utils.getString("masteryPanel.inactive");
         Color hc = Settings.POSITIVE_HIGHLIGHT_COLOR;
         tooltip.addPara(
-                Utils.getString("sms_masteryPanel.masterySharingTooltip"),
+                Utils.getString("masteryPanel.masterySharingTooltip"),
                 10f,
                 new Color[] {Settings.NEGATIVE_HIGHLIGHT_COLOR, hc, hc},
                 Utils.asPercent(1f - MasterySharingHandler.SHARED_MASTERY_MP_MULT),
                 Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_REQ),
                 Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_GAIN));
-        tooltip.addPara(Utils.getString("sms_masteryPanel.buttonStatus"), 10f, hc, active);
+        tooltip.addPara(Utils.getString("masteryPanel.buttonStatus"), 10f, hc, active);
     }
 }

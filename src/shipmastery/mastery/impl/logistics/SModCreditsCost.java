@@ -12,8 +12,8 @@ public class SModCreditsCost extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.SModCreditsCost"),
-                Utils.getString("sms_descriptions.SModCreditsCostNeg"),
+                Utils.getString("descriptions.SModCreditsCost"),
+                Utils.getString("descriptions.SModCreditsCostNeg"),
                 true, true, getIncreasePlayer());
     }
 

@@ -22,28 +22,28 @@ public class sms_cNucleusAddOptions extends BaseCommandPlugin {
 
         dialog.getOptionPanel().clearOptions();
         if (isUnsealed && !getEntityMemory(memoryMap).getBoolean("$sms_NucleusSalvaged")) {
-            dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.assessForSalvage"), "sms_oNucleusAssessSalvage");
+            dialog.getOptionPanel().addOption(Utils.getString("campaign.assessForSalvage"), "sms_oNucleusAssessSalvage");
         }
 
-        dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.checkStatus"), "sms_oNucleusCheckBeacons");
+        dialog.getOptionPanel().addOption(Utils.getString("campaign.checkStatus"), "sms_oNucleusCheckBeacons");
         if (!isShutdown) {
-            dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.shutDown"), "sms_oNucleusShutDown");
+            dialog.getOptionPanel().addOption(Utils.getString("campaign.shutDown"), "sms_oNucleusShutDown");
         }
         else {
-            dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.powerOn"), "sms_oNucleusPowerOn");
+            dialog.getOptionPanel().addOption(Utils.getString("campaign.powerOn"), "sms_oNucleusPowerOn");
         }
 
         if (!isUnsealed) {
-            dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.unsealStructure"), "sms_oNucleusOpenStructure");
+            dialog.getOptionPanel().addOption(Utils.getString("campaign.unsealStructure"), "sms_oNucleusOpenStructure");
         } else {
-            dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.sealStructure"), "sms_oNucleusCloseStructure");
+            dialog.getOptionPanel().addOption(Utils.getString("campaign.sealStructure"), "sms_oNucleusCloseStructure");
         }
 
         if (!isAdmin) {
-            dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.elevate"), "sms_oNucleusAdmin");
+            dialog.getOptionPanel().addOption(Utils.getString("campaign.elevate"), "sms_oNucleusAdmin");
         }
 
-        dialog.getOptionPanel().addOption(Utils.getString("sms_campaign.leave"), "defaultLeave");
+        dialog.getOptionPanel().addOption(Utils.getString("campaign.leave"), "defaultLeave");
         return true;
     }
 }

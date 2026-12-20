@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class EfficiencyOverhaulBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EfficiencyOverhaulBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EfficiencyOverhaulBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.EFFICIENCY_OVERHAUL).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

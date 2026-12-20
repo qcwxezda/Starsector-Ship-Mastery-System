@@ -26,7 +26,7 @@ public class PhaseTeleporterTimeFlow extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PhaseTeleporterTimeFlow"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.PhaseTeleporterTimeFlow"))
                                  .params(getSystemName(), Utils.asPercent(strength), Utils.asFloatOneDecimal(strength * 4f));
     }
 
@@ -35,7 +35,7 @@ public class PhaseTeleporterTimeFlow extends ShipSystemEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Utils.getString("sms_descriptions.PhaseTeleporterTimeFlowPost"),
+                Utils.getString("descriptions.PhaseTeleporterTimeFlowPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asFloatOneDecimal(10f*strength),
@@ -122,8 +122,8 @@ public class PhaseTeleporterTimeFlow extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                                               id,
                                               getSystemSpec().getIconSpriteName(),
-                                              Utils.getString("sms_descriptions.PhaseTeleporterTimeFlowTitle"),
-                                              String.format(Utils.getString("sms_descriptions.PhaseTeleporterTimeFlowDesc1"), Utils.asPercentNoDecimal(targetTimeMult)),
+                                              Utils.getString("descriptions.PhaseTeleporterTimeFlowTitle"),
+                                              String.format(Utils.getString("descriptions.PhaseTeleporterTimeFlowDesc1"), Utils.asPercentNoDecimal(targetTimeMult)),
                                               false);
         }
 

@@ -13,8 +13,8 @@ public class ScaleOtherMasteries extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.ScaleOtherMasteries"),
-                Utils.getString("sms_descriptions.ScaleOtherMasteriesNeg"),
+                Utils.getString("descriptions.ScaleOtherMasteries"),
+                Utils.getString("descriptions.ScaleOtherMasteriesNeg"),
                 true, false, getIncrease(null));
     }
 
@@ -54,7 +54,7 @@ public class ScaleOtherMasteries extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ScaleOtherMasteriesPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.ScaleOtherMasteriesPost"), 0f);
     }
 
     @Override

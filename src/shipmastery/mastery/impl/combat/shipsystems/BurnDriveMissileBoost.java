@@ -22,7 +22,7 @@ import java.util.Map;
 public class BurnDriveMissileBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BurnDriveMissileBoost")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BurnDriveMissileBoost")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
@@ -92,8 +92,8 @@ public class BurnDriveMissileBoost extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     getSystemSpec().getIconSpriteName(),
-                    Utils.getString("sms_descriptions.BurnDriveMissileBoostTitle"),
-                    String.format(Utils.getString("sms_descriptions.BurnDriveMissileBoostDesc1"), Utils.asPercentNoDecimal(modifiedMult)),
+                    Utils.getString("descriptions.BurnDriveMissileBoostTitle"),
+                    String.format(Utils.getString("descriptions.BurnDriveMissileBoostDesc1"), Utils.asPercentNoDecimal(modifiedMult)),
                     false);
         }
 

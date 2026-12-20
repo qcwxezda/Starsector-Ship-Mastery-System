@@ -22,7 +22,7 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.PlasmaBurnEnergyRoF"))
+                .initDefaultHighlight(Utils.getString("descriptions.PlasmaBurnEnergyRoF"))
                 .params(getSystemName(),Utils.asPercent(getStrength(selectedVariant)));
     }
 
@@ -30,7 +30,7 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFPost"),
+                Utils.getString("descriptions.PlasmaBurnEnergyRoFPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asFloatOneDecimal(getStrength(selectedVariant) * 20f),
@@ -86,8 +86,8 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
                     ship,
                     id,
           "graphics/icons/hullsys/high_energy_focus.png",
-                    Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFTitle"),
-                    String.format(Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFDesc1"), Utils.asPercentNoDecimal(increase)),
+                    Utils.getString("descriptions.PlasmaBurnEnergyRoFTitle"),
+                    String.format(Utils.getString("descriptions.PlasmaBurnEnergyRoFDesc1"), Utils.asPercentNoDecimal(increase)),
                     false);
         }
 
@@ -107,8 +107,8 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFTitle"),
-                        String.format(Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFDesc1"), Utils.asPercentNoDecimal(increase * postEffectLevel)),
+                        Utils.getString("descriptions.PlasmaBurnEnergyRoFTitle"),
+                        String.format(Utils.getString("descriptions.PlasmaBurnEnergyRoFDesc1"), Utils.asPercentNoDecimal(increase * postEffectLevel)),
                         false);
             }
 

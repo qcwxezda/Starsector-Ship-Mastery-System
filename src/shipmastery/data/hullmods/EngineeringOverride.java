@@ -37,17 +37,17 @@ public class EngineeringOverride extends BaseLogisticsHullMod {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
         if (ship != null && ship.getVariant() != null && ship.getVariant().getPermaMods().contains("sms_engineering_override")) {
-            tooltip.addPara(Utils.getString("sms_hullmods.engineeringOverridePermanent"), 8f);
+            tooltip.addPara(Utils.getString("hullmods.engineeringOverridePermanent"), 8f);
         }
         else {
-            tooltip.addPara(Utils.getString("sms_hullmods.engineeringOverrideWarning"), 8f);
+            tooltip.addPara(Utils.getString("hullmods.engineeringOverrideWarning"), 8f);
         }
     }
 
     @Override
     public String getUnapplicableReason(ShipAPI ship) {
-        if (BackgroundUtils.isTinkererStart()) return Utils.getString("sms_hullmods.engineeringOverrideTinkererWarning");
-        if (ship.getVariant() == null || !ship.getVariant().hasHullMod("sms_mastery_handler")) return Utils.getString("sms_hullmods.engineeringOverrideNoMasteryWarning");
+        if (BackgroundUtils.isTinkererStart()) return Utils.getString("hullmods.engineeringOverrideTinkererWarning");
+        if (ship.getVariant() == null || !ship.getVariant().hasHullMod("sms_mastery_handler")) return Utils.getString("hullmods.engineeringOverrideNoMasteryWarning");
         return super.getUnapplicableReason(ship);
     }
 

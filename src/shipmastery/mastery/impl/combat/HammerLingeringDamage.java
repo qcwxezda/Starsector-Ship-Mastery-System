@@ -44,7 +44,7 @@ public class HammerLingeringDamage extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HammerLingeringDamage")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.HammerLingeringDamage")).params(
                 Utils.asPercentNoDecimal(getAmmoGain(selectedVariant)));
     }
 
@@ -52,7 +52,7 @@ public class HammerLingeringDamage extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.HammerLingeringDamagePost"),
+                Utils.getString("descriptions.HammerLingeringDamagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(getStrength(selectedVariant)),

@@ -23,7 +23,7 @@ public class DamagePerShipDestroyed extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.DamagePerShipDestroyed"))
+        return MasteryDescription.init(Utils.getString("descriptions.DamagePerShipDestroyed"))
                 .params(Utils.asPercent(AMOUNT_FOR_EQUAL_DP), Utils.asPercent(AMOUNT_FOR_EQUAL_DP))
                 .colors(Misc.getTextColor(), Misc.getTextColor());
     }
@@ -31,7 +31,7 @@ public class DamagePerShipDestroyed extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.DamagePerShipDestroyedPost"),
+                Utils.getString("descriptions.DamagePerShipDestroyedPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(BASE_CAP * getStrength(selectedVariant)));
@@ -80,8 +80,8 @@ public class DamagePerShipDestroyed extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Utils.getString("sms_descriptions.DamagePerShipDestroyedTitle"),
-                        String.format(Utils.getString("sms_descriptions.DamagePerShipDestroyedDesc1"), Utils.asPercent(cur)),
+                        Utils.getString("descriptions.DamagePerShipDestroyedTitle"),
+                        String.format(Utils.getString("descriptions.DamagePerShipDestroyedDesc1"), Utils.asPercent(cur)),
                         false);
             }
         }

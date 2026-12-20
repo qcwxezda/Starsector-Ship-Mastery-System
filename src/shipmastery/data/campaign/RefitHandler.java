@@ -262,7 +262,7 @@ public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListe
 
         ButtonAPI permButton = (ButtonAPI) ReflectionUtils.invokeMethod(modsPanel, "getPerm");
         Pair<ButtonAPI, CustomPanelAPI> masteryButtonPair = ReflectionUtils.makeButton(
-                Utils.getString("sms_refitScreen.masteryButton"), null, new MasteryButtonPressed(this),
+                Utils.getString("refitScreen.masteryButton"), null, new MasteryButtonPressed(this),
                 Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(), Alignment.MID, CutStyle.BOTTOM,
                 permButton.getPosition().getWidth(), permButton.getPosition().getHeight(), Keyboard.KEY_Q);
         ButtonAPI masteryButton = masteryButtonPair.one;

@@ -31,15 +31,15 @@ public class TPCUpgrade extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        return MasteryDescription.init(Utils.getString("sms_descriptions.TPCUpgrade"))
-                                 .params(Utils.getString("sms_descriptions.TPCName"), Utils.asPercent(strength), Utils.asPercent(DAMAGE_BONUS))
+        return MasteryDescription.init(Utils.getString("descriptions.TPCUpgrade"))
+                                 .params(Utils.getString("descriptions.TPCName"), Utils.asPercent(strength), Utils.asPercent(DAMAGE_BONUS))
                                  .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, null);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.TPCUpgradePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt((getStrengthForPlayer() * 15f)));
+        tooltip.addPara(Utils.getString("descriptions.TPCUpgradePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt((getStrengthForPlayer() * 15f)));
     }
 
     @Override

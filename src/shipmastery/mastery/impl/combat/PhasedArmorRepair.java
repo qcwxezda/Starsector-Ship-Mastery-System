@@ -19,13 +19,13 @@ public class PhasedArmorRepair extends ArmorRepair {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.PhasedArmorRepair"));
+        return MasteryDescription.init(Utils.getString("descriptions.PhasedArmorRepair"));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.PhasedArmorRepairPost"), 0f, new Color[] {
+        tooltip.addPara(Utils.getString("descriptions.PhasedArmorRepairPost"), 0f, new Color[] {
                                 Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                         Utils.asPercent(getStrength(selectedVariant)),
                         Utils.asFloatOneDecimal(getFlatMax(selectedVariant)),

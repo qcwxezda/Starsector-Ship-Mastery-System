@@ -24,7 +24,7 @@ public class sms_cRemoteBeaconAdditionalLoot extends BaseCommandPlugin {
         cargo.addCommodity(Commodities.FUEL, MathUtils.randBetween(250f, 400f));
         cargo.addCommodity(Commodities.METALS, MathUtils.randBetween(100f, 200f));
         cargo.addCommodity("sms_fractured_gamma_core", MathUtils.randBetween(5f, 10f));
-        dialog.getVisualPanel().showLoot(Utils.getString("sms_campaign.selectLoot"), cargo, false, true, true, () -> FireBest.fire(null, dialog, memoryMap, "sms_tRemoteBeaconNoShieldLootPicked"));
+        dialog.getVisualPanel().showLoot(Utils.getString("campaign.selectLoot"), cargo, false, true, true, () -> FireBest.fire(null, dialog, memoryMap, "sms_tRemoteBeaconNoShieldLootPicked"));
         return true;
     }
 }

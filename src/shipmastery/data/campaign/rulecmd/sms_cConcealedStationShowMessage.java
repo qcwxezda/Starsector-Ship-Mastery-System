@@ -27,11 +27,11 @@ import java.util.Random;
 @SuppressWarnings("unused")
 public class sms_cConcealedStationShowMessage extends BaseCommandPlugin {
     private static final String[] MESSAGES = {
-            Utils.getString("sms_campaign.message0"),
-            Utils.getString("sms_campaign.message1"),
-            Utils.getString("sms_campaign.message2"),
-            Utils.getString("sms_campaign.message3"),
-            Utils.getString("sms_campaign.message4"),
+            Utils.getString("campaign.message0"),
+            Utils.getString("campaign.message1"),
+            Utils.getString("campaign.message2"),
+            Utils.getString("campaign.message3") + "\n",
+            Utils.getString("campaign.message4"),
     };
 
     public static final Color TEXT_COLOR = Utils.mixColor(Misc.getHighlightColor(), Misc.getGrayColor(), 0.25f);
@@ -46,7 +46,7 @@ public class sms_cConcealedStationShowMessage extends BaseCommandPlugin {
 
         @Override
         protected String getName() {
-            return String.format(Utils.getString("sms_campaign.fleetLogIntelTitle"), messageIndex + 1);
+            return String.format(Utils.getString("campaign.fleetLogIntelTitle"), messageIndex + 1);
         }
 
         @Override
@@ -74,12 +74,12 @@ public class sms_cConcealedStationShowMessage extends BaseCommandPlugin {
             panel.addUIElement(crestTtm2).inRMid(40f);
 
             TooltipMakerAPI ttm = panel.createUIElement(600f, height - 150f, true);
-            ttm.addSectionHeading(String.format(Utils.getString("sms_campaign.fleetLogIntelHeader"), messageIndex+1), Alignment.MID, 0f);
+            ttm.addSectionHeading(String.format(Utils.getString("campaign.fleetLogIntelHeader"), messageIndex+1), Alignment.MID, 0f);
             ttm.setParaFont(Fonts.ORBITRON_12);
             FormattedMessage fmt = addAndGetFormattedMessage(null, 600f, MESSAGES[messageIndex], messageIndex);
             ttm.addPara(fmt.fmt, 20f, TEXT_COLOR, HIGHLIGHT_COLOR, fmt.highlights);
             TooltipMakerAPI button = panel.createUIElement(150f, height, false);
-            button.addButton(Utils.getString("sms_campaign.fleetLogDeleteButton"), BUTTON_DELETE, Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(), Alignment.MID, CutStyle.ALL, 150f, 30f, 20f);
+            button.addButton(Utils.getString("campaign.fleetLogDeleteButton"), BUTTON_DELETE, Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(), Alignment.MID, CutStyle.ALL, 150f, 30f, 20f);
             panel.addUIElement(ttm).inTMid(20f);
             panel.addUIElement(button).inTMid(height - 130f);
         }

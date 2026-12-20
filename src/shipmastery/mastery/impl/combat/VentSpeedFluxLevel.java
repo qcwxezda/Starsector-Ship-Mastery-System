@@ -15,7 +15,7 @@ import shipmastery.util.Utils;
 public class VentSpeedFluxLevel extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.VentSpeedFluxLevel"))
+        return MasteryDescription.init(Utils.getString("descriptions.VentSpeedFluxLevel"))
                                  .params(Utils.asPercent(0.75f * getBaseStrength()), Utils.asPercent(getStrength(selectedVariant)))
                                  .colors(Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
@@ -48,12 +48,12 @@ public class VentSpeedFluxLevel extends BaseMasteryEffect {
             }
 
             if (modifier != 0f) {
-                String desc = modifier > 0f ? Utils.getString("sms_descriptions.VentSpeedFluxLevelDesc2") : Utils.getString("sms_descriptions.VentSpeedFluxLevelDesc1");
+                String desc = modifier > 0f ? Utils.getString("descriptions.VentSpeedFluxLevelDesc2") : Utils.getString("descriptions.VentSpeedFluxLevelDesc1");
                 Utils.maintainStatusForPlayerShip(
                         ship,
                         id,
                         "graphics/icons/tactical/venting_flux2.png",
-                        Utils.getString("sms_descriptions.VentSpeedFluxLevelTitle"),
+                        Utils.getString("descriptions.VentSpeedFluxLevelTitle"),
                         String.format(desc, Utils.asPercentNoDecimal(Math.abs(modifier))),
                         modifier < 0f);
             }

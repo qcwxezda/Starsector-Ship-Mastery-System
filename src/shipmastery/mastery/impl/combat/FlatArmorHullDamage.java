@@ -19,7 +19,7 @@ public class FlatArmorHullDamage extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.FlatArmorHullDamage"))
+        return MasteryDescription.init(Utils.getString("descriptions.FlatArmorHullDamage"))
                 .params(Utils.asInt(MAX_EFFECTIVE_ARMOR[Utils.hullSizeToInt(selectedVariant.getHullSize())]))
                 .colors(Misc.getTextColor());
     }
@@ -27,7 +27,7 @@ public class FlatArmorHullDamage extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.FlatArmorHullDamagePost"),
+                Utils.getString("descriptions.FlatArmorHullDamagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercentNoDecimal(BASE_HULL_FRAC_REQUIRED / getStrength(selectedVariant)));

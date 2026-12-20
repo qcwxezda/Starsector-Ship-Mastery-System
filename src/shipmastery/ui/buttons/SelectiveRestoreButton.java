@@ -30,12 +30,12 @@ public class SelectiveRestoreButton extends ButtonWithHullmodSelection {
 
     @Override
     protected String getTitle() {
-        return Utils.getString("sms_masteryPanel.selectiveRestorationButton");
+        return Utils.getString("masteryPanel.selectiveRestorationButton");
     }
 
     @Override
     protected String getCostDescriptionFormat() {
-        return Utils.getString("sms_masteryPanel.selectiveRestorationPanelText");
+        return Utils.getString("masteryPanel.selectiveRestorationPanelText");
     }
 
     @Override
@@ -75,7 +75,7 @@ public class SelectiveRestoreButton extends ButtonWithHullmodSelection {
     @Override
     protected String getUsedSPDescription() {
         return String.format(
-                Utils.getString("sms_masteryPanel.selectiveRestorationUsedSPText"),
+                Utils.getString("masteryPanel.selectiveRestorationUsedSPText"),
                 selectedItems.size(),
                 selectedShip.getName(),
                 selectedShip.getHullSpec().getNameWithDesignationWithDashClass());
@@ -85,7 +85,7 @@ public class SelectiveRestoreButton extends ButtonWithHullmodSelection {
     protected String[] getCostDescriptionArgs() {
         int cost = getModifiedCost();
         return new String[] {Integer.toString(cost),
-                cost == 1 ? Utils.getString("sms_masteryPanel.domainGradePartsSingle") : Utils.getString("sms_masteryPanel.domainGradePartsPlural")};
+                cost == 1 ? Utils.getString("masteryPanel.domainGradePartsSingle") : Utils.getString("masteryPanel.domainGradePartsPlural")};
     }
 
     @Override
@@ -114,7 +114,7 @@ public class SelectiveRestoreButton extends ButtonWithHullmodSelection {
 
     @Override
     public String getTooltipTitle() {
-        return Utils.getString("sms_masteryPanel.selectiveRestorationButton");
+        return Utils.getString("masteryPanel.selectiveRestorationButton");
     }
 
     @Override
@@ -122,7 +122,7 @@ public class SelectiveRestoreButton extends ButtonWithHullmodSelection {
         float frac = isStoryOption ? HullmodUtils.getCostMultSP() : 1f;
         float maxPrice = 1f - HullmodUtils.SELECTIVE_RESTORE_DISCOUNT_PER;
         float minPrice = 1f - HullmodUtils.SELECTIVE_RESTORE_DISCOUNT_MAX;
-        tooltip.addPara(Utils.getString("sms_masteryPanel.selectiveRestorationTooltip"),
+        tooltip.addPara(Utils.getString("masteryPanel.selectiveRestorationTooltip"),
                 10f,
                 isStoryOption ? Misc.getStoryBrightColor() : Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(1f - maxPrice * frac),

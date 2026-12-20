@@ -48,13 +48,13 @@ public class ApplyOfficerSkill extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ApplyOfficerSkill")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ApplyOfficerSkill")).params(
                 Global.getSettings().getSkillSpec(skillId).getName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ApplyOfficerSkillPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.ApplyOfficerSkillPost"), 0f);
     }
 
     private int getSkillLevelForStats(MutableShipStatsAPI stats) {

@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 public class LidarArrayFlux extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.LidarArrayFlux")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.LidarArrayFlux")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
@@ -42,8 +42,8 @@ public class LidarArrayFlux extends ShipSystemEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id,
                         "graphics/icons/hullsys/lidar_barrage.png",
-                        Utils.getString("sms_descriptions.LidarArrayFluxTitle"),
-                        String.format(Utils.getString("sms_descriptions.LidarArrayFluxDesc1"), Utils.asPercent(reduction)),
+                        Utils.getString("descriptions.LidarArrayFluxTitle"),
+                        String.format(Utils.getString("descriptions.LidarArrayFluxDesc1"), Utils.asPercent(reduction)),
                         false);
                 ship.getMutableStats().getBallisticWeaponFluxCostMod().modifyMult(id, 1f - reduction);
             }

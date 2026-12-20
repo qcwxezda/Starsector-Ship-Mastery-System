@@ -250,9 +250,7 @@ public class ModPlugin extends BaseModPlugin {
         Global.getSector().getPlayerFleet().getCargo().addHullmods("sms_engineering_override", 1);
     }
 
-    @Override
-    public void onGameLoad(boolean newGame) {
-        boolean randomMode = (boolean) Global.getSector().getPersistentData().get(RANDOM_MODE_KEY);
+    private void saveGenerationSeed(boolean newGame) {
         if (newGame) {
             String seed = Settings.RANDOM_GENERATION_SEED;
             if (seed == null || seed.trim().isEmpty()) {
@@ -265,14 +263,23 @@ public class ModPlugin extends BaseModPlugin {
                 Global.getSector().getPersistentData().put(GENERATION_SEED_KEY, Global.getSector().getPlayerPerson().getId());
             }
         }
+    }
 
-        ShipMastery.loadMasteryTable();
-        ListenerManagerAPI listeners = Global.getSector().getListenerManager();
+    private void cleanupPreviousCampaign() {
+        // Most of these are needed to avoid campaign engine objects from leaking
         CombatListenerManager.clearLastBattleCreationContext();
         new EngineUtils.ClearCacheOnCombatEnd().onCombatEnd();
         PlayerGainedMPListenerHandler.clearListeners();
         FleetSyncListenerHandler.clearListeners();
+    }
 
+    @Override
+    public void onGameLoad(boolean newGame) {
+        saveGenerationSeed(newGame);
+        cleanupPreviousCampaign();
+        ShipMastery.loadMasteryTable();
+
+        ListenerManagerAPI listeners = Global.getSector().getListenerManager();
         try {
             EveryFrameScript initializer = (EveryFrameScript) Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.Initializer"));
             Global.getSector().addTransientScript(initializer);
@@ -304,6 +311,7 @@ public class ModPlugin extends BaseModPlugin {
             try {
                 if (!id.equals(lastSaveId)) {
                     lastSaveId = id;
+                    boolean randomMode = (boolean) Global.getSector().getPersistentData().get(RANDOM_MODE_KEY);
                     ShipMastery.initMasteries(randomMode);
                     ShipMastery.activatePlayerMasteries();
                 } else {

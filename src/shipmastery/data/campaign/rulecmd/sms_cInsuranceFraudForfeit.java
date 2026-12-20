@@ -38,14 +38,14 @@ public class sms_cInsuranceFraudForfeit extends BaseCommandPlugin {
             if (ids.contains(member.getId())) {
                 Global.getSector().getPlayerFleet().getFleetData().removeFleetMember(member);
                 dialog.getTextPanel().addPara(
-                        Utils.getString("sms_graveyard.insuranceLostShip"), Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), member.getShipName());
+                        Utils.getString("graveyard.insuranceLostShip"), Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), member.getShipName());
             }
         }
 
         Float additionalCost = (Float) memoryMap.get(MemKeys.LOCAL).get(sms_cInsuranceFraudListShips.ADDITIONAL_COST_KEY);
         if (additionalCost != null) {
             Utils.getPlayerCredits().subtract(additionalCost);
-            dialog.getTextPanel().addPara(Utils.getString("sms_graveyard.insuranceLostCredits"), Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), Misc.getDGSCredits(additionalCost));
+            dialog.getTextPanel().addPara(Utils.getString("graveyard.insuranceLostCredits"), Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), Misc.getDGSCredits(additionalCost));
         }
 
         dialog.getTextPanel().setFontInsignia();

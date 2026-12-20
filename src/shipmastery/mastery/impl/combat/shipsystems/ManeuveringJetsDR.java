@@ -6,7 +6,7 @@ import shipmastery.util.Utils;
 public class ManeuveringJetsDR extends ShipSystemDR {
     @Override
     protected String getStatusTitle() {
-        return Utils.getString("sms_descriptions.ManeuveringJetsDRTitle");
+        return Utils.getString("descriptions.ManeuveringJetsDRTitle");
     }
 
     @Override

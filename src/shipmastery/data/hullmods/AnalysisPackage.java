@@ -34,11 +34,11 @@ public class AnalysisPackage extends BaseLogisticsHullMod implements HullModFlee
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
         if (ship == null) return;
-        String typeString = ship.getHullSpec().isCivilianNonCarrier() ? Utils.getString("sms_hullmods.analysisPackageCivilian") : Utils.getString("sms_hullmods.analysisPackageCombat");
+        String typeString = ship.getHullSpec().isCivilianNonCarrier() ? Utils.getString("hullmods.analysisPackageCivilian") : Utils.getString("hullmods.analysisPackageCombat");
         var increase = getCurrentIncrease();
         String amountString = Utils.asPercent(ship.getHullSpec().isCivilianNonCarrier() ? increase.civIncrease : increase.combatIncrease);
         tooltip.addPara(
-                Utils.getString("sms_hullmods.analysisPackageDesc"),
+                Utils.getString("hullmods.analysisPackageDesc"),
                 10f,
                 Misc.getHighlightColor(),
                 typeString,
@@ -88,7 +88,7 @@ public class AnalysisPackage extends BaseLogisticsHullMod implements HullModFlee
         // But do all modules require the MODULE hint?
         var lookup = VariantLookup.getVariantInfo(ship.getVariant());
         if (lookup != null && lookup.variant != lookup.root) {
-            return Utils.getString("sms_hullmods.moduleCantInstall");
+            return Utils.getString("hullmods.moduleCantInstall");
         }
         return null;
     }

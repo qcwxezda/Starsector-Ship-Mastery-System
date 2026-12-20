@@ -21,7 +21,7 @@ public class CombatBurnRegen extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.CombatBurnRegen"))
+                .init(Utils.getString("descriptions.CombatBurnRegen"))
                 .params(
                         Utils.asFloatOneDecimal(strength),
                         getSystemName(),
@@ -90,8 +90,8 @@ public class CombatBurnRegen extends ShipSystemEffect {
                         ship,
                         id + "1",
                         "graphics/icons/hullsys/combat_burn.png",
-                        Utils.getString("sms_descriptions.CombatBurnRegenTitle"),
-                        String.format(Utils.getString("sms_descriptions.CombatBurnRegenDesc1"), Utils.asInt(curIncrease)),
+                        Utils.getString("descriptions.CombatBurnRegenTitle"),
+                        String.format(Utils.getString("descriptions.CombatBurnRegenDesc1"), Utils.asInt(curIncrease)),
                         false);
             }
             if (curRegenProgress < 1f) {
@@ -100,16 +100,16 @@ public class CombatBurnRegen extends ShipSystemEffect {
                         ship,
                         id + "2",
                         "graphics/icons/hullsys/combat_burn.png",
-                        Utils.getString("sms_descriptions.CombatBurnRegenTitle"),
-                        String.format(Utils.getString("sms_descriptions.CombatBurnRegenDesc2"), Utils.asInt(secondsToRecharge)),
+                        Utils.getString("descriptions.CombatBurnRegenTitle"),
+                        String.format(Utils.getString("descriptions.CombatBurnRegenDesc2"), Utils.asInt(secondsToRecharge)),
                         false);
             } else {
                 Utils.maintainStatusForPlayerShip(
                         ship,
                         id + "2",
                         "graphics/icons/hullsys/combat_burn.png",
-                        Utils.getString("sms_descriptions.CombatBurnRegenTitle"),
-                        Utils.getString("sms_descriptions.CombatBurnRegenDesc3"),
+                        Utils.getString("descriptions.CombatBurnRegenTitle"),
+                        Utils.getString("descriptions.CombatBurnRegenDesc3"),
                         false);
             }
         }

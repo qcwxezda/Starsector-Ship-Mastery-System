@@ -21,14 +21,14 @@ public class HighFrequencyMotes extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HighFrequencyMotes"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.HighFrequencyMotes"))
                                  .params(Global.getSettings().getHullModSpec(HullMods.HIGH_FREQUENCY_ATTRACTOR).getDisplayName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.HighFrequencyMotesPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(RANGE_REDUCTION), Utils.asPercent(MAX_MOTES_REDUCTION));
+        tooltip.addPara(Utils.getString("descriptions.HighFrequencyMotesPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(RANGE_REDUCTION), Utils.asPercent(MAX_MOTES_REDUCTION));
     }
 
     @Override

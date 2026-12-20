@@ -14,7 +14,7 @@ public class RecallDeviceRegeneration extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RecallDeviceRegeneration"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.RecallDeviceRegeneration"))
                                  .params(
                                          getSystemName(),
                                          Utils.asPercent(getStrengthForPlayer() / 6f),

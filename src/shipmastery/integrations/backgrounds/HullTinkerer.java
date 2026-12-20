@@ -25,12 +25,12 @@ public class HullTinkerer extends BaseCharacterBackground {
     }
 
     public void addToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_backgrounds.tinkererDesc1"), -15f);
-        tooltip.addPara(Utils.getString("sms_backgrounds.tinkererDesc2"), 10f, Misc.getHighlightColor(),
+        tooltip.addPara(Utils.getString("backgrounds.tinkererDesc1"), -15f);
+        tooltip.addPara(Utils.getString("backgrounds.tinkererDesc2"), 10f, Misc.getHighlightColor(),
                 Utils.asInt(Misc.MAX_PERMA_MODS));
-        tooltip.addPara(Utils.getString("sms_backgrounds.tinkererDesc3"), 0f, Misc.getHighlightColor(), Utils.asPercent(COST_REDUCTION));
-        tooltip.addPara(Utils.getString("sms_backgrounds.tinkererDesc4"), 0f);
-        tooltip.addPara(Utils.getString("sms_backgrounds.tinkererDesc5"), 0f, Misc.getHighlightColor(),
+        tooltip.addPara(Utils.getString("backgrounds.tinkererDesc3"), 0f, Misc.getHighlightColor(), Utils.asPercent(COST_REDUCTION));
+        tooltip.addPara(Utils.getString("backgrounds.tinkererDesc4"), 0f);
+        tooltip.addPara(Utils.getString("backgrounds.tinkererDesc5"), 0f, Misc.getHighlightColor(),
                 Global.getSettings().getHullModSpec("sms_engineering_override").getDisplayName());
     }
 

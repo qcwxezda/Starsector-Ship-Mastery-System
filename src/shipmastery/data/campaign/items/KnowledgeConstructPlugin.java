@@ -149,7 +149,7 @@ public class KnowledgeConstructPlugin extends BaseSpecialItemPlugin {
     @Override
     public String getName() {
         if (hullSpec == null || isBlank) return super.getName();
-        return hullSpec.getHullNameWithDashClass() + " " + Utils.getString("sms_items.knowledgeConstruct");
+        return hullSpec.getHullNameWithDashClass() + " " + Utils.getString("items.knowledgeConstruct");
     }
 
     @Override
@@ -170,12 +170,12 @@ public class KnowledgeConstructPlugin extends BaseSpecialItemPlugin {
         if (getId() != null && getId().startsWith("sms_superconstruct")) return;
 
         if (!hasRightClickAction() && !noSpecString) {
-            tooltip.addPara(Utils.getString("sms_items.knowledgeConstructCantRightClick"), Misc.getGrayColor(), opad);
+            tooltip.addPara(Utils.getString("items.knowledgeConstructCantRightClick"), Misc.getGrayColor(), opad);
         }
         else if (!noSpecString && !isBlank) {
-            tooltip.addPara(String.format(Utils.getString("sms_items.knowledgeConstructRightClick"), NUM_POINTS_GAINED), b, opad);
+            tooltip.addPara(String.format(Utils.getString("items.knowledgeConstructRightClick"), NUM_POINTS_GAINED), b, opad);
         } else if (!noSpecString) {
-            tooltip.addPara(String.format(Utils.getString("sms_items.blankConstructRightClick"), Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_GAIN)), b, opad);
+            tooltip.addPara(String.format(Utils.getString("items.blankConstructRightClick"), Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_GAIN)), b, opad);
         }
     }
 
@@ -185,7 +185,7 @@ public class KnowledgeConstructPlugin extends BaseSpecialItemPlugin {
             ShipMastery.addPlayerMasteryPoints(hullSpec, NUM_POINTS_GAINED, false, false, ShipMastery.MasteryGainSource.ITEM);
             Global.getSoundPlayer().playUISound("ui_neural_transfer_complete", 1, 1);
             Global.getSector().getCampaignUI().getMessageDisplay()
-                    .addMessage(String.format(Utils.getString("sms_messages.gainedMPSingle"), NUM_POINTS_GAINED + " " + Utils.getString("sms_misc.XP"), hullSpec.getHullNameWithDashClass()), Settings.MASTERY_COLOR);
+                    .addMessage(String.format(Utils.getString("messages.gainedMPSingle"), NUM_POINTS_GAINED + " " + Utils.getString("misc.XP"), hullSpec.getHullNameWithDashClass()), Settings.MASTERY_COLOR);
 
         } else if (isBlank) {
             RuleBasedInteractionDialogPluginImpl plugin = new RuleBasedInteractionDialogPluginImpl("sms_tBlankConstructClicked");

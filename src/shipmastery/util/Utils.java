@@ -441,7 +441,7 @@ public abstract class Utils {
         switch (items.size()) {
             case 0: return "";
             case 1: return items.get(0).toString();
-            case 2: return items.get(0).toString() + " " + Utils.getString("sms_misc.and") + items.get(1).toString();
+            case 2: return items.get(0).toString() + " " + Utils.getString("misc.and") + " " + items.get(1).toString();
             default:
                 StringBuilder join = new StringBuilder();
                 for (int i = 0; i < items.size(); i++) {
@@ -450,7 +450,7 @@ public abstract class Utils {
                         join.append(", ");
                     }
                     if (i == items.size() - 2) {
-                        join.append(Utils.getString("sms_misc.and"));
+                        join.append(Utils.getString("misc.and")).append(" ");
                     }
                 }
                 return join.toString();

@@ -29,7 +29,7 @@ public class TorpedoTracking extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.TorpedoTracking"))
+        return MasteryDescription.init(Utils.getString("descriptions.TorpedoTracking"))
                                  .params(Utils.asInt(MIN_DAMAGE), Utils.asPercent(getStrengthForPlayer() * 0.1f), Utils.asPercent(1f - SPEED_MULT))
                                  .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR);
     }
@@ -37,7 +37,7 @@ public class TorpedoTracking extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.TorpedoTrackingPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrengthForPlayer()));
+        tooltip.addPara(Utils.getString("descriptions.TorpedoTrackingPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrengthForPlayer()));
     }
 
     @Override

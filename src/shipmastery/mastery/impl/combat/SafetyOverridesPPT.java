@@ -16,7 +16,7 @@ public class SafetyOverridesPPT extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.SafetyOverridesPPT"))
+                .initDefaultHighlight(Utils.getString("descriptions.SafetyOverridesPPT"))
                 .params(Global.getSettings().getHullModSpec(HullMods.SAFETYOVERRIDES).getDisplayName(), Utils.asFloatOneDecimal(1f + strength));
     }
 

@@ -35,7 +35,7 @@ public class ShipGraveyardIntel extends BaseIntelPlugin {
     @Override
     protected void createDeleteConfirmationPrompt(TooltipMakerAPI prompt) {
         super.createDeleteConfirmationPrompt(prompt);
-        prompt.addPara(Utils.getString("sms_graveyard.intelDespawnWarning"),
+        prompt.addPara(Utils.getString("graveyard.intelDespawnWarning"),
                        Misc.getNegativeHighlightColor(),
                        10f);
     }
@@ -96,14 +96,14 @@ public class ShipGraveyardIntel extends BaseIntelPlugin {
 
     @Override
     public void createSmallDescription(TooltipMakerAPI info, float width, float height) {
-        info.addPara(Utils.getString("sms_graveyard.intelPara1"), 10f);
+        info.addPara(Utils.getString("graveyard.intelPara1") + " ", 10f);
         info.addShipList(8, (fleetMembers.size() + 7) / 8, 40f, Misc.getBasePlayerColor(), fleetMembers, 10f);
 
         float days = getDaysSincePlayerVisible();
         int diff = (int) (MAX_DAYS - days);
-        info.addPara(diff == 1 ? Utils.getString("sms_graveyard.intelPara2Single") : Utils.getString("sms_graveyard.intelPara2"), 10f, Misc.getNegativeHighlightColor(), "" + diff);
+        info.addPara(diff == 1 ? Utils.getString("graveyard.intelPara2Single") : Utils.getString("graveyard.intelPara2"), 10f, Misc.getNegativeHighlightColor(), "" + diff);
         if (days >= 1) {
-            addDays(info, Utils.getString("sms_graveyard.intelAfterDays"), days, Misc.getTextColor(), 10f);
+            addDays(info, Utils.getString("graveyard.intelAfterDays"), days, Misc.getTextColor(), 10f);
         }
 
         addDeleteButton(info, width);
@@ -111,7 +111,7 @@ public class ShipGraveyardIntel extends BaseIntelPlugin {
 
     @Override
     public String getName() {
-        return Utils.getString("sms_graveyard.intelTitle");
+        return Utils.getString("graveyard.intelTitle");
     }
 
     @Override

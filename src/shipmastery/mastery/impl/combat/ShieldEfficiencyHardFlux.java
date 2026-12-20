@@ -20,13 +20,13 @@ public class ShieldEfficiencyHardFlux extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ShieldEfficiencyHardFlux")).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ShieldEfficiencyHardFlux")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ShieldEfficiencyHardFluxPost"), 0f, Misc.getTextColor(), Utils.asPercent(MIN_THRESHOLD), Utils.asPercent(MAX_THRESHOLD));
+        tooltip.addPara(Utils.getString("descriptions.ShieldEfficiencyHardFluxPost"), 0f, Misc.getTextColor(), Utils.asPercent(MIN_THRESHOLD), Utils.asPercent(MAX_THRESHOLD));
     }
 
     @Override
@@ -63,8 +63,8 @@ public class ShieldEfficiencyHardFlux extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/fortress_shield.png",
-                        Utils.getString("sms_descriptions.ShieldEfficiencyHardFluxTitle"),
-                        String.format(Utils.getString("sms_descriptions.ShieldEfficiencyHardFluxDesc1"), Utils.asPercentNoDecimal(strength)),
+                        Utils.getString("descriptions.ShieldEfficiencyHardFluxTitle"),
+                        String.format(Utils.getString("descriptions.ShieldEfficiencyHardFluxDesc1"), Utils.asPercentNoDecimal(strength)),
                         false);
             }
             else {

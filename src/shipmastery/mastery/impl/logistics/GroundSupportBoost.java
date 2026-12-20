@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class GroundSupportBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.GroundSupportBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.GroundSupportBoost")).params(
                 Global.getSettings().getHullModSpec("ground_support").getDisplayName(),
                 Global.getSettings().getHullModSpec("advanced_ground_support").getDisplayName(),
                 Utils.asInt(getStrength(selectedVariant))

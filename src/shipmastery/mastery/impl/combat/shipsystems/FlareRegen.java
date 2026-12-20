@@ -17,14 +17,14 @@ public class FlareRegen extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.FlareRegen"))
+                .initDefaultHighlight(Utils.getString("descriptions.FlareRegen"))
                 .params(getSystemName(), Utils.asFloatOneDecimal(1f / getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FlareRegenPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.FlareRegenPost"), 0f);
     }
 
     @Override

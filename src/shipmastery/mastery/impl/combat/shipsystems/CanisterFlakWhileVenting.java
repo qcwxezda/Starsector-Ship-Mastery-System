@@ -19,7 +19,7 @@ import java.util.List;
 public class CanisterFlakWhileVenting extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.CanisterFlakWhileVenting")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.CanisterFlakWhileVenting")).params(
                 getSystemName(), Utils.asFloatOneDecimal(getStrength(selectedVariant)));
     }
 

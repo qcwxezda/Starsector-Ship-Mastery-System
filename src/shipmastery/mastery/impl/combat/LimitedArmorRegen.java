@@ -27,13 +27,13 @@ public class LimitedArmorRegen extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.LimitedArmorRegen")).params(Utils.asPercent(getRegenAmount(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.LimitedArmorRegen")).params(Utils.asPercent(getRegenAmount(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.LimitedArmorRegenPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.LimitedArmorRegenPost"), 0f);
     }
 
     @Override

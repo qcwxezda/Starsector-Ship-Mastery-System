@@ -90,7 +90,7 @@ public class ExtradimensionalRearrangement3 extends BaseHullMod {
 
         int hullSizeInt = Utils.hullSizeToInt(hullSize);
         tooltip.addPara(
-                Utils.getString("sms_hullmods.rearrangement3Effect1"),
+                Utils.getString("hullmods.rearrangement3Effect1"),
                 8f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(FLUX_CAPACITY_PER[hullSizeInt]),
@@ -104,16 +104,16 @@ public class ExtradimensionalRearrangement3 extends BaseHullMod {
         float capacityMod = getFluxCapacityMult(kills, hullSize);
         float generationMod = getFluxGenerationMult(kills, hullSize);
         if (capacityMod >= 1f) {
-            tooltip.addPara(Utils.getString("sms_hullmods.rearrangement3Effect2Inc"), 8f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent( capacityMod-1f));
+            tooltip.addPara(Utils.getString("hullmods.rearrangement3Effect2Inc"), 8f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent( capacityMod-1f));
         } else {
-            tooltip.addPara(Utils.getString("sms_hullmods.rearrangement3Effect2Dec"), 8f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent( 1f-capacityMod));
+            tooltip.addPara(Utils.getString("hullmods.rearrangement3Effect2Dec"), 8f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent( 1f-capacityMod));
         }
         if (generationMod >= 1f) {
-            tooltip.addPara(Utils.getString("sms_hullmods.rearrangement3Effect3Inc"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent( generationMod-1f));
+            tooltip.addPara(Utils.getString("hullmods.rearrangement3Effect3Inc"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent( generationMod-1f));
         } else {
-            tooltip.addPara(Utils.getString("sms_hullmods.rearrangement3Effect3Dec"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent( 1f-generationMod));
+            tooltip.addPara(Utils.getString("hullmods.rearrangement3Effect3Dec"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent( 1f-generationMod));
         }
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement3Effect4"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, "" + kills);
+        tooltip.addPara(Utils.getString("hullmods.rearrangement3Effect4"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, "" + kills);
     }
 
     private float getFluxCapacityMult(int kills, ShipAPI.HullSize hullSize) {

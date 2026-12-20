@@ -19,14 +19,14 @@ public class ExtraMiningDrones extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.ExtraMiningDrones"))
+                .initDefaultHighlight(Utils.getString("descriptions.ExtraMiningDrones"))
                 .params(Utils.asInt(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ExtraMiningDronesPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.ExtraMiningDronesPost"), 0f);
     }
 
     @Override

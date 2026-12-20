@@ -22,7 +22,7 @@ public class RangeNotMoving extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.RangeNotMoving"))
+                .initDefaultHighlight(Utils.getString("descriptions.RangeNotMoving"))
                 .params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
@@ -31,7 +31,7 @@ public class RangeNotMoving extends BaseMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Utils.getString("sms_descriptions.RangeNotMovingPost"),
+                Utils.getString("descriptions.RangeNotMovingPost"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(strength / 5f),
@@ -85,8 +85,8 @@ public class RangeNotMoving extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/sensor_array.png",
-                        Utils.getString("sms_descriptions.RangeNotMovingTitle"),
-                        String.format(Utils.getString("sms_descriptions.RangeNotMovingDesc1"), Utils.asPercentNoDecimal(currentIncrease)),
+                        Utils.getString("descriptions.RangeNotMovingTitle"),
+                        String.format(Utils.getString("descriptions.RangeNotMovingDesc1"), Utils.asPercentNoDecimal(currentIncrease)),
                         false);
             }
             else {

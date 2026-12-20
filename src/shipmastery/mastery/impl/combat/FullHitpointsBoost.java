@@ -15,14 +15,14 @@ public class FullHitpointsBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FullHitpointsBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FullHitpointsBoost"))
                                  .params(Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FullHitpointsBoostPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.FullHitpointsBoostPost"), 0f);
     }
 
     @Override

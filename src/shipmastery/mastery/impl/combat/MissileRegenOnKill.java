@@ -28,7 +28,7 @@ public class MissileRegenOnKill extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.MissileRegenOnKill"))
+                .init(Utils.getString("descriptions.MissileRegenOnKill"))
                 .params(Misc.getHullSizeStr(selectedVariant.getHullSize()), Utils.asPercent(getStrength(selectedVariant)), Utils.asPercent(1f - DAMAGE_MULT))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR);
     }
@@ -36,7 +36,7 @@ public class MissileRegenOnKill extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.MissileRegenOnKillPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.MissileRegenOnKillPost"), 0f);
     }
 
     @Override

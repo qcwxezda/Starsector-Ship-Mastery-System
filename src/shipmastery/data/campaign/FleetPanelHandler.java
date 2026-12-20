@@ -272,7 +272,7 @@ public class FleetPanelHandler implements EveryFrameScript, CoreTabListener {
                 @Override
                 public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
                     tooltip.addPara(
-                            Utils.getString("sms_refitScreen.mpToNextLevel"),
+                            Utils.getString("refitScreen.mpToNextLevel"),
                             0f,
                             Misc.getTextColor(),
                             "" + (int) data.curPts,
@@ -309,7 +309,7 @@ public class FleetPanelHandler implements EveryFrameScript, CoreTabListener {
                     @Override
                     public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
                         tooltip.addPara(Utils.asInt(MasterySharingHandler.getCurrentMasterySharingMP(spec)) + " / " + Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_REQ)
-                                + " %s", 0f, Misc.getGrayColor(), Utils.getString("sms_misc.stored") + " " + Utils.getString("sms_misc.XP")).setAlignment(Alignment.MID);
+                                + " %s", 0f, Misc.getGrayColor(), Utils.getString("misc.stored") + " " + Utils.getString("misc.XP")).setAlignment(Alignment.MID);
                     }
                 }, TooltipMakerAPI.TooltipLocation.ABOVE, false);
                 panel.addUIElement(icon).leftOfMid(outline, smallText ? 0f : 2f).setYAlignOffset(size / 2f);

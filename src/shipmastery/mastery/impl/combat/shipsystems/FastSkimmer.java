@@ -17,7 +17,7 @@ public class FastSkimmer extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FastSkimmer")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FastSkimmer")).params(getSystemName());
     }
 
     @Override
@@ -25,7 +25,7 @@ public class FastSkimmer extends ShipSystemEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Utils.getString("sms_descriptions.FastSkimmerPost"),
+                Utils.getString("descriptions.FastSkimmerPost"),
                 0f,
                 new Color[] {
                         Settings.POSITIVE_HIGHLIGHT_COLOR,

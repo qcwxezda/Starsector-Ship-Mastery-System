@@ -25,13 +25,13 @@ public class HEFMissileBoost extends ShipSystemEffect {
     static final float[] FLUX_PER_SECOND = new float[] {100f, 200f, 300f, 400f};
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFMissileBoost")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.HEFMissileBoost")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.HEFMissileBoostPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.HEFMissileBoostPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.asInt(FLUX_PER_SECOND[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }
 
@@ -104,8 +104,8 @@ public class HEFMissileBoost extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/high_energy_focus.png",
-                    Utils.getString("sms_descriptions.HEFMissileBoostTitle"),
-                    String.format(Utils.getString("sms_descriptions.HEFMissileBoostDesc1"), Utils.asPercentNoDecimal(effectLevel)),
+                    Utils.getString("descriptions.HEFMissileBoostTitle"),
+                    String.format(Utils.getString("descriptions.HEFMissileBoostDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                     false);
         }
 

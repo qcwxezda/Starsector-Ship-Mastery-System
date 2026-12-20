@@ -22,14 +22,14 @@ public class EMPEmitterFluxBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         String str = Utils.asPercent(getStrength(selectedVariant));
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EMPEmitterFluxBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EMPEmitterFluxBoost"))
                                  .params(getSystemName(), str, str);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.EMPEmitterFluxBoostPost"), 0f,
+        tooltip.addPara(Utils.getString("descriptions.EMPEmitterFluxBoostPost"), 0f,
                         new Color[]{Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR,
                                 Settings.NEGATIVE_HIGHLIGHT_COLOR}, Utils.asInt(MAX_STACKS),
                         Utils.asPercent(MAX_STACKS * getStrength(selectedVariant)), Utils.asPercent(DECAY_RATE));
@@ -75,8 +75,8 @@ public class EMPEmitterFluxBoost extends ShipSystemEffect {
                         ship,
                         id,
                         getSystemSpec().getIconSpriteName(),
-                        Utils.getString("sms_descriptions.EMPEmitterFluxBoostTitle"),
-                        String.format(Utils.getString("sms_descriptions.EMPEmitterFluxBoostDesc1"), Utils.asPercentNoDecimal(currentBoost)),
+                        Utils.getString("descriptions.EMPEmitterFluxBoostTitle"),
+                        String.format(Utils.getString("descriptions.EMPEmitterFluxBoostDesc1"), Utils.asPercentNoDecimal(currentBoost)),
                         false);
             } else {
                 ship.getMutableStats().getFluxDissipation().unmodify(id);

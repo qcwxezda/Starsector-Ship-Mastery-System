@@ -9,7 +9,7 @@ import shipmastery.util.Utils;
 public class FMRNoFlux extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FMRNoFlux")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FMRNoFlux")).params(getSystemName());
     }
 
     @Override

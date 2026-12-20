@@ -38,7 +38,7 @@ public class EnergyMineConversion extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EnergyMineConversion")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EnergyMineConversion")).params(getSystemName());
     }
 
     @Override
@@ -52,7 +52,7 @@ public class EnergyMineConversion extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.EnergyMineConversionPost"),
+                Utils.getString("descriptions.EnergyMineConversionPost"),
                 0f, new Color[] {Settings.NEGATIVE_HIGHLIGHT_COLOR, Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(1f - DAMAGE_FRAC), "" + NUM_ARCS, Utils.asInt(getStrength(selectedVariant)), Utils.asInt(5f * getStrength(selectedVariant)));
     }

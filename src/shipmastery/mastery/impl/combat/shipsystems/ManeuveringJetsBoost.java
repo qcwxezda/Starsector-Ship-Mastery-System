@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 public class ManeuveringJetsBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ManeuveringJetsBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ManeuveringJetsBoost")).params(
                 getSystemName(), Utils.asInt(getStrength(selectedVariant)));
     }
 
@@ -51,8 +51,8 @@ public class ManeuveringJetsBoost extends ShipSystemEffect {
                     ship,
                     id,
                     "graphics/icons/hullsys/maneuvering_jets.png",
-                    Utils.getString("sms_descriptions.ManeuveringJetsBoostTitle"),
-                    String.format(Utils.getString("sms_descriptions.ManeuveringJetsBoostDesc1"), Utils.asInt(boost * effectLevel)),
+                    Utils.getString("descriptions.ManeuveringJetsBoostTitle"),
+                    String.format(Utils.getString("descriptions.ManeuveringJetsBoostDesc1"), Utils.asInt(boost * effectLevel)),
                     false);
         }
     }

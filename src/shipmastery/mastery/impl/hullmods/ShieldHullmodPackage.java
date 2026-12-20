@@ -32,13 +32,13 @@ public class ShieldHullmodPackage extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Utils.getString("sms_descriptions.ShieldHullmodPackage");
+        return Utils.getString("descriptions.ShieldHullmodPackage");
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.ShieldHullmodPackagePost"),
+                Utils.getString("descriptions.ShieldHullmodPackagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(getStrength(selectedVariant)*REQ_NOT_MET_MULT));

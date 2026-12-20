@@ -77,21 +77,21 @@ public class PseudocoreUplinkPlugin extends BaseSpecialItemPlugin {
         super.createTooltip(tooltip, expanded, transferHandler, stackSource, false);
 
         PseudocoreUplinkPlugin.PseudocoreUplinkData data = PseudocoreUplinkHullmod.penaltyData;
-        tooltip.addPara(Utils.getString("sms_items.uplinkDesc"), 10f, Misc.getHighlightColor(), Utils.asInt(data.maxPoints));
+        tooltip.addPara(Utils.getString("items.uplinkDesc"), 10f, Misc.getHighlightColor(), Utils.asInt(data.maxPoints));
 
         if (data.crPenalty <= 0f) {
-            tooltip.addPara(Utils.getString("sms_items.uplinkStatus"), 10f, Misc.getHighlightColor(), Utils.asInt(data.numPoints));
+            tooltip.addPara(Utils.getString("items.uplinkStatus"), 10f, Misc.getHighlightColor(), Utils.asInt(data.numPoints));
         } else {
-            tooltip.addPara(Utils.getString("sms_items.uplinkStatus2"), 10f,
+            tooltip.addPara(Utils.getString("items.uplinkStatus2"), 10f,
                     new Color[] {Misc.getHighlightColor(), Misc.getNegativeHighlightColor()},
                     Utils.asInt(data.numPoints),
                     Utils.asPercent(data.crPenalty));
         }
         addCostLabel(tooltip, 10f, transferHandler, stackSource);
         if (isMk2(getSpec())) {
-            tooltip.addPara(Utils.getString("sms_items.uplinkMk2RightClick"), Misc.getPositiveHighlightColor(), 10f);
+            tooltip.addPara(Utils.getString("items.uplinkMk2RightClick"), Misc.getPositiveHighlightColor(), 10f);
         } else {
-            tooltip.addPara(Utils.getString("sms_items.uplinkRightClick"), Misc.getPositiveHighlightColor(), 10f);
+            tooltip.addPara(Utils.getString("items.uplinkRightClick"), Misc.getPositiveHighlightColor(), 10f);
         }
     }
 }

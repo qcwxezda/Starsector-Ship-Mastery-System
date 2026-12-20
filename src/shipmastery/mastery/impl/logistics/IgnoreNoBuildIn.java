@@ -34,7 +34,7 @@ public class IgnoreNoBuildIn extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         Object[] params = new Object[hullmodIds.size()];
         String str = makeString(params);
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.IgnoreNoBuildIn") + str).params(params);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.IgnoreNoBuildIn") + " " + str).params(params);
     }
 
     @Override

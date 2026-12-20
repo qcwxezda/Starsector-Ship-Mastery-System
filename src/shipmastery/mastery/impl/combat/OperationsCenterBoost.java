@@ -21,7 +21,7 @@ import shipmastery.util.Utils;
 public class OperationsCenterBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.OperationsCenterBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.OperationsCenterBoost"))
                                  .params(Global.getSettings().getHullModSpec(HullMods.OPERATIONS_CENTER).getDisplayName(), Utils.asPercent(getStrength(selectedVariant)));    }
 
     @Override

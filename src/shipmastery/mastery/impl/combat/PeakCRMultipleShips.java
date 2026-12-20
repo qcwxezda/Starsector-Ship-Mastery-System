@@ -24,8 +24,8 @@ public class PeakCRMultipleShips extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.PeakCRMultipleShips"),
-                Utils.getString("sms_descriptions.PeakCRMultipleShipsNeg"),
+                Utils.getString("descriptions.PeakCRMultipleShips"),
+                Utils.getString("descriptions.PeakCRMultipleShipsNeg"),
                 true,
                 false,
                 getIncreaseFor(Global.getSector().getPlayerPerson(), getHullSpec().getHullSize()),
@@ -54,7 +54,7 @@ public class PeakCRMultipleShips extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.PeakCRMultipleShipsPost"), 0f, Misc.getTextColor(), "" + MAX_STACKS,
+        tooltip.addPara(Utils.getString("descriptions.PeakCRMultipleShipsPost"), 0f, Misc.getTextColor(), "" + MAX_STACKS,
                         Utils.absValueAsPercent(MAX_INCREASE));
     }
 

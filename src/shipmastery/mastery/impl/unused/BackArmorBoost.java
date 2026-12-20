@@ -12,14 +12,14 @@ import shipmastery.util.Utils;
 public class BackArmorBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BackArmorBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BackArmorBoost")).params(
                 Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.BackArmorBoostPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.BackArmorBoostPost"), 0f);
     }
 
     @Override

@@ -223,7 +223,7 @@ public class InsuranceFraudDetector extends BaseCampaignEventListener {
                 if (fleet.isEmpty()) return;
 
                 fleet.addScript(new AutoDespawnScript(fleet));
-                fleet.setName(Utils.getString("sms_graveyard.insuranceFleetName"));
+                fleet.setName(Utils.getString("graveyard.insuranceFleetName"));
 
                 MemoryAPI memory = fleet.getMemoryWithoutUpdate();
                 if (!picker.isEmpty()) {

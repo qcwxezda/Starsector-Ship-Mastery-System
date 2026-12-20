@@ -13,7 +13,7 @@ import shipmastery.util.Utils;
 public class VentingSpeedBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.VentingSpeedBoost")).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.VentingSpeedBoost")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -47,8 +47,8 @@ public class VentingSpeedBoost extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/infernium_injector.png",
-                        Utils.getString("sms_descriptions.VentingSpeedBoostTitle"),
-                        String.format(Utils.getString("sms_descriptions.VentingSpeedBoostDesc1"), Utils.asPercent(increase)),
+                        Utils.getString("descriptions.VentingSpeedBoostTitle"),
+                        String.format(Utils.getString("descriptions.VentingSpeedBoostDesc1"), Utils.asPercent(increase)),
                         false);
             }
             else {

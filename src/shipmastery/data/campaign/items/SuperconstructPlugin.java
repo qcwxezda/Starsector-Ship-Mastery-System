@@ -82,12 +82,12 @@ public class SuperconstructPlugin extends KnowledgeConstructPlugin {
         float opad = 10.0F;
         Color b = Misc.getPositiveHighlightColor();
         if (type == Type.TYPE_1) {
-            tooltip.addPara(Utils.getString("sms_items.superconstruct1RightClick"), opad, b, Misc.getHighlightColor(), Utils.asInt(SUPERCONSTRUCT1_MP), Utils.asPercent(SUPERCONSTRUCT1_STRENGTH), Utils.asInt(SUPERCONSTRUCT1_SMODS));
+            tooltip.addPara(Utils.getString("items.superconstruct1RightClick"), opad, b, Misc.getHighlightColor(), Utils.asInt(SUPERCONSTRUCT1_MP), Utils.asPercent(SUPERCONSTRUCT1_STRENGTH), Utils.asInt(SUPERCONSTRUCT1_SMODS));
         }
         else if (type == Type.TYPE_2) {
-            tooltip.addPara(Utils.getString("sms_items.superconstruct2RightClick"), opad, b, Misc.getHighlightColor(), Utils.asPercent(SUPERCONSTRUCT2_STRENGTH));
+            tooltip.addPara(Utils.getString("items.superconstruct2RightClick"), opad, b, Misc.getHighlightColor(), Utils.asPercent(SUPERCONSTRUCT2_STRENGTH));
         } else if (type == Type.TYPE_3) {
-            tooltip.addPara(Utils.getString("sms_items.superconstruct3RightClick"), opad, b, Misc.getHighlightColor(), Global.getSettings().getSkillSpec("sms_shared_knowledge").getName());
+            tooltip.addPara(Utils.getString("items.superconstruct3RightClick"), opad, b, Misc.getHighlightColor(), Global.getSettings().getSkillSpec("sms_shared_knowledge").getName());
         }
     }
 
@@ -103,14 +103,14 @@ public class SuperconstructPlugin extends KnowledgeConstructPlugin {
             Global.getSector().getPlayerStats().getDynamic().getMod(MasteryEffect.GLOBAL_MASTERY_STRENGTH_MOD).modifyPercent(SUPERCONSTRUCT2_MODIFIERID, 100f*SUPERCONSTRUCT2_STRENGTH);
             Global.getSector().getPersistentData().put(MasteryUtils.CONSTRUCT_MP_OVERRIDE_KEY, SUPERCONSTRUCT2_NEWMPCOST);
             var messageDisplay = Global.getSector().getCampaignUI().getMessageDisplay();
-            messageDisplay.addMessage(String.format(Utils.getString("sms_items.superconstruct2MessageDisplay1"), Utils.asPercent(SUPERCONSTRUCT2_STRENGTH)), Settings.MASTERY_COLOR);
+            messageDisplay.addMessage(String.format(Utils.getString("items.superconstruct2MessageDisplay1"), Utils.asPercent(SUPERCONSTRUCT2_STRENGTH)), Settings.MASTERY_COLOR);
             Global.getSoundPlayer().playUISound("ui_neural_transfer_complete", 1, 1);
         } else if (type == Type.TYPE_3) {
             Global.getSector().getPlayerStats().setSkillLevel("sms_shared_knowledge", 2f);
             var messageDisplay = Global.getSector().getCampaignUI().getMessageDisplay();
             String name = Global.getSettings().getSkillSpec("sms_shared_knowledge").getName();
-            messageDisplay.addMessage(String.format(Utils.getString("sms_items.superconstruct3MessageDisplay1"), name), Misc.getHighlightColor());
-            messageDisplay.addMessage(String.format(Utils.getString("sms_items.superconstruct3MessageDisplay2"), name), Misc.getHighlightColor());
+            messageDisplay.addMessage(String.format(Utils.getString("items.superconstruct3MessageDisplay1"), name), Misc.getHighlightColor());
+            messageDisplay.addMessage(String.format(Utils.getString("items.superconstruct3MessageDisplay2"), name), Misc.getHighlightColor());
             Global.getSoundPlayer().playUISound("ui_neural_transfer_complete", 1, 1);
         }
     }

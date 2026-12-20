@@ -63,7 +63,7 @@ public class sms_cBlankConstruct extends BaseCommandPlugin {
                     private void addMPFromBlankConstructAndDismiss(ShipHullSpecAPI spec, float mpAmount, int numItemsUsed) {
                         ShipMastery.addPlayerMasteryPoints(spec, mpAmount, false, false, ShipMastery.MasteryGainSource.ITEM);
                         var messageDisplay = Global.getSector().getCampaignUI().getMessageDisplay();
-                        messageDisplay.addMessage(String.format(Utils.getString("sms_messages.gainedMPSingle"), Utils.asInt(mpAmount) + " " + Utils.getString("sms_misc.XP"), spec.getHullNameWithDashClass()), Settings.MASTERY_COLOR);
+                        messageDisplay.addMessage(String.format(Utils.getString("messages.gainedMPSingle"), Utils.asInt(mpAmount) + " " + Utils.getString("misc.XP"), spec.getHullNameWithDashClass()), Settings.MASTERY_COLOR);
                         Global.getSoundPlayer().playUISound("ui_neural_transfer_complete", 1, 1);
                         helper.removeFromClickedStackFirst(numItemsUsed);
                         dialog.dismiss();
@@ -84,9 +84,9 @@ public class sms_cBlankConstruct extends BaseCommandPlugin {
                                 member.getVariant().addPermaMod("sms_superconstruct_hullmod", false);
                                 ShipMastery.addPlayerMasteryPoints(spec, SuperconstructPlugin.SUPERCONSTRUCT1_MP, false, false, ShipMastery.MasteryGainSource.ITEM);
                                 var messageDisplay = Global.getSector().getCampaignUI().getMessageDisplay();
-                                messageDisplay.addMessage(String.format(Utils.getString("sms_messages.gainedMPSingle"), SuperconstructPlugin.SUPERCONSTRUCT1_MP + " " + Utils.getString("sms_misc.XP"), spec.getHullNameWithDashClass()), Settings.MASTERY_COLOR);
-                                messageDisplay.addMessage(String.format(Utils.getString("sms_items.superconstruct1MessageDisplay1"), Utils.asPercent(SuperconstructPlugin.SUPERCONSTRUCT1_STRENGTH)), Settings.MASTERY_COLOR);
-                                messageDisplay.addMessage(String.format(Utils.getString("sms_items.superconstruct1MessageDisplay2"), "" + SuperconstructPlugin.SUPERCONSTRUCT1_SMODS), Settings.MASTERY_COLOR);
+                                messageDisplay.addMessage(String.format(Utils.getString("messages.gainedMPSingle"), SuperconstructPlugin.SUPERCONSTRUCT1_MP + " " + Utils.getString("misc.XP"), spec.getHullNameWithDashClass()), Settings.MASTERY_COLOR);
+                                messageDisplay.addMessage(String.format(Utils.getString("items.superconstruct1MessageDisplay1"), Utils.asPercent(SuperconstructPlugin.SUPERCONSTRUCT1_STRENGTH)), Settings.MASTERY_COLOR);
+                                messageDisplay.addMessage(String.format(Utils.getString("items.superconstruct1MessageDisplay2"), "" + SuperconstructPlugin.SUPERCONSTRUCT1_SMODS), Settings.MASTERY_COLOR);
                                 Global.getSoundPlayer().playUISound("ui_neural_transfer_complete", 1, 1);
                                 helper.removeFromClickedStackFirst(1);
                                 dialog.dismiss();
@@ -98,7 +98,7 @@ public class sms_cBlankConstruct extends BaseCommandPlugin {
                                     addMPFromBlankConstructAndDismiss(spec, MasterySharingHandler.SHARED_MASTERY_MP_GAIN, 1);
                                     return;
                                 }
-                                DeferredActionPlugin.performLater(() -> dialog.showCustomDialog(450f, 110f, new CampaignUtils.TextFieldDelegate(Utils.getString("sms_items.selectQuantity"), "1") {
+                                DeferredActionPlugin.performLater(() -> dialog.showCustomDialog(450f, 110f, new CampaignUtils.TextFieldDelegate(Utils.getString("items.selectQuantity"), "1") {
                                     @Override
                                     public void onConfirm(String text) {
                                         try {
@@ -121,7 +121,7 @@ public class sms_cBlankConstruct extends BaseCommandPlugin {
                                     }
 
                                     private void error() {
-                                        Global.getSector().getCampaignUI().getMessageDisplay().addMessage(Utils.getString("sms_items.invalidQuantity"), Misc.getNegativeHighlightColor());
+                                        Global.getSector().getCampaignUI().getMessageDisplay().addMessage(Utils.getString("items.invalidQuantity"), Misc.getNegativeHighlightColor());
                                         dialog.dismissAsCancel();
                                     }
                                 }), 0f);

@@ -20,7 +20,7 @@ public class DriveFieldStabilizerBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DriveFieldStabilizerBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.DriveFieldStabilizerBoost")).params(
                 Global.getSettings().getHullModSpec("drive_field_stabilizer").getDisplayName(),
                 Utils.asInt(getBoost(getStrength(selectedVariant))));
     }

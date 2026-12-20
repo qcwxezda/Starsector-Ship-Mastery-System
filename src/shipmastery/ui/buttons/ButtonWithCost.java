@@ -83,23 +83,23 @@ public abstract class ButtonWithCost extends ButtonWithIcon {
             float bxp = getBxpFraction();
             String bxpStr = Utils.asPercent(bxp);
             int sp = Global.getSector().getPlayerStats().getStoryPoints();
-            String pointOrPoints = sp == 1 ? Utils.getString("sms_misc.storyPoint") : Utils.getString("sms_misc.storyPoints");
+            String pointOrPoints = sp == 1 ? Utils.getString("misc.storyPoint") : Utils.getString("misc.storyPoints");
             if (bxp <= 0f) {
                 spLabel.setText(String.format(
-                        Utils.getString("sms_misc.requiresStoryPointNoBonus"),
-                        Utils.getString("sms_misc.storyPoint"),
+                        Utils.getString("misc.requiresStoryPointNoBonus"),
+                        Utils.getString("misc.storyPoint"),
                         "" + sp,
                         pointOrPoints));
-                spLabel.setHighlight(Utils.getString("sms_misc.storyPoint"), "" + sp, pointOrPoints);
+                spLabel.setHighlight(Utils.getString("misc.storyPoint"), "" + sp, pointOrPoints);
                 spLabel.setHighlightColor(hasEnoughSP ? Misc.getStoryOptionColor() : Settings.NEGATIVE_HIGHLIGHT_COLOR);
             } else {
                 spLabel.setText(String.format(
-                        Utils.getString("sms_misc.requiresStoryPointWithBonus"),
-                        Utils.getString("sms_misc.storyPoint"),
+                        Utils.getString("misc.requiresStoryPointWithBonus"),
+                        Utils.getString("misc.storyPoint"),
                         bxpStr,
                         "" + sp,
                         pointOrPoints));
-                spLabel.setHighlight(Utils.getString("sms_misc.storyPoint"), bxpStr, "" + sp, pointOrPoints);
+                spLabel.setHighlight(Utils.getString("misc.storyPoint"), bxpStr, "" + sp, pointOrPoints);
                 Color hc = hasEnoughSP ? Misc.getStoryOptionColor() : Settings.NEGATIVE_HIGHLIGHT_COLOR;
                 spLabel.setHighlightColors(hc, Misc.getStoryOptionColor(), hc, hc);
             }

@@ -32,7 +32,7 @@ public class EmptyMountsReduceFlux extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.EmptyMountsReduceFlux"))
+        return MasteryDescription.init(Utils.getString("descriptions.EmptyMountsReduceFlux"))
                 .params(Utils.asPercent(getReduction(WeaponAPI.WeaponSize.SMALL)),
                                          Utils.asPercent(getReduction(WeaponAPI.WeaponSize.MEDIUM)),
                                          Utils.asPercent(getReduction(WeaponAPI.WeaponSize.LARGE)))
@@ -42,7 +42,7 @@ public class EmptyMountsReduceFlux extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.EmptyMountsReduceFluxPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("descriptions.EmptyMountsReduceFluxPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override

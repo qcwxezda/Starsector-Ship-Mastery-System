@@ -102,7 +102,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
 
     @Override
     public Set<String> getIntelTags(SectorMapAPI map) {
-        return new HashSet<>(Collections.singleton(Utils.getString("sms_recentBattles.tagName")));
+        return new HashSet<>(Collections.singleton(Utils.getString("recentBattles.tagName")));
     }
 
     @Override
@@ -112,7 +112,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
 
     @Override
     public void createIntelInfo(TooltipMakerAPI info, ListInfoMode mode) {
-        info.addPara(Utils.getString("sms_recentBattles.title"), 0f,
+        info.addPara(Utils.getString("recentBattles.title"), 0f,
                      new Color[] {fleets.get(0).getFaction().getBaseUIColor(), getTitleColor(mode), getTitleColor(mode)},
                      getName(), dateString, foughtLocation.getName());
     }
@@ -121,7 +121,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
     public String getName() {
         String name = fleets.get(0).getNameWithFactionKeepCase();
         if (fleets.size() > 1) {
-            name += Utils.getString("sms_recentBattles.alliesSuffix");
+            name += Utils.getString("recentBattles.alliesSuffix");
         }
         return name;
     }
@@ -259,7 +259,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
         CustomPanelAPI membersListPanel = shipsPanel.createCustomPanel(shipsPanelWidth, membersListHeight, null);
 
         TooltipMakerAPI membersHeader = membersListPanel.createUIElement(shipsPanelWidth, 20f, false);
-        membersHeader.addSectionHeading(Utils.getString("sms_recentBattles.fleetDataHeader"), faction.getBaseUIColor(), faction.getDarkUIColor(), Alignment.MID, 0f);
+        membersHeader.addSectionHeading(Utils.getString("recentBattles.fleetDataHeader"), faction.getBaseUIColor(), faction.getDarkUIColor(), Alignment.MID, 0f);
         membersListPanel.addUIElement(membersHeader).inTL(0f, 0f);
         TooltipMakerAPI membersList = membersListPanel.createUIElement(shipsPanelWidth, membersListHeight - 20f, true);
         List<FleetMemberAPI> members = new ArrayList<>();
@@ -315,8 +315,8 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             CustomPanelAPI selectedPanel = shipsPanel.createCustomPanel(shipsPanelWidth, (int) (height/2f), null);
             TooltipMakerAPI moreInfoHeader = selectedPanel.createUIElement(shipsPanelWidth, 20f, false);
             String officerDataTitle = selectedFleetMember.getCaptain().isDefault()
-                    ? Utils.getString("sms_recentBattles.officerDataTitle")
-                    : String.format(Utils.getString("sms_recentBattles.officerDataTitleWithName"), selectedFleetMember.getCaptain().getNameString());
+                    ? Utils.getString("recentBattles.officerDataTitle")
+                    : String.format(Utils.getString("recentBattles.officerDataTitleWithName"), selectedFleetMember.getCaptain().getNameString());
             moreInfoHeader.addSectionHeading(officerDataTitle, specificFaction.getBaseUIColor(), specificFaction.getDarkUIColor(), Alignment.MID, 0f);
             selectedPanel.addUIElement(moreInfoHeader).inTL(0f, 0f);
 
@@ -342,7 +342,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
                     }
                 }
                 officerDisplay.addSectionHeading(
-                        Utils.getString("sms_recentBattles.admiralSkillsTitle"),
+                        Utils.getString("recentBattles.admiralSkillsTitle"),
                         specificFaction.getBaseUIColor(),
                         specificFaction.getDarkUIColor(),
                         Alignment.MID,
@@ -355,7 +355,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             }
 
             officerDisplay.addSectionHeading(
-                    Utils.getString("sms_recentBattles.combatSkillsTitle"),
+                    Utils.getString("recentBattles.combatSkillsTitle"),
                     specificFaction.getBaseUIColor(),
                     specificFaction.getDarkUIColor(),
                     Alignment.MID,
@@ -379,27 +379,27 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
         }
 
         TooltipMakerAPI buttons = buttonsPanel.createUIElement(325f, height, false);
-        buttons.addSectionHeading(Utils.getString("sms_recentBattles.summaryHeader"), Alignment.MID, 0f);
-        buttons.addPara(Utils.getString("sms_recentBattles.deployPoints"), 20f, Misc.getHighlightColor(), "" + (int) deployPoints).setAlignment(Alignment.MID);
-        buttons.addPara(Utils.getString("sms_recentBattles.fleetPoints"), 20f, Misc.getHighlightColor(), "" + (int) fleetPoints).setAlignment(Alignment.MID);
-        buttons.addSectionHeading(Utils.getString("sms_recentBattles.battleOptionsHeader"), Alignment.MID, 20f);
-        buttons.addButton(Utils.getString("sms_recentBattles.replayButton"), REPLAY_BUTTON_ID, 300f, 20f, 40f).setShortcut(20, true);
-        buttons.addPara(Utils.getString("sms_recentBattles.replayDesc"), 10f);
-        ButtonAPI soloButton = buttons.addButton(Utils.getString("sms_recentBattles.soloReplayButton"), SOLO_REPLAY_BUTTON_ID, 300f, 20f, 40f);
+        buttons.addSectionHeading(Utils.getString("recentBattles.summaryHeader"), Alignment.MID, 0f);
+        buttons.addPara(Utils.getString("recentBattles.deployPoints"), 20f, Misc.getHighlightColor(), "" + (int) deployPoints).setAlignment(Alignment.MID);
+        buttons.addPara(Utils.getString("recentBattles.fleetPoints"), 20f, Misc.getHighlightColor(), "" + (int) fleetPoints).setAlignment(Alignment.MID);
+        buttons.addSectionHeading(Utils.getString("recentBattles.battleOptionsHeader"), Alignment.MID, 20f);
+        buttons.addButton(Utils.getString("recentBattles.replayButton"), REPLAY_BUTTON_ID, 300f, 20f, 40f).setShortcut(20, true);
+        buttons.addPara(Utils.getString("recentBattles.replayDesc"), 10f);
+        ButtonAPI soloButton = buttons.addButton(Utils.getString("recentBattles.soloReplayButton"), SOLO_REPLAY_BUTTON_ID, 300f, 20f, 40f);
         soloButton.setShortcut(21, true);
         soloButton.setEnabled(selectedFleetMember != null);
-        buttons.addPara(Utils.getString("sms_recentBattles.soloReplayDesc"), 10f);
-        buttons.addButton(isImportant() ? Utils.getString("sms_recentBattles.unpinButton") : Utils.getString("sms_recentBattles.pinButton"), SAVE_BUTTON_ID, 300f, 20f, 40f).setShortcut(22, true);
-        buttons.addPara(Utils.getString("sms_recentBattles.pinDesc"), 10f, Misc.getHighlightColor(), "" + MAX_SIZE);
+        buttons.addPara(Utils.getString("recentBattles.soloReplayDesc"), 10f);
+        buttons.addButton(isImportant() ? Utils.getString("recentBattles.unpinButton") : Utils.getString("recentBattles.pinButton"), SAVE_BUTTON_ID, 300f, 20f, 40f).setShortcut(22, true);
+        buttons.addPara(Utils.getString("recentBattles.pinDesc"), 10f, Misc.getHighlightColor(), "" + MAX_SIZE);
         buttons.addSpacer(20f);
-        addDeleteButton(buttons, 300f, Utils.getString("sms_recentBattles.deleteButton"));
+        addDeleteButton(buttons, 300f, Utils.getString("recentBattles.deleteButton"));
         buttonsPanel.addUIElement(buttons).inMid();
         panel.addComponent(buttonsPanel).rightOfMid(shipsPanel, 0f);
     }
 
     @Override
     protected void createDeleteConfirmationPrompt(TooltipMakerAPI prompt) {
-        prompt.addPara(Utils.getString("sms_recentBattles.deleteConfirm"), Misc.getTextColor(), 0f);
+        prompt.addPara(Utils.getString("recentBattles.deleteConfirm"), Misc.getTextColor(), 0f);
     }
 
     @Override

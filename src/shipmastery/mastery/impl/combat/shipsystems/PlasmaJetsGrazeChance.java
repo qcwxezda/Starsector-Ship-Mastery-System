@@ -28,7 +28,7 @@ public class PlasmaJetsGrazeChance extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.PlasmaJetsGrazeChance"))
+        return MasteryDescription.init(Utils.getString("descriptions.PlasmaJetsGrazeChance"))
                 .params(getSystemName(), Utils.asPercent(DAMAGE_MULT))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -36,7 +36,7 @@ public class PlasmaJetsGrazeChance extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.PlasmaJetsGrazeChancePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("descriptions.PlasmaJetsGrazeChancePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -83,9 +83,9 @@ public class PlasmaJetsGrazeChance extends ShipSystemEffect {
                     ship,
                     id,
                     "graphics/icons/hullsys/displacer.png",
-                    Utils.getString("sms_descriptions.PlasmaJetsGrazeChanceTitle"),
+                    Utils.getString("descriptions.PlasmaJetsGrazeChanceTitle"),
                     String.format(
-                            Utils.getString("sms_descriptions.PlasmaJetsGrazeChanceDesc1"),
+                            Utils.getString("descriptions.PlasmaJetsGrazeChanceDesc1"),
                             Utils.asPercentNoDecimal(getGrazeChance()),
                             Utils.asPercent(1f-DAMAGE_MULT)),
                     false);

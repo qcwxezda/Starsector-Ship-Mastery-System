@@ -22,7 +22,7 @@ public class MaxOPForHull extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         MasteryDescription description = makeGenericDescription(
-                Utils.getString("sms_descriptions.MaxOPForHull"),
+                Utils.getString("descriptions.MaxOPForHull"),
                 null,
                 true,
                 false,
@@ -62,7 +62,7 @@ public class MaxOPForHull extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.MaxOPForHullPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.MaxOPForHullPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.absValueAsPercent(1f - MAX_HULL_MODIFIER),
                         Utils.absValueAsPercent(1f - MIN_HULL_MODIFIER));
     }

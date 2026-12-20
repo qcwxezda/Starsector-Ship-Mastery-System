@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 public class TemporalShellCRDegradation extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.TemporalShellCRDegradation")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.TemporalShellCRDegradation")).params(
                 getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

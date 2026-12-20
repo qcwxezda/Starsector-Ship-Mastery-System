@@ -26,7 +26,7 @@ public class SkimmerEMP extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         int hullSize = Utils.hullSizeToInt(selectedVariant.getHullSize());
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.SkimmerEMP"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.SkimmerEMP"))
                                  .params(
                                          getSystemName(),
                                          Utils.asInt(strength),
@@ -38,7 +38,7 @@ public class SkimmerEMP extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.SkimmerEMPPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.SkimmerEMPPost"), 0f);
     }
 
     @Override

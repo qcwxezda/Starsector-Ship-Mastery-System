@@ -13,13 +13,13 @@ public class AAFRangeDamage extends ShipSystemEffect {
     static final float[] FLUX_PER_SECOND = new float[] {50f, 100f, 150f, 200f};
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.AAFRangeDamage")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.AAFRangeDamage")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.AAFRangeDamagePost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.AAFRangeDamagePost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.asInt(FLUX_PER_SECOND[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }
 
@@ -61,8 +61,8 @@ public class AAFRangeDamage extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/ammo_feeder.png",
-                    Utils.getString("sms_descriptions.AAFRangeDamageTitle"),
-                    String.format(Utils.getString("sms_descriptions.AAFRangeDamageDesc1"), Utils.asPercentNoDecimal(effectLevel)),
+                    Utils.getString("descriptions.AAFRangeDamageTitle"),
+                    String.format(Utils.getString("descriptions.AAFRangeDamageDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                     false);
         }
     }

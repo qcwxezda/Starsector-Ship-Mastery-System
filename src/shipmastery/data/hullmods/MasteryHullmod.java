@@ -66,7 +66,7 @@ public class MasteryHullmod extends BaseHullMod {
                 float frac = (float) (op - maxOp) / maxOp;
                 float penalty = Math.min(1f, frac * 100f * Settings.CR_PENALTY_PER_EXCESS_OP_PERCENT);
                 if (penalty > 0f) {
-                    stats.getMaxCombatReadiness().modifyFlat(id, -penalty, Utils.getString("sms_misc.excessOP"));
+                    stats.getMaxCombatReadiness().modifyFlat(id, -penalty, Utils.getString("misc.excessOP"));
                 }
             }
             // Penalize CR for reject humanity background if officered by human
@@ -76,7 +76,7 @@ public class MasteryHullmod extends BaseHullMod {
                     stats.getMaxCombatReadiness().modifyFlat(
                             RejectHumanity.MODIFIER_ID,
                             -RejectHumanity.CREWED_CR_REDUCTION,
-                            Utils.getString("sms_backgrounds.rejectHumanityCRPenaltyDesc"));
+                            Utils.getString("backgrounds.rejectHumanityCRPenaltyDesc"));
                 }
             }
         }

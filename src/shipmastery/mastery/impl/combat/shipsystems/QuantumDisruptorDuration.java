@@ -14,7 +14,7 @@ public class QuantumDisruptorDuration extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float str = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.QuantumDisruptorDuration"))
+                .initDefaultHighlight(Utils.getString("descriptions.QuantumDisruptorDuration"))
                 .params(getSystemName(), Utils.asPercent(str), Utils.asPercent(str * 0.1f));
     }
 

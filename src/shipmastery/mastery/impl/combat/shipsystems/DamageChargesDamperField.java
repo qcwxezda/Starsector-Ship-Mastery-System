@@ -24,20 +24,20 @@ import java.awt.Color;
 public class DamageChargesDamperField extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DamageChargesDamperField")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.DamageChargesDamperField")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.DamageChargesDamperFieldPost"),
+                Utils.getString("descriptions.DamageChargesDamperFieldPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(minChargePerHit(selectedVariant)),
                 Utils.asPercent(maxChargePerHit(selectedVariant)));
         tooltip.addPara(
-                Utils.getString("sms_descriptions.DamageChargesDamperFieldPost2"),
+                Utils.getString("descriptions.DamageChargesDamperFieldPost2"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(minDRPerHit(selectedVariant)),
@@ -123,8 +123,8 @@ public class DamageChargesDamperField extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Utils.getString("sms_descriptions.DamageChargesDamperFieldTitle"),
-                        String.format(Utils.getString("sms_descriptions.DamageChargesDamperFieldDesc1"), Utils.asPercentNoDecimal(nextActivationExtraDR * effectLevel)),
+                        Utils.getString("descriptions.DamageChargesDamperFieldTitle"),
+                        String.format(Utils.getString("descriptions.DamageChargesDamperFieldDesc1"), Utils.asPercentNoDecimal(nextActivationExtraDR * effectLevel)),
                         false);
             }
         }
@@ -178,9 +178,9 @@ public class DamageChargesDamperField extends ShipSystemEffect {
                             ship,
                             id,
                             "graphics/icons/hullsys/damper_field.png",
-                            Utils.getString("sms_descriptions.DamageChargesDamperFieldTitle"),
+                            Utils.getString("descriptions.DamageChargesDamperFieldTitle"),
                             String.format(
-                                    Utils.getString("sms_descriptions.DamageChargesDamperFieldDesc2"),
+                                    Utils.getString("descriptions.DamageChargesDamperFieldDesc2"),
                                     Utils.asPercentNoDecimal(nextActivationExtraDR)),
                             false);
                 }

@@ -11,7 +11,7 @@ import shipmastery.util.Utils;
 public class SModMPCost extends AdditiveMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return makeGenericDescriptionStatic(Utils.getString("sms_descriptions.SModMPCost"), Utils.getString("sms_descriptions.SModMPCostNeg"), true, getIncreasePlayer());
+        return makeGenericDescriptionStatic(Utils.getString("descriptions.SModMPCost"), Utils.getString("descriptions.SModMPCostNeg"), true, getIncreasePlayer());
     }
 
     @Override

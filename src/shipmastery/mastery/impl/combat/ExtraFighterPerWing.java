@@ -21,14 +21,14 @@ public class ExtraFighterPerWing extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.ExtraFighterPerWing")).params(MIN_FIGHTERS_PER_WING).colors(
+        return MasteryDescription.init(Utils.getString("descriptions.ExtraFighterPerWing")).params(MIN_FIGHTERS_PER_WING).colors(
                 Misc.getTextColor());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ExtraFighterPerWingPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.ExtraFighterPerWingPost"), 0f);
     }
 
     @Override

@@ -29,6 +29,6 @@ public class ExtradimensionalRearrangementD3 extends BaseHullMod {
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangementD3Effect"), 8f);
+        tooltip.addPara(Utils.getString("hullmods.rearrangementD3Effect"), 8f);
     }
 }

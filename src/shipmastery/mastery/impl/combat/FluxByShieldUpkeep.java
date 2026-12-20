@@ -16,7 +16,7 @@ public class FluxByShieldUpkeep extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FluxByShieldUpkeepPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.FluxByShieldUpkeepPost"), 0f);
     }
 
     @Override
@@ -36,8 +36,8 @@ public class FluxByShieldUpkeep extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float increase = Math.max(getStrengthForPlayer(), -1f);
         return MultiplicativeMasteryEffect.makeGenericDescriptionStatic(
-                Utils.getString("sms_descriptions.FluxByShieldUpkeep"),
-                Utils.getString("sms_descriptions.FluxByShieldUpkeepNeg"),
+                Utils.getString("descriptions.FluxByShieldUpkeep"),
+                Utils.getString("descriptions.FluxByShieldUpkeepNeg"),
                 increase > 0f,
                 true,
                 false,

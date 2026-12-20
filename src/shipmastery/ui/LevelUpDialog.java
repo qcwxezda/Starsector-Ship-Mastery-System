@@ -136,7 +136,7 @@ public class LevelUpDialog {
         }
 
         DialogDismissed listener = new DialogDismissed();
-        ReflectionUtils.GenericDialogData data = ReflectionUtils.showGenericDialog("", Utils.getString("sms_misc.confirm"), Utils.getString("sms_misc.cancel"), width, height, listener);
+        ReflectionUtils.GenericDialogData data = ReflectionUtils.showGenericDialog("", Utils.getString("misc.confirm"), Utils.getString("misc.cancel"), width, height, listener);
         if (data == null) return;
         listener.setConfirmButton(data.confirmButton);
 
@@ -152,7 +152,7 @@ public class LevelUpDialog {
         if (isEnhance) {
             levelUpTitle.setTitleFontColor(Misc.getStoryOptionColor());
         }
-        levelUpTitle.addTitle(String.format(isEnhance ? Utils.getString("sms_masteryPanel.enhanceSelect") :Utils.getString("sms_masteryPanel.levelUpSelect"), Utils.getRestoredHullSpec(spec).getHullNameWithDashClass())).setAlignment(Alignment.MID);
+        levelUpTitle.addTitle(String.format(isEnhance ? Utils.getString("masteryPanel.enhanceSelect") :Utils.getString("masteryPanel.levelUpSelect"), Utils.getRestoredHullSpec(spec).getHullNameWithDashClass())).setAlignment(Alignment.MID);
         panel.addUIElement(levelUpTitle).inTR(30f, 25f);
 
         TooltipMakerAPI outline = panel.createUIElement(displayW, displayH, false);

@@ -20,8 +20,8 @@ public class RangeIfNoBonuses extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.RangeIfNoBonuses"),
-                Utils.getString("sms_descriptions.RangeIfNoBonusesNeg"),
+                Utils.getString("descriptions.RangeIfNoBonuses"),
+                Utils.getString("descriptions.RangeIfNoBonusesNeg"),
                 true,
                 false,
                 getIncreaseFor(Global.getSector().getPlayerPerson(), getHullSpec()));
@@ -62,7 +62,7 @@ public class RangeIfNoBonuses extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.RangeIfNoBonusesPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.RangeIfNoBonusesPost") + " ", 0f);
     }
 
     public float getIncreaseFor(ShipAPI ship, ShipHullSpecAPI spec) {

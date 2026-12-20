@@ -57,7 +57,7 @@ public class SModCapacityAsFractionOfMax extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.SModCapacity"))
+                .init(Utils.getString("descriptions.SModCapacity"))
                 .params(getIncrease())
                 .colors(Misc.getTextColor());
     }

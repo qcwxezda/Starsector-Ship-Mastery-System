@@ -16,13 +16,13 @@ public class VambraceBonuses extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.VambraceBonuses"))
+                .initDefaultHighlight(Utils.getString("descriptions.VambraceBonuses"))
                 .params(Utils.asPercent(strength), Utils.asFloatOneDecimal(1000f*strength), Utils.asFloatOneDecimal(100f*strength), Utils.asPercent(5f*strength));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.VambraceBonusesPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.VambraceBonusesPost"), 0f);
     }
 
     @Override

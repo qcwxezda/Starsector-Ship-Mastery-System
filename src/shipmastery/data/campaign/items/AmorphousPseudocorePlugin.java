@@ -26,7 +26,7 @@ public class AmorphousPseudocorePlugin extends BasePseudocorePlugin implements H
                 tooltip,
                 Misc.getHighlightColor(),
                 spec.getName());
-        tooltip.addPara(Utils.getString("sms_items.amorphousCorePersonalityText"),
+        tooltip.addPara(Utils.getString("items.amorphousCorePersonalityText"),
                 10f,
                 Misc.getTextColor(),
                 Misc.getHighlightColor(),

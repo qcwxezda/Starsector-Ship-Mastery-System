@@ -16,7 +16,7 @@ import java.util.Set;
 public class FMRRegen extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FMRRegen")).params(getSystemName(),
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FMRRegen")).params(getSystemName(),
                                                                                              Utils.asPercent(getStrengthForPlayer()));
     }
 
@@ -30,7 +30,7 @@ public class FMRRegen extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FMRRegenPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, "" + 1);
+        tooltip.addPara(Utils.getString("descriptions.FMRRegenPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, "" + 1);
     }
 
     @Override

@@ -21,7 +21,7 @@ public class BestOfTheBest {
 
     public static class Level0 implements DescriptionSkillEffect {
         public String getString() {
-            return Utils.getString("sms_skills.bestOfTheBestDesc3");
+            return Utils.getString("skills.bestOfTheBestDesc3");
         }
         public Color[] getHighlightColors() {
             return null;
@@ -38,7 +38,7 @@ public class BestOfTheBest {
     public static class Level1 implements CharacterStatsSkillEffect {
         @Override
         public String getEffectDescription(float level) {
-            return String.format(Utils.getString("sms_skills.bestOfTheBestDesc"), Utils.asPercent(MASTERY_BONUS));
+            return String.format(Utils.getString("skills.bestOfTheBestDesc"), Utils.asPercent(MASTERY_BONUS));
         }
 
         @Override
@@ -81,7 +81,7 @@ public class BestOfTheBest {
         @Override
         public void apply(MutableShipStatsAPI stats, ShipAPI.HullSize hullSize, String id, float level) {
             if (isCapitalAndOfficer(stats)) {
-                stats.getMaxCombatReadiness().modifyFlat(id, CR_BONUS, Utils.getString("sms_skills.bestOfTheBestCRDesc"));
+                stats.getMaxCombatReadiness().modifyFlat(id, CR_BONUS, Utils.getString("skills.bestOfTheBestCRDesc"));
                 stats.getHullBonus().modifyMult(id, 1f + STATS_BONUS);
                 stats.getFluxCapacity().modifyMult(id, 1f + STATS_BONUS);
             }
@@ -100,9 +100,9 @@ public class BestOfTheBest {
             init(stats, skill);
             float opad = 10f;
 			Color c = Misc.getBasePlayerColor();
-            info.addPara(Utils.getString("sms_misc.scopePrefix"), opad + 5f, Misc.getGrayColor(), c, Utils.getString("sms_skills.bestOfTheBestScope"));
+            info.addPara(Utils.getString("misc.scopePrefix"), opad + 5f, Misc.getGrayColor(), c, Utils.getString("skills.bestOfTheBestScope"));
 			info.addSpacer(opad);
-            info.addPara(Utils.getString("sms_skills.bestOfTheBestDesc2"), 0f, hc, hc, Utils.asPercent(CR_BONUS), Utils.asPercent(STATS_BONUS), Utils.asPercent(STATS_BONUS));
+            info.addPara(Utils.getString("skills.bestOfTheBestDesc2"), 0f, hc, hc, Utils.asPercent(CR_BONUS), Utils.asPercent(STATS_BONUS), Utils.asPercent(STATS_BONUS));
         }
 
         @Override

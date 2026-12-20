@@ -26,7 +26,7 @@ public class ReactiveFortressShield extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ReactiveFortressShield"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ReactiveFortressShield"))
                                  .params(getSystemName(),
                                          Utils.asPercent(strength),
                                          Utils.asFloatOneDecimal(strength*5000f),
@@ -37,7 +37,7 @@ public class ReactiveFortressShield extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.ReactiveFortressShieldPost"),
+                Utils.getString("descriptions.ReactiveFortressShieldPost"),
                 0f,
                 Misc.getTextColor(),
                 Utils.asFloatOneDecimal(BASE_RANGE[Utils.hullSizeToInt(selectedVariant.getHullSize())]),

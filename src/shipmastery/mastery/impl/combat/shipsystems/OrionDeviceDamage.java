@@ -29,7 +29,7 @@ public class OrionDeviceDamage extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.OrionDeviceDamage")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.OrionDeviceDamage")).params(getSystemName());
     }
 
     @Override
@@ -41,7 +41,7 @@ public class OrionDeviceDamage extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.OrionDeviceDamagePost"),
+                Utils.getString("descriptions.OrionDeviceDamagePost"),
                 0f,
                 new Color[]{Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor(), Misc.getTextColor()},
                 Utils.asInt(getStrengthForPlayer()),

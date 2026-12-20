@@ -25,7 +25,7 @@ public class ShieldEfficiencyNearbyEnemies extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.ShieldEfficiencyNearbyEnemies"))
+                .init(Utils.getString("descriptions.ShieldEfficiencyNearbyEnemies"))
                 .params(Utils.asPercent(getStrength(selectedVariant)), Utils.asInt(getRange(selectedVariant)))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -34,7 +34,7 @@ public class ShieldEfficiencyNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.ShieldEfficiencyNearbyEnemiesPost"),
+                Utils.getString("descriptions.ShieldEfficiencyNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 "" + MAX_EFFECT_STACKS,
@@ -96,8 +96,8 @@ public class ShieldEfficiencyNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/fortress_shield.png",
-                        Utils.getString("sms_descriptions.ShieldEfficiencyNearbyEnemiesTitle"),
-                        String.format(Utils.getString("sms_descriptions.ShieldEfficiencyNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
+                        Utils.getString("descriptions.ShieldEfficiencyNearbyEnemiesTitle"),
+                        String.format(Utils.getString("descriptions.ShieldEfficiencyNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
                         false);
             }
         }

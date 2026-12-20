@@ -27,7 +27,7 @@ public class sms_cNucleusRequestAdmin extends BaseCommandPlugin {
         private final Map<String, MemoryAPI> memoryMap;
 
         private RequestAdminDelegate(InteractionDialogAPI dialog, Map<String, MemoryAPI> memoryMap) {
-            super(Utils.getString("sms_campaign.adminPromptText"));
+            super(Utils.getString("campaign.adminPromptText"));
             this.dialog = dialog;
             this.memoryMap = memoryMap;
         }
@@ -35,15 +35,15 @@ public class sms_cNucleusRequestAdmin extends BaseCommandPlugin {
         @Override
         public void onConfirm(String text) {
             if (text.isBlank()) {
-                dialog.getTextPanel().addPara(Utils.getString("sms_campaign.passcodeBlank"), Misc.getNegativeHighlightColor());
+                dialog.getTextPanel().addPara(Utils.getString("campaign.passcodeBlank"), Misc.getNegativeHighlightColor());
                 return;
             }
             if ("pseudocore7".equals(text)) {
-                dialog.getTextPanel().addPara(Utils.getString("sms_campaign.passcodeRight"), Misc.getPositiveHighlightColor());
+                dialog.getTextPanel().addPara(Utils.getString("campaign.passcodeRight"), Misc.getPositiveHighlightColor());
                 memoryMap.get(MemKeys.GLOBAL).set("$sms_NucleusAdminAccess", true);
                 FireBest.fire(null, dialog, memoryMap, "sms_tNucleusSelectOption");
             } else {
-                dialog.getTextPanel().addPara(Utils.getString("sms_campaign.passcodeWrong"), Misc.getNegativeHighlightColor());
+                dialog.getTextPanel().addPara(Utils.getString("campaign.passcodeWrong"), Misc.getNegativeHighlightColor());
             }
         }
     }

@@ -16,7 +16,7 @@ public class SafetyOverridesBoost extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.SafetyOverridesBoost"))
+                .initDefaultHighlight(Utils.getString("descriptions.SafetyOverridesBoost"))
                 .params(Global.getSettings().getHullModSpec(HullMods.SAFETYOVERRIDES).getDisplayName(), Utils.asFloatOneDecimal(strength), (int) (5f * strength));
     }
 

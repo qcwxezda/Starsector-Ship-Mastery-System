@@ -22,7 +22,7 @@ public class FighterCountDR extends BaseMasteryEffect {
     public static final int MAX_STACKS_PER_WING = 5;
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FighterCountDR")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FighterCountDR")).params(
                 Utils.asInt(getMaxRange(selectedVariant)),
                 Utils.asPercent(getDRPerFighter(selectedVariant)));
     }
@@ -32,7 +32,7 @@ public class FighterCountDR extends BaseMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         int maxStacks = getMaxStacks(selectedVariant);
         tooltip.addPara(
-                Utils.getString("sms_descriptions.FighterCountDRPost"),
+                Utils.getString("descriptions.FighterCountDRPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asInt(maxStacks),
@@ -117,8 +117,8 @@ public class FighterCountDR extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Utils.getString("sms_descriptions.FighterCountDRTitle"),
-                        String.format(Utils.getString("sms_descriptions.FighterCountDRDesc1"), Utils.asPercentNoDecimal(currentStacks * amountPerFighter)),
+                        Utils.getString("descriptions.FighterCountDRTitle"),
+                        String.format(Utils.getString("descriptions.FighterCountDRDesc1"), Utils.asPercentNoDecimal(currentStacks * amountPerFighter)),
                         false);
             }
         }

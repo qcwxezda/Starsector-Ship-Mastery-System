@@ -24,14 +24,14 @@ public class AlphaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotIntegrateReason(FleetMemberAPI member) {
         if (Misc.getCurrSpecialMods(member.getVariant()) > 0)  {
-            return Utils.getString("sms_items.alphaCoreIntegrationCannotAdd");
+            return Utils.getString("items.alphaCoreIntegrationCannotAdd");
         }
         return null;
     }
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.alphaCoreIntegrationEffect"),
+        tooltip.addPara(Utils.getString("items.alphaCoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(STAT_BOOST),

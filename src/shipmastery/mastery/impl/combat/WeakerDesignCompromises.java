@@ -18,7 +18,7 @@ public class WeakerDesignCompromises extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.WeakerDesignCompromises"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.WeakerDesignCompromises"))
                 .params(Global.getSettings().getHullModSpec("design_compromises").getDisplayName(),
                     Utils.asPercent(getStrengthForPlayer()),
                     Utils.asPercent(ENERGY_FLUX_GENERATION_PENALTY_REDUCTION))

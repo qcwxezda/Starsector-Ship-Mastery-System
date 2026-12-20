@@ -110,12 +110,12 @@ public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollIte
                 .map(x -> {
                     var item = new RerollItem(x, randomizedLevels.contains(x), !inactiveLevels.contains(x));
                     if (!item.isRandomized) {
-                        item.disabledReason = Utils.getString("sms_masteryPanel.cantRerollNotRandomized");
+                        item.disabledReason = Utils.getString("masteryPanel.cantRerollNotRandomized");
                     }
                     else if (item.isActive) {
-                        item.disabledReason = Utils.getString("sms_masteryPanel.cantRerollActive");
+                        item.disabledReason = Utils.getString("masteryPanel.cantRerollActive");
                     } else if (item.level > playerLevel) {
-                        item.disabledReason = Utils.getString("sms_masteryPanel.unknownMastery");
+                        item.disabledReason = Utils.getString("masteryPanel.unknownMastery");
                     }
                     return item;
                 })
@@ -146,7 +146,7 @@ public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollIte
 
     @Override
     protected String getTitle() {
-        return Utils.getString("sms_masteryPanel.rerollMasteries");
+        return Utils.getString("masteryPanel.rerollMasteries");
     }
 
     @Override
@@ -193,12 +193,12 @@ public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollIte
 
     @Override
     public String getTooltipTitle() {
-        return Utils.getString("sms_masteryPanel.rerollMasteries");
+        return Utils.getString("masteryPanel.rerollMasteries");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_masteryPanel.rerollTooltip"), 10f);
+        tooltip.addPara(Utils.getString("masteryPanel.rerollTooltip"), 10f);
     }
 
     @Override

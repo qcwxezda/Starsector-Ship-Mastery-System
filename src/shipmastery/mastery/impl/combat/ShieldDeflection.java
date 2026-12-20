@@ -52,7 +52,7 @@ public class ShieldDeflection extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.ShieldDeflection")).params(
+        return MasteryDescription.init(Utils.getString("descriptions.ShieldDeflection")).params(
                 Utils.asFloatOneDecimal(getMaxTime(selectedVariant)),
                 Utils.absValueAsPercent(1f - UNFOLD_RATE_MULT)).colors(
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
@@ -66,7 +66,7 @@ public class ShieldDeflection extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ShieldDeflectionPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.ShieldDeflectionPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR,
                         Utils.absValueAsPercent(DAMAGE_TAKEN_MULT));
     }
 
@@ -99,8 +99,8 @@ public class ShieldDeflection extends BaseMasteryEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     this,
                     "graphics/icons/hullsys/fortress_shield.png",
-                    Utils.getString("sms_descriptions.ShieldDeflectionStatusTitle"),
-                    String.format(Utils.getString("sms_descriptions.ShieldDeflectionStatusDesc"), Utils.asPercentNoDecimal(1f -
+                    Utils.getString("descriptions.ShieldDeflectionStatusTitle"),
+                    String.format(Utils.getString("descriptions.ShieldDeflectionStatusDesc"), Utils.asPercentNoDecimal(1f -
                                                                                                                     DAMAGE_TAKEN_MULT)),
                     false);
             activatedTime += amount;

@@ -114,12 +114,12 @@ public class CampaignUtils {
 
     public static LabelAPI addStoryPointUseInfo(TooltipMakerAPI tooltip, float bonusXPFrac) {
         int sp = Global.getSector().getPlayerStats().getStoryPoints();
-        String pointOrPoints = sp == 1 ? Utils.getString("sms_misc.storyPoint") : Utils.getString("sms_misc.storyPoints");
+        String pointOrPoints = sp == 1 ? Utils.getString("misc.storyPoint") : Utils.getString("misc.storyPoints");
         Color hc = sp == 0 ? Misc.getNegativeHighlightColor() : Misc.getStoryOptionColor();
         if (bonusXPFrac <= 0f) {
-            return tooltip.addPara(Utils.getString("sms_misc.requiresStoryPointNoBonus"), 10f, new Color[] {hc, hc, hc}, Utils.getString("sms_misc.storyPoint"), "" + sp, pointOrPoints);
+            return tooltip.addPara(Utils.getString("misc.requiresStoryPointNoBonus"), 10f, new Color[] {hc, hc, hc}, Utils.getString("misc.storyPoint"), "" + sp, pointOrPoints);
         }
-        return tooltip.addPara(Utils.getString("sms_misc.requiresStoryPointWithBonus"), 10f, new Color[] {hc, Misc.getStoryOptionColor(), hc, hc}, Utils.getString("sms_misc.storyPoint"), Utils.asPercent(bonusXPFrac), "" + sp, pointOrPoints);
+        return tooltip.addPara(Utils.getString("misc.requiresStoryPointWithBonus"), 10f, new Color[] {hc, Misc.getStoryOptionColor(), hc, hc}, Utils.getString("misc.storyPoint"), Utils.asPercent(bonusXPFrac), "" + sp, pointOrPoints);
     }
 
     public static abstract class TextFieldDelegate implements CustomDialogDelegate {
@@ -168,12 +168,12 @@ public class CampaignUtils {
 
         @Override
         public String getConfirmText() {
-            return Utils.getString("sms_misc.confirm");
+            return Utils.getString("misc.confirm");
         }
 
         @Override
         public String getCancelText() {
-            return Utils.getString("sms_misc.cancel");
+            return Utils.getString("misc.cancel");
         }
 
         @Override

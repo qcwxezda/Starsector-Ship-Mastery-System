@@ -19,7 +19,7 @@ public class BDeckExtraCharges extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BDeckExtraCharges"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BDeckExtraCharges"))
                                  .params(Global.getSettings().getHullModSpec("bdeck").getDisplayName()
                                          , getExtraCharges(getStrength(selectedVariant)));
     }
@@ -27,7 +27,7 @@ public class BDeckExtraCharges extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.BDeckExtraChargesPost"), 0f, Misc.getTextColor(), Utils.asFloatOneDecimal(DELAY_SECONDS));
+        tooltip.addPara(Utils.getString("descriptions.BDeckExtraChargesPost"), 0f, Misc.getTextColor(), Utils.asFloatOneDecimal(DELAY_SECONDS));
     }
 
     public int getExtraCharges(float strength) {

@@ -13,7 +13,7 @@ import shipmastery.util.Utils;
 public class MaxCRFloor extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MaxCRFloor")).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.MaxCRFloor")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -25,7 +25,7 @@ public class MaxCRFloor extends BaseMasteryEffect {
         maxCR += 0.7f;
         float str = getStrength(stats);
         if (maxCR < str) {
-            stats.getMaxCombatReadiness().modifyFlat(id, str - maxCR, Utils.getString("sms_misc.shipMasteryEffect"));
+            stats.getMaxCombatReadiness().modifyFlat(id, str - maxCR, Utils.getString("misc.shipMasteryEffect"));
         }
     }
 

@@ -18,15 +18,15 @@ public class CancelButton extends ButtonWithIcon {
 
     @Override
     public String getTooltipTitle() {
-        return Utils.getString("sms_masteryPanel.cancelChangesTitle");
+        return Utils.getString("masteryPanel.cancelChangesTitle");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         tooltip.setParaFont(Fonts.ORBITRON_12);
         String key = Keyboard.getKeyName(Keyboard.KEY_ESCAPE).toLowerCase();
-        tooltip.addPara(Utils.getString("sms_masteryPanel.hotkey"), 0f, Misc.getGrayColor(), darkHighlightColor, key);
+        tooltip.addPara(Utils.getString("masteryPanel.hotkey"), 0f, Misc.getGrayColor(), darkHighlightColor, key);
         tooltip.setParaFontDefault();
-        tooltip.addPara(Utils.getString("sms_masteryPanel.cancelChangesTooltipText"), 10f);
+        tooltip.addPara(Utils.getString("masteryPanel.cancelChangesTooltipText"), 10f);
     }
 }

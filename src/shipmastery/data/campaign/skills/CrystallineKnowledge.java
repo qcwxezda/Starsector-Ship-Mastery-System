@@ -97,12 +97,12 @@ public class CrystallineKnowledge {
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             init(stats, skill);
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeStandardEffect1"), 0f, hc, hc, Utils.asPercent(MAX_DR_SHIELDS));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeStandardEffect2"), 0f, tc, hc, Utils.asInt(SHIELD_THRESHOLD_MIN), Utils.asInt(SHIELD_THRESHOLD_MAX));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeStandardEffect3"), 0f, hc, hc, Utils.asPercent(MAX_DR_HULL_ARMOR));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeStandardEffect4"), 0f, tc, hc, Utils.asInt(ARMOR_THRESHOLD_MAX), Utils.asInt(ARMOR_THRESHOLD_MIN));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeStandardEffect5"), 0f, hc, hc, Utils.asPercent(BEAM_DR));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeStandardEffect6"), 0f, nhc, nhc, Utils.asPercent(FIRE_RATE_REDUCTION));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeStandardEffect1"), 0f, hc, hc, Utils.asPercent(MAX_DR_SHIELDS));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeStandardEffect2"), 0f, tc, hc, Utils.asInt(SHIELD_THRESHOLD_MIN), Utils.asInt(SHIELD_THRESHOLD_MAX));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeStandardEffect3"), 0f, hc, hc, Utils.asPercent(MAX_DR_HULL_ARMOR));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeStandardEffect4"), 0f, tc, hc, Utils.asInt(ARMOR_THRESHOLD_MAX), Utils.asInt(ARMOR_THRESHOLD_MIN));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeStandardEffect5"), 0f, hc, hc, Utils.asPercent(BEAM_DR));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeStandardEffect6"), 0f, nhc, nhc, Utils.asPercent(FIRE_RATE_REDUCTION));
         }
 
         @Override
@@ -184,8 +184,8 @@ public class CrystallineKnowledge {
                             ship,
                             id,
                             "graphics/icons/tactical/broken.png",
-                            Utils.getString("sms_skills.crystallineKnowledgeEliteEffectDebuffTitle"),
-                            String.format(Utils.getString("sms_skills.crystallineKnowledgeEliteEffectDebuffDesc"), Utils.asPercentNoDecimal(mod)),
+                            Utils.getString("skills.crystallineKnowledgeEliteEffectDebuffTitle"),
+                            String.format(Utils.getString("skills.crystallineKnowledgeEliteEffectDebuffDesc"), Utils.asPercentNoDecimal(mod)),
                             true);
                 }
             }
@@ -310,7 +310,7 @@ public class CrystallineKnowledge {
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             initElite(stats, skill);
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeEliteEffect1"), 0f, hc, hc,
+            info.addPara(Utils.getString("skills.crystallineKnowledgeEliteEffect1"), 0f, hc, hc,
                     Utils.asFloatOneDecimal(MIN_DELAY_BETWEEN_SHOTS_SECONDS[0]),
                     Utils.asFloatOneDecimal(MIN_DELAY_BETWEEN_SHOTS_SECONDS[1]),
                     Utils.asFloatOneDecimal(MIN_DELAY_BETWEEN_SHOTS_SECONDS[2]),
@@ -318,8 +318,8 @@ public class CrystallineKnowledge {
                     Utils.asInt(EMP_DAMAGE),
                     Utils.asPercent(FIRE_RATE_REDUCTION_PER_STACK),
                     Utils.asFloatOneDecimal(DURATION_SECONDS));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeEliteEffect2"), 0f, tc, hc, Utils.asPercent(MAX_FIRE_RATE_REDUCTION));
-            info.addPara(Utils.getString("sms_skills.crystallineKnowledgeEliteEffect3"), tc, 0f);
+            info.addPara(Utils.getString("skills.crystallineKnowledgeEliteEffect2"), 0f, tc, hc, Utils.asPercent(MAX_FIRE_RATE_REDUCTION));
+            info.addPara(Utils.getString("skills.crystallineKnowledgeEliteEffect3"), tc, 0f);
         }
     }
 

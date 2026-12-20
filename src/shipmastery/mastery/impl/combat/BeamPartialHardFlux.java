@@ -30,13 +30,13 @@ public class BeamPartialHardFlux extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BeamPartialHardFlux"));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BeamPartialHardFlux"));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.BeamPartialHardFluxPost"),
+                Utils.getString("descriptions.BeamPartialHardFluxPost"),
                 0f,
                 new Color[]{Misc.getTextColor(), Misc.getTextColor(), Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(CLOSE_RANGE_FRAC),

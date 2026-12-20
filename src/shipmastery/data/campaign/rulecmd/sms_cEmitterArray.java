@@ -30,18 +30,18 @@ public class sms_cEmitterArray extends BaseCommandPlugin {
 
         var origPlugin = dialog.getPlugin();
         var optionPanel = dialog.getOptionPanel();
-        dialog.setPromptText(String.format(Utils.getString("sms_campaign.emitterPromptText"), MAX_UNITS));
-        dialog.getTextPanel().addPara(Utils.getString("sms_campaign.welcomeText"));
+        dialog.setPromptText(String.format(Utils.getString("campaign.emitterPromptText"), MAX_UNITS) + " ");
+        dialog.getTextPanel().addPara(Utils.getString("campaign.welcomeText"));
         optionPanel.clearOptions();
-        optionPanel.addSelector(Utils.getString("sms_campaign.emitterLeft"), LEFT_SELECTOR, Color.WHITE, 500f, 50f, 0f, 3f, ValueDisplayMode.VALUE, Utils.getString("sms_campaign.emitterLeftExt"));
+        optionPanel.addSelector(Utils.getString("campaign.emitterLeft"), LEFT_SELECTOR, Color.WHITE, 500f, 50f, 0f, 3f, ValueDisplayMode.VALUE, Utils.getString("campaign.emitterLeftExt"));
         optionPanel.setSelectorValue(LEFT_SELECTOR, emitterPlugin.getLeftOutput());
-        optionPanel.addSelector(Utils.getString("sms_campaign.emitterCenter"), CENTER_SELECTOR, Color.WHITE, 500f, 50f, 0f, 3f, ValueDisplayMode.VALUE, Utils.getString("sms_campaign.emitterCenterExt"));
+        optionPanel.addSelector(Utils.getString("campaign.emitterCenter"), CENTER_SELECTOR, Color.WHITE, 500f, 50f, 0f, 3f, ValueDisplayMode.VALUE, Utils.getString("campaign.emitterCenterExt"));
         optionPanel.setSelectorValue(CENTER_SELECTOR, emitterPlugin.getCenterOutput());
-        optionPanel.addSelector(Utils.getString("sms_campaign.emitterRight"), RIGHT_SELECTOR, Color.WHITE, 500f, 50f, 0f, 3f, ValueDisplayMode.VALUE, Utils.getString("sms_campaign.emitterRightExt"));
+        optionPanel.addSelector(Utils.getString("campaign.emitterRight"), RIGHT_SELECTOR, Color.WHITE, 500f, 50f, 0f, 3f, ValueDisplayMode.VALUE, Utils.getString("campaign.emitterRightExt"));
         optionPanel.setSelectorValue(RIGHT_SELECTOR, emitterPlugin.getRightOutput());
-        optionPanel.addOption(Utils.getString("sms_campaign.emitterConfirm"), CONFIRM);
+        optionPanel.addOption(Utils.getString("campaign.emitterConfirm"), CONFIRM);
         optionPanel.setShortcut(CONFIRM, Keyboard.KEY_G, false, false, false, false);
-        optionPanel.addOption(Utils.getString("sms_campaign.cancelText"), LEAVE);
+        optionPanel.addOption(Utils.getString("campaign.cancelText"), LEAVE);
         optionPanel.setShortcut(LEAVE, Keyboard.KEY_ESCAPE, false, false, false, false);
         var newPlugin = getDialogPlugin(dialog, emitterPlugin, optionPanel);
         newPlugin.init(dialog);
@@ -58,9 +58,9 @@ public class sms_cEmitterArray extends BaseCommandPlugin {
                 super.init(dialog);
                 dialog.getOptionPanel().addOptionTooltipAppender(CONFIRM, (tooltip, hadOtherText) -> {
                     if (roundL.value + roundC.value + roundR.value > MAX_UNITS) {
-                        tooltip.addPara(Utils.getString("sms_campaign.emitterNotEnoughPower"), 0f);
+                        tooltip.addPara(Utils.getString("campaign.emitterNotEnoughPower"), 0f);
                     } else {
-                        tooltip.addPara(Utils.getString("sms_campaign.emitterConfirmExt"), 0f);
+                        tooltip.addPara(Utils.getString("campaign.emitterConfirmExt"), 0f);
                     }
                 });
             }

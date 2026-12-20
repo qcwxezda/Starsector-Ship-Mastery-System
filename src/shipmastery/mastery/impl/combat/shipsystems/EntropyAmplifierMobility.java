@@ -15,7 +15,7 @@ public class EntropyAmplifierMobility extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EntropyAmplifierMobility"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EntropyAmplifierMobility"))
                                  .params(getSystemName(),
                                          Utils.asPercent(getStrength(selectedVariant)));
     }
@@ -71,7 +71,7 @@ public class EntropyAmplifierMobility extends ShipSystemEffect {
                                               ENTROPY_AMPLIFIER_ID,
                                               getSystemSpec().getIconSpriteName(),
                                               ship.getSystem().getDisplayName(),
-                                              String.format(Utils.getString("sms_descriptions.EntropyAmplifierMobilityDesc1"), Utils.asPercentNoDecimal(effectLevel*strength)),
+                                              String.format(Utils.getString("descriptions.EntropyAmplifierMobilityDesc1"), Utils.asPercentNoDecimal(effectLevel*strength)),
                                               true);
 
             // Use ENTROPY_AMPLIFIER_ID so that the effect doesn't stack

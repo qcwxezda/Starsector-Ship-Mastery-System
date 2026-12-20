@@ -20,7 +20,7 @@ public interface AICoreInterfacePlugin {
     }
 
     default void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_misc.noEffect"), 0f);
+        tooltip.addPara(Utils.getString("misc.noEffect"), 0f);
     }
 
     default String getCannotIntegrateReason(FleetMemberAPI member) {
@@ -55,7 +55,7 @@ public interface AICoreInterfacePlugin {
     }
 
     static void addIntegratedDescToTooltip(TooltipMakerAPI tooltip, String coreId, float pad) {
-        tooltip.addPara(Utils.getString("sms_masteryPanel.aiIntegratedTooltip"), pad, Settings.POSITIVE_HIGHLIGHT_COLOR, Global.getSettings().getCommoditySpec(coreId).getName());
+        tooltip.addPara(Utils.getString("masteryPanel.aiIntegratedTooltip") + " ", pad, Settings.POSITIVE_HIGHLIGHT_COLOR, Global.getSettings().getCommoditySpec(coreId).getName());
         tooltip.addSpacer(10f);
         var plugin = ShipMastery.getAICoreInterfacePlugin(coreId);
         if (plugin == null) return;

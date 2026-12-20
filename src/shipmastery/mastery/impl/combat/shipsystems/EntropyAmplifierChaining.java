@@ -26,7 +26,7 @@ public class EntropyAmplifierChaining extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EntropyAmplifierChaining"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EntropyAmplifierChaining"))
                                  .params(getSystemName(),
                                          Utils.asInt(getStrength(selectedVariant)),
                                          Utils.asFloatOneDecimal(MAX_RANGE));
@@ -35,7 +35,7 @@ public class EntropyAmplifierChaining extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.EntropyAmplifierChainingPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.EntropyAmplifierChainingPost"), 0f);
     }
 
     @Override
@@ -123,7 +123,7 @@ public class EntropyAmplifierChaining extends ShipSystemEffect {
                                                   ENTROPY_AMPLIFIER_ID,
                                                   getSystemSpec().getIconSpriteName(),
                                                   ship.getSystem().getDisplayName(),
-                                                  String.format(Utils.getString("sms_descriptions.EntropyAmplifierChainingDesc1"), (int)((curTargetData.currDamMult - 1f) * 100f)),
+                                                  String.format(Utils.getString("descriptions.EntropyAmplifierChainingDesc1"), (int)((curTargetData.currDamMult - 1f) * 100f)),
                                                   true);
 
                 // Use ENTROPY_AMPLIFIER_ID so that the effect doesn't stack

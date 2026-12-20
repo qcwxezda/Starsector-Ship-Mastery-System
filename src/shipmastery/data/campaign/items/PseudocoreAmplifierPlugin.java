@@ -19,14 +19,14 @@ public class PseudocoreAmplifierPlugin extends BaseSpecialItemPlugin {
     public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, CargoTransferHandlerAPI transferHandler, Object stackSource) {
         super.createTooltip(tooltip, expanded, transferHandler, stackSource, false);
         addCostLabel(tooltip, 10f, transferHandler, stackSource);
-        tooltip.addPara(String.format(Utils.getString("sms_items.ampRightClick"), getName()), Misc.getPositiveHighlightColor(), 10f);
+        tooltip.addPara(String.format(Utils.getString("items.ampRightClick"), getName()), Misc.getPositiveHighlightColor(), 10f);
     }
 
     @Override
     public void performRightClickAction() {
         Global.getSector().getMemoryWithoutUpdate().set("$sms_PseudocoreAmpIntegrated", true);
         Global.getSoundPlayer().playUISound(getSpec().getSoundId(), 1f, 1f);
-        Global.getSector().getCampaignUI().getMessageDisplay().addMessage(String.format(Utils.getString("sms_items.ampIntegrated"), getName()));
+        Global.getSector().getCampaignUI().getMessageDisplay().addMessage(String.format(Utils.getString("items.ampIntegrated"), getName()));
         UnlockAchievementAction.unlockWhenUnpaused(PseudocoreAmplifierIntegrated.class);
     }
 }

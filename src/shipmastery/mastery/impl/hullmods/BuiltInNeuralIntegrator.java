@@ -12,7 +12,7 @@ public class BuiltInNeuralIntegrator extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Utils.getString("sms_descriptions.BuiltInNeuralIntegrator");
+        return Utils.getString("descriptions.BuiltInNeuralIntegrator");
     }
 
     @Override

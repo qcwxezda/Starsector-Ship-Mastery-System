@@ -16,8 +16,8 @@ public class ReducedDModEffect extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.ReducedDModEffectPos"),
-                Utils.getString("sms_descriptions.ReducedDModEffectNeg"),
+                Utils.getString("descriptions.ReducedDModEffectPos"),
+                Utils.getString("descriptions.ReducedDModEffectNeg"),
                 true,
                 true, getStrength(selectedVariant));
     }

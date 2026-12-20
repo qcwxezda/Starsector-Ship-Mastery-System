@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class EMPEmitterFragDamage extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EMPEmitterFragDamage"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EMPEmitterFragDamage"))
                                  .params(getSystemName(), Utils.asInt(getStrength(selectedVariant)));
     }
 

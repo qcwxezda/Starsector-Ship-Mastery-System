@@ -88,7 +88,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
         List<Color> colors = new ArrayList<>();
 
         for (Pair<ShipStat, Float> item : positiveAmounts) {
-            descriptionListPos.add(Utils.getString("sms_descriptions.StatListItem"));
+            descriptionListPos.add(Utils.getString("descriptions.StatListItem"));
             params.add(item.one.description);
             params.add(getAmountString(item.one, item.two));
             colors.add(null);
@@ -96,7 +96,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
         }
 
         for (Pair<ShipStat, Float> item : negativeAmounts) {
-            descriptionListNeg.add(Utils.getString("sms_descriptions.StatListItem"));
+            descriptionListNeg.add(Utils.getString("descriptions.StatListItem"));
             params.add(item.one.description);
             params.add(getAmountString(item.one, item.two));
             colors.add(null);
@@ -106,7 +106,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
         StringBuilder sb = new StringBuilder();
 
         if (!positiveAmounts.isEmpty()) {
-            sb.append(Utils.getString("sms_descriptions.StatIncrease"));
+            sb.append(Utils.getString("descriptions.StatIncrease")).append(" ");
             sb.append(Utils.joinList(descriptionListPos));
             sb.append(".");
         }
@@ -115,7 +115,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
             if (!positiveAmounts.isEmpty()) {
                 sb.append("\n");
             }
-            sb.append(Utils.getString("sms_descriptions.StatDecrease"));
+            sb.append(Utils.getString("descriptions.StatDecrease")).append(" ");
             sb.append(Utils.joinList(descriptionListNeg));
             sb.append(".");
         }

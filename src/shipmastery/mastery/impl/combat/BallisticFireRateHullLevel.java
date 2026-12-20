@@ -24,13 +24,13 @@ public class BallisticFireRateHullLevel extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         String str = Utils.asPercent(getStrengthForPlayer());
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BallisticFireRateHullLevel")).params(str, str);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BallisticFireRateHullLevel")).params(str, str);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.BallisticFireRateHullLevelPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.BallisticFireRateHullLevelPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.asPercent(MIN_HULL_LEVEL));
     }
 
@@ -78,14 +78,14 @@ public class BallisticFireRateHullLevel extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "1",
                         "graphics/icons/hullsys/ammo_feeder.png",
-                        Utils.getString("sms_descriptions.BallisticFireRateHullLevelTitle"),
-                        String.format(Utils.getString("sms_descriptions.BallisticFireRateHullLevelDesc1"), Utils.asPercentNoDecimal(effectLevel)),
+                        Utils.getString("descriptions.BallisticFireRateHullLevelTitle"),
+                        String.format(Utils.getString("descriptions.BallisticFireRateHullLevelDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                         false);
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "2",
                         "graphics/icons/hullsys/ammo_feeder.png",
-                        Utils.getString("sms_descriptions.BallisticFireRateHullLevelTitle"),
-                        String.format(Utils.getString("sms_descriptions.BallisticFireRateHullLevelDesc2"), Utils.asPercentNoDecimal(effectLevel)),
+                        Utils.getString("descriptions.BallisticFireRateHullLevelTitle"),
+                        String.format(Utils.getString("descriptions.BallisticFireRateHullLevelDesc2"), Utils.asPercentNoDecimal(effectLevel)),
                         false);
                 outlineEmitter.alphaMult = effectMult * 0.4f;
                 outlineEmitter.widthGrowth = effectMult * 10f;

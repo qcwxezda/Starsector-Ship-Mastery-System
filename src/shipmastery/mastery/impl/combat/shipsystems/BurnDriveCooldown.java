@@ -14,13 +14,13 @@ import shipmastery.util.Utils;
 public class BurnDriveCooldown extends ShipSystemEffect{
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BurnDriveCooldown")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.BurnDriveCooldown")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.BurnDriveCooldownPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.BurnDriveCooldownPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR,
                         Utils.asFloatOneDecimal(getStrength(selectedVariant)));
     }
 

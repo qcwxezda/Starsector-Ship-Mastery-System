@@ -34,7 +34,7 @@ public class Enlightened extends BaseCharacterBackground implements CoreUITabLis
         if (isUnlocked()) {
             return super.getShortDescription(factionSpec, factionConfig);
         }
-        return Utils.getString("sms_campaign.questionMarks");
+        return Utils.getString("campaign.questionMarks");
     }
 
     public boolean isUnlocked() {
@@ -45,8 +45,8 @@ public class Enlightened extends BaseCharacterBackground implements CoreUITabLis
     @Override
     public void canNotBeSelectedReason(TooltipMakerAPI tooltip, FactionSpecAPI factionSpec, NexFactionConfig factionConfig) {
         var achievement = MagicAchievementManager.getInstance().getAchievement("sms_MasteredMany");
-        String name = achievement == null ? Utils.getString("sms_campaign.unknown") : achievement.getName();
-        tooltip.addPara(Utils.getString("sms_backgrounds.cannotSelectBackground"), -20f, Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), name);
+        String name = achievement == null ? Utils.getString("campaign.unknown") : achievement.getName();
+        tooltip.addPara(Utils.getString("backgrounds.cannotSelectBackground"), -20f, Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), name);
     }
 
     @Override
@@ -63,10 +63,10 @@ public class Enlightened extends BaseCharacterBackground implements CoreUITabLis
 
     public void addToTooltip(TooltipMakerAPI tooltip, boolean forIntel) {
         if (forIntel || isUnlocked()) {
-            tooltip.addPara(Utils.getString("sms_backgrounds.enlightenedDesc1"), -15f);
-            tooltip.addPara(Utils.getString("sms_backgrounds.enlightenedDesc2"), 10f);
-            tooltip.addPara(Utils.getString("sms_backgrounds.enlightenedDesc3"), 0f, Misc.getHighlightColor(), Utils.asPercent(NPC_MASTERY_BOOST));
-            tooltip.addPara(Utils.getString("sms_backgrounds.enlightenedDesc4"), 0f, Misc.getHighlightColor(), Utils.asInt(PSEUDOCORE_EXTRA_LEVELS));
+            tooltip.addPara(Utils.getString("backgrounds.enlightenedDesc1"), -15f);
+            tooltip.addPara(Utils.getString("backgrounds.enlightenedDesc2"), 10f);
+            tooltip.addPara(Utils.getString("backgrounds.enlightenedDesc3"), 0f, Misc.getHighlightColor(), Utils.asPercent(NPC_MASTERY_BOOST));
+            tooltip.addPara(Utils.getString("backgrounds.enlightenedDesc4"), 0f, Misc.getHighlightColor(), Utils.asInt(PSEUDOCORE_EXTRA_LEVELS));
         }
     }
 

@@ -38,7 +38,7 @@ public class ModifyStatsMult extends ModifyStatsEffect {
         float mult = Math.max(0f, 1f + amount);
         if (statOrList instanceof StatBonus) {
             if (mult > 1) {
-                ((StatBonus) statOrList).modifyPercent(id, (mult - 1f) * 100f, Utils.getString("sms_misc.shipMasteryEffect"));
+                ((StatBonus) statOrList).modifyPercent(id, (mult - 1f) * 100f, Utils.getString("misc.shipMasteryEffect"));
             }
             else {
                 ((StatBonus) statOrList).modifyMult(id, mult);
@@ -46,7 +46,7 @@ public class ModifyStatsMult extends ModifyStatsEffect {
         }
         else if (statOrList instanceof MutableStat) {
             if (mult > 1) {
-                ((MutableStat) statOrList).modifyPercent(id, (mult - 1f) * 100f, Utils.getString("sms_misc.shipMasteryEffect"));
+                ((MutableStat) statOrList).modifyPercent(id, (mult - 1f) * 100f, Utils.getString("misc.shipMasteryEffect"));
             }
             else {
                 ((MutableStat) statOrList).modifyMult(id, mult);

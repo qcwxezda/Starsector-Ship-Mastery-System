@@ -19,14 +19,14 @@ public class LatentDR extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.LatentDR"))
+        return MasteryDescription.init(Utils.getString("descriptions.LatentDR"))
                 .params(Utils.asPercent(MAX_DAMAGE_REDUCTION), Utils.asPercentNoDecimal(BASE_PPT_FRAC/getStrength(selectedVariant)))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.LatentDRPost"), 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
+        tooltip.addPara(Utils.getString("descriptions.LatentDRPost"), 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
     }
 
     @Override

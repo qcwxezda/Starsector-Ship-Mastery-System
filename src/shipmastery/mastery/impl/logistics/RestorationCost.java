@@ -13,8 +13,8 @@ public class RestorationCost extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.RestorationCost"),
-                Utils.getString("sms_descriptions.RestorationCostNeg"),
+                Utils.getString("descriptions.RestorationCost"),
+                Utils.getString("descriptions.RestorationCostNeg"),
                 true, true, getIncreasePlayer());
     }
 

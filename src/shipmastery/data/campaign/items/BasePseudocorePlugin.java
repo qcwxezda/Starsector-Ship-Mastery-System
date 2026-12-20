@@ -149,14 +149,14 @@ public abstract class BasePseudocorePlugin implements PseudocorePlugin {
         Color bg = Global.getSector().getPlayerFaction().getDarkUIColor();
         float w = (tooltip.getTextWidthOverride() <= 10f ? tooltip.getWidthSoFar() : tooltip.getTextWidthOverride()) - 5f;
 
-        tooltip.addSectionHeading(Utils.getString("sms_items.pseudocoreAdditionalInfo"), text, bg, Alignment.MID, w+5f,20f);
-        tooltip.addPara(Utils.getString("sms_items.pseudocorePersonalityText"), opad, highlightColor, params);
-        tooltip.beginTable(Global.getSector().getPlayerFaction(), 30f, Utils.getString("sms_items.pseudocorePersonalityTableTitle1"), w * 2f / 3f, Utils.getString("sms_items.pseudocorePersonalityTableTitle2"), w / 3f);
-        tooltip.addRowWithGlow(Misc.getTextColor(), Utils.getString("sms_items.pseudocorePersonalityTableName1"), levelColor, Utils.asInt(level));
-        tooltip.addRowWithGlow(Misc.getTextColor(), Utils.getString("sms_items.pseudocorePersonalityTableName2"), autoMultColor, "×" + Utils.asFloatTwoDecimals(autoMult));
-        tooltip.addRowWithGlow(Misc.getTextColor(), Utils.getString("sms_items.pseudocorePersonalityTableName3"), Misc.getHighlightColor(), Misc.getPersonalityName(person));
+        tooltip.addSectionHeading(Utils.getString("items.pseudocoreAdditionalInfo"), text, bg, Alignment.MID, w+5f,20f);
+        tooltip.addPara(Utils.getString("items.pseudocorePersonalityText"), opad, highlightColor, params);
+        tooltip.beginTable(Global.getSector().getPlayerFaction(), 30f, Utils.getString("items.pseudocorePersonalityTableTitle1"), w * 2f / 3f, Utils.getString("items.pseudocorePersonalityTableTitle2"), w / 3f);
+        tooltip.addRowWithGlow(Misc.getTextColor(), Utils.getString("items.pseudocorePersonalityTableName1"), levelColor, Utils.asInt(level));
+        tooltip.addRowWithGlow(Misc.getTextColor(), Utils.getString("items.pseudocorePersonalityTableName2"), autoMultColor, "×" + Utils.asFloatTwoDecimals(autoMult));
+        tooltip.addRowWithGlow(Misc.getTextColor(), Utils.getString("items.pseudocorePersonalityTableName3"), Misc.getHighlightColor(), Misc.getPersonalityName(person));
         tooltip.addTable("", 0, opad);
-        tooltip.addPara(Utils.getString("sms_items.pseudocorePersonalityText2"), opad);
+        tooltip.addPara(Utils.getString("items.pseudocorePersonalityText2"), opad);
     }
 
     @Override

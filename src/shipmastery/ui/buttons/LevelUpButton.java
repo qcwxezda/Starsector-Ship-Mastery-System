@@ -34,23 +34,23 @@ public class LevelUpButton extends ButtonWithIcon {
     @Override
     public String getTooltipTitle() {
         return isEnhance() ? String.format(
-                Utils.getString("sms_masteryPanel.enhanceMastery"),
+                Utils.getString("masteryPanel.enhanceMastery"),
                 MasteryUtils.getEnhanceCount(member.getHullSpec()),
                 MasteryUtils.MAX_ENHANCES)
-                : Utils.getString("sms_masteryPanel.levelUpMastery");
+                : Utils.getString("masteryPanel.levelUpMastery");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         if (isEnhance()) {
             tooltip.addPara(
-                    Utils.getString("sms_masteryPanel.enhanceMasteryTooltip"),
+                    Utils.getString("masteryPanel.enhanceMasteryTooltip"),
                     10f,
                     Settings.POSITIVE_HIGHLIGHT_COLOR,
                     Utils.asPercent(MasteryUtils.getModifiedMasteryEffectStrength(Global.getSector().getPlayerPerson(), member.getHullSpec(), 1f)));
         }
         else {
-            tooltip.addPara(Utils.getString("sms_masteryPanel.levelUpTooltip"), 10f);
+            tooltip.addPara(Utils.getString("masteryPanel.levelUpTooltip"), 10f);
         }
     }
 }

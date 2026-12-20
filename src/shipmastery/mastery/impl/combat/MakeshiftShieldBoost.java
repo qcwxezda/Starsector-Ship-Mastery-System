@@ -16,7 +16,7 @@ public class MakeshiftShieldBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MakeshiftShieldBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.MakeshiftShieldBoost"))
                 .params(Global.getSettings().getHullModSpec(HullMods.MAKESHIFT_GENERATOR).getDisplayName(),
                         Utils.asPercent(strength),
                         Utils.asPercent(strength*0.2f));

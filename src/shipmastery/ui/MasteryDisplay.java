@@ -232,7 +232,7 @@ public class MasteryDisplay implements CustomUIElement {
                 CustomPanelAPI titlePanel = Global.getSettings().createCustom(w + 50f, 50f, null);
                 TooltipMakerAPI titleMaker = titlePanel.createUIElement(w - 8f, 50f, false);
                 titleMaker.setTitleFont(Fonts.ORBITRON_20AABOLD);
-                String text = Utils.getString("sms_masteryPanel.levelText") + " " + i;
+                String text = Utils.getString("masteryPanel.levelText") + " " + i;
                 titleMaker.addTitle(text, i > ShipMastery.getPlayerMasteryLevel(rootSpec) ? Misc.getGrayColor() : Misc.getBasePlayerColor()).setAlignment(Alignment.MID);
                 titlePanel.addUIElement(titleMaker).inTR(0f, 0f);
                 tooltip.addComponent(titlePanel).inTR(-3f, totalHeight - 30f);
@@ -259,7 +259,7 @@ public class MasteryDisplay implements CustomUIElement {
             MasteryDescription effectDescription = effect.getDescription(selectedVariant, rootFleetMember);
             if (effectDescription != null) {
                 if (effect.hasTag(MasteryTags.PREFIX_FLAGSHIP_ONLY)) {
-                    effectDescription.addLabelWithPrefix(tooltip, Utils.getString("sms_misc.flagshipOnly"), Misc.getBasePlayerColor());
+                    effectDescription.addLabelWithPrefix(tooltip, Utils.getString("misc.flagshipOnly") + " ", Misc.getBasePlayerColor());
                 } else {
                     effectDescription.addLabel(tooltip);
                 }
@@ -268,7 +268,7 @@ public class MasteryDisplay implements CustomUIElement {
             tooltip.addSpacer(5f);
             effect.addPostDescriptionSection(tooltip, selectedVariant, rootFleetMember);
             if (isModule && effect.hasTag(MasteryTags.DOESNT_AFFECT_MODULES)) {
-                tooltip.addPara(Utils.getString("sms_misc.doesntAffectModules"), Settings.NEGATIVE_HIGHLIGHT_COLOR, 5f);
+                tooltip.addPara(Utils.getString("misc.doesntAffectModules"), Settings.NEGATIVE_HIGHLIGHT_COLOR, 5f);
             }
             tooltip.addSpacer(i == effects.size() - 1 ? 20f : 5f);
         }
@@ -306,7 +306,7 @@ public class MasteryDisplay implements CustomUIElement {
         innerPanel.getPosition().setSize(w - 15f, descH);
 
         TooltipMakerAPI descriptionButton = innerPanel.createUIElement(w, descH, false);
-        ButtonAPI descOutline = descriptionButton.addAreaCheckbox(hidden ? Utils.getString("sms_masteryPanel.unknownMastery") : "",
+        ButtonAPI descOutline = descriptionButton.addAreaCheckbox(hidden ? Utils.getString("masteryPanel.unknownMastery") : "",
                 optionId,
                 isEnhance ? Misc.getStoryOptionColor() : Misc.getBasePlayerColor(),
                 isEnhance ? Misc.getStoryDarkColor() : Misc.getDarkPlayerColor(),

@@ -37,7 +37,7 @@ public class BetaCoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.betaCoreIntegrationEffect"),
+        tooltip.addPara(Utils.getString("items.betaCoreIntegrationEffect"),
                 0f,
                 new Color[] {
                         Settings.POSITIVE_HIGHLIGHT_COLOR,

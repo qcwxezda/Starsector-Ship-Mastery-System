@@ -15,7 +15,7 @@ public class EngineHullmodPackage extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Utils.getString("sms_descriptions.EngineHullmodPackage");
+        return Utils.getString("descriptions.EngineHullmodPackage");
     }
 
     @Override
@@ -31,7 +31,7 @@ public class EngineHullmodPackage extends HullmodPackage {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.EngineHullmodPackagePost"),
+                Utils.getString("descriptions.EngineHullmodPackagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrength(selectedVariant)*TOP_SPEED_BONUS[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }

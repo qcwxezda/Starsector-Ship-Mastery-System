@@ -40,9 +40,9 @@ public class AutofitPluginSModOption extends CoreAutofitPlugin {
         this.useSP = useSP;
         options.add(new AutofitOption(
                 COPY_S_MODS,
-                Utils.getString("sms_refitScreen.sModAutofitName"),
+                Utils.getString("refitScreen.sModAutofitName"),
                 false,
-                Utils.getString("sms_refitScreen.sModAutofitDesc")));
+                Utils.getString("refitScreen.sModAutofitDesc")));
     }
 
     @Override
@@ -229,7 +229,7 @@ public class AutofitPluginSModOption extends CoreAutofitPlugin {
                                     true,
                                     averageBonusXPFraction,
                                     String.format(
-                                            Utils.getString("sms_refitScreen.sModAutofitSPText"),
+                                            Utils.getString("refitScreen.sModAutofitSPText"),
                                             ship.getName(),
                                             ship.getHullSpec().getNameWithDesignationWithDashClass(),
                                             sb));

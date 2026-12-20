@@ -40,7 +40,7 @@ public class HullThresholdDR extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.HullThresholdDR"))
+                .initDefaultHighlight(Utils.getString("descriptions.HullThresholdDR"))
                 .params(
                         Utils.asPercent(1f - DAMAGE_MULT),
                         Utils.asFloatOneDecimal(getStrength(selectedVariant)));
@@ -50,7 +50,7 @@ public class HullThresholdDR extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.HullThresholdDRPost"),
+                Utils.getString("descriptions.HullThresholdDRPost"),
                 0f,
                 Misc.getTextColor(),
                 Utils.asPercent(getActivationThreshold(selectedVariant)),
@@ -142,8 +142,8 @@ public class HullThresholdDR extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Utils.getString("sms_descriptions.HullThresholdDRTitle"),
-                        String.format(Utils.getString("sms_descriptions.HullThresholdDRDesc1"), (int) (100f * (1f - DAMAGE_MULT) * effectLevel) + "%"),
+                        Utils.getString("descriptions.HullThresholdDRTitle"),
+                        String.format(Utils.getString("descriptions.HullThresholdDRDesc1"), (int) (100f * (1f - DAMAGE_MULT) * effectLevel) + "%"),
                         false);
                 Global.getSoundPlayer().playLoop("system_damper_loop", ship, 1f, effectLevel, ship.getLocation(), ship.getVelocity());
             }

@@ -20,8 +20,8 @@ public class DPIfOnlyShip extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Utils.getString("sms_descriptions.DPIfOnlyShip"),
-                Utils.getString("sms_descriptions.DPIfOnlyShipNeg"),
+                Utils.getString("descriptions.DPIfOnlyShip"),
+                Utils.getString("descriptions.DPIfOnlyShipNeg"),
                 true,
                 true,
                 getHullSpec().getHullName(),
@@ -30,7 +30,7 @@ public class DPIfOnlyShip extends MultiplicativeMasteryEffect {
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.DPIfOnlyShipPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.DPIfOnlyShipPost"), 0f);
     }
 
     @Override

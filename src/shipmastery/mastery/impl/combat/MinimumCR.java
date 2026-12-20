@@ -15,14 +15,14 @@ import shipmastery.util.Utils;
 public class MinimumCR extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MinimumCR"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.MinimumCR"))
                                  .params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.MinimumCRPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.MinimumCRPost"), 0f);
     }
 
     @Override

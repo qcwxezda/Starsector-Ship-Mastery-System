@@ -25,7 +25,7 @@ public class DamageTakenNearbyEnemies extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Utils.getString("sms_descriptions.DamageTakenNearbyEnemies"))
+                .init(Utils.getString("descriptions.DamageTakenNearbyEnemies"))
                 .params(Utils.asPercent(getStrength(selectedVariant)), Utils.asInt(getRange(selectedVariant)))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -34,7 +34,7 @@ public class DamageTakenNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.DamageTakenNearbyEnemiesPost"),
+                Utils.getString("descriptions.DamageTakenNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 "" + MAX_EFFECT_STACKS,
@@ -98,8 +98,8 @@ public class DamageTakenNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Utils.getString("sms_descriptions.DamageTakenNearbyEnemiesTitle"),
-                        String.format(Utils.getString("sms_descriptions.DamageTakenNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
+                        Utils.getString("descriptions.DamageTakenNearbyEnemiesTitle"),
+                        String.format(Utils.getString("descriptions.DamageTakenNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
                         false);
             }
         }

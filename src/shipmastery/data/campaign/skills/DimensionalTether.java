@@ -195,7 +195,7 @@ public class DimensionalTether {
                     ship.setRetreating(true, true);
                     ((CombatFleetManager) fleetManager).retreat((Ship) ship);
                     fm.getRepairTracker().setCR(ship.getCurrentCR());
-                    fm.getRepairTracker().applyCREvent(-crCost, Utils.getString("sms_skills.dimensionalTetherRetreatText"));
+                    fm.getRepairTracker().applyCREvent(-crCost, Utils.getString("skills.dimensionalTetherRetreatText"));
                     if (fleetManager.getOwner() == 1) {
                         fm.getRepairTracker().performRepairsFraction(1f);
                         ship.setLowestHullLevelReached(1f);
@@ -276,7 +276,7 @@ public class DimensionalTether {
 
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
-            info.addPara(Utils.getString("sms_skills.dimensionalTetherEffect"), 0f, Misc.getHighlightColor(), Misc.getHighlightColor(),
+            info.addPara(Utils.getString("skills.dimensionalTetherEffect"), 0f, Misc.getHighlightColor(), Misc.getHighlightColor(),
                     Utils.asInt(EMP_RANGE[0]),
                     Utils.asInt(EMP_RANGE[1]),
                     Utils.asInt(EMP_RANGE[2]),
@@ -307,7 +307,7 @@ public class DimensionalTether {
 
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
-            info.addPara(Utils.getString("sms_skills.dimensionalTetherEliteEffect"), 0f, Misc.getHighlightColor(), Misc.getHighlightColor(), Utils.asPercent(FLUX_REDUCTION_AMOUNT));
+            info.addPara(Utils.getString("skills.dimensionalTetherEliteEffect"), 0f, Misc.getHighlightColor(), Misc.getHighlightColor(), Utils.asPercent(FLUX_REDUCTION_AMOUNT));
         }
     }
 }

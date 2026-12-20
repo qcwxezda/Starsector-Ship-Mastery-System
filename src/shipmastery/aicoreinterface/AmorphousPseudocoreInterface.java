@@ -23,7 +23,7 @@ public class AmorphousPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.amorphousCoreIntegrationEffect"),
+        tooltip.addPara(Utils.getString("items.amorphousCoreIntegrationEffect"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(CR_INCREASE),
@@ -35,7 +35,7 @@ public class AmorphousPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getMaxCombatReadiness().modifyFlat(id, CR_INCREASE, Utils.getString("sms_items.integratedDesc"));
+        stats.getMaxCombatReadiness().modifyFlat(id, CR_INCREASE, Utils.getString("items.integratedDesc"));
     }
 
     @Override

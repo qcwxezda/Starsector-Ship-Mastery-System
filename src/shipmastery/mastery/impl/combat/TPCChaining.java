@@ -33,15 +33,15 @@ public class TPCChaining extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.TPCChaining"))
-                                 .params(Utils.getString("sms_descriptions.TPCName"));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.TPCChaining"))
+                                 .params(Utils.getString("descriptions.TPCName"));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        tooltip.addPara(Utils.getString("sms_descriptions.TPCChainingPost"), 0f, new Color[] {
+        tooltip.addPara(Utils.getString("descriptions.TPCChainingPost"), 0f, new Color[] {
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Misc.getTextColor(),
                 Settings.POSITIVE_HIGHLIGHT_COLOR

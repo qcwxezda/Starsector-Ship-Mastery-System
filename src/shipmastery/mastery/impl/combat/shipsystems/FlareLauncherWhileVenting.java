@@ -22,14 +22,14 @@ import java.util.List;
 public class FlareLauncherWhileVenting extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FlareLauncherWhileVenting")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.FlareLauncherWhileVenting")).params(
                 Utils.asFloatOneDecimal(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FlareLauncherWhileVentingPost"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.FlareLauncherWhileVentingPost"), 0f);
     }
 
     @Override

@@ -22,7 +22,7 @@ public class DamperFieldFighters extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.DamperFieldFighters"))
+                .initDefaultHighlight(Utils.getString("descriptions.DamperFieldFighters"))
                 .params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

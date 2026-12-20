@@ -26,13 +26,13 @@ public class ArmorRepair extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.ArmorRepair"));
+        return MasteryDescription.init(Utils.getString("descriptions.ArmorRepair"));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.ArmorRepairPost"), 0f, new Color[] {
+        tooltip.addPara(Utils.getString("descriptions.ArmorRepairPost"), 0f, new Color[] {
                 Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                         Utils.asPercent(getStrength(selectedVariant)),
                         Utils.asFloatOneDecimal(getFlatMax(selectedVariant)),

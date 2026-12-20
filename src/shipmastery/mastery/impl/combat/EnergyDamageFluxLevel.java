@@ -24,13 +24,13 @@ public class EnergyDamageFluxLevel extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         String str = Utils.asPercent(getStrengthForPlayer());
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EnergyDamageFluxLevel")).params(str, str);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EnergyDamageFluxLevel")).params(str, str);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.EnergyDamageFluxLevelPost"), 0f, Misc.getTextColor(),
+        tooltip.addPara(Utils.getString("descriptions.EnergyDamageFluxLevelPost"), 0f, Misc.getTextColor(),
                         Utils.asPercent(MAX_FLUX_LEVEL));
     }
 
@@ -81,8 +81,8 @@ public class EnergyDamageFluxLevel extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id ,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Utils.getString("sms_descriptions.EnergyDamageFluxLevelTitle"),
-                        String.format(Utils.getString("sms_descriptions.EnergyDamageFluxLevelDesc1"), Utils.asPercentNoDecimal(effectLevel)),
+                        Utils.getString("descriptions.EnergyDamageFluxLevelTitle"),
+                        String.format(Utils.getString("descriptions.EnergyDamageFluxLevelDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                         false);
                 outlineEmitter.alphaMult = effectMult * 0.25f;
                 outlineEmitter.widthGrowth = effectMult * 8f;

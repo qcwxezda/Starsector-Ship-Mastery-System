@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class ExpandedCrewBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ExpandedCrewBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ExpandedCrewBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.ADDITIONAL_BERTHING).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

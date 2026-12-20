@@ -34,14 +34,14 @@ public class ExtradimensionalRearrangement1 extends BaseHullMod {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
         if (ship == null || ship.getFleetMemberId() == null) return;
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect1"), 8f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(0.2f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect1"), 8f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(0.2f));
         float[] params = getParams(ship.getFleetMemberId().hashCode());
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect2"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[0]/100f));
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect3"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[1]/100f));
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect4"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[2]/100f));
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect5"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[3]/100f));
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect6"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[4]/100f));
-        tooltip.addPara(Utils.getString("sms_hullmods.rearrangement1Effect7"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[5]/100f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect2"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[0]/100f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect3"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[1]/100f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect4"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[2]/100f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect5"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[3]/100f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect6"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[4]/100f));
+        tooltip.addPara(Utils.getString("hullmods.rearrangement1Effect7"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asPercent(-params[5]/100f));
     }
 
     private float[] getParams(int seed) {

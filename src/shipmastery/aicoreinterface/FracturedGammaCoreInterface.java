@@ -48,7 +48,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
                         if (fm.getStats().getMaxCombatReadiness().getModifiedValue() <= CR_THRESHOLD) return;
                         if (fm.getRepairTracker().getCR() >= CR_THRESHOLD) return;
                         float diff = fm.getRepairTracker().getMaxCR() - fm.getRepairTracker().getCR();
-                        fm.getRepairTracker().applyCREvent(Math.min(diff, REPAIR_AMT), Utils.getString("sms_items.integratedDesc"));
+                        fm.getRepairTracker().applyCREvent(Math.min(diff, REPAIR_AMT), Utils.getString("items.integratedDesc"));
                         fm.getVariant().removeTag(TAG_ID);
                     });
         }
@@ -75,7 +75,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotIntegrateReason(FleetMemberAPI member) {
         if (member.getRepairTracker() == null || member.getRepairTracker().getCR() < CR_THRESHOLD) {
-            return String.format(Utils.getString("sms_items.fracturedGammaCoreIntegrationCannotAdd"), Utils.asPercent(CR_THRESHOLD));
+            return String.format(Utils.getString("items.fracturedGammaCoreIntegrationCannotAdd"), Utils.asPercent(CR_THRESHOLD));
         }
         return null;
     }
@@ -83,7 +83,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
         tooltip.addPara(
-                Utils.getString("sms_items.fracturedGammaCoreIntegrationEffect"),
+                Utils.getString("items.fracturedGammaCoreIntegrationEffect"),
                 0f,
                 new Color[] {
                         Misc.getHighlightColor(),

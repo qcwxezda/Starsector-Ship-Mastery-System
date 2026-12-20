@@ -13,7 +13,7 @@ public class EnhanceMasteryDescOnly extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         int enhances = MasteryUtils.getEnhanceCount(selectedFleetMember.getHullSpec());
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EnhanceMasteryDescOnly")).params(Utils.asPercent(MasteryUtils.getEnhanceMasteryAmount(enhances)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EnhanceMasteryDescOnly")).params(Utils.asPercent(MasteryUtils.getEnhanceMasteryAmount(enhances)));
     }
 
     @Override

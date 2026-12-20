@@ -28,7 +28,7 @@ public class NovaBurstDamage extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.NovaBurstDamage")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.NovaBurstDamage")).params(getSystemName());
     }
 
     @Override
@@ -40,7 +40,7 @@ public class NovaBurstDamage extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.NovaBurstDamagePost"),
+                Utils.getString("descriptions.NovaBurstDamagePost"),
                 0f,
                 new Color[]{Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor(), Misc.getTextColor()},
                 Utils.asInt(getStrengthForPlayer()),

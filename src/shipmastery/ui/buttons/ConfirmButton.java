@@ -58,15 +58,15 @@ public class ConfirmButton extends ButtonWithIcon {
 
     @Override
     public String getTooltipTitle() {
-        return Utils.getString("sms_masteryPanel.confirmChangesTooltipTitle");
+        return Utils.getString("masteryPanel.confirmChangesTooltipTitle");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         tooltip.setParaFont(Fonts.ORBITRON_12);
         String key = Keyboard.getKeyName(Keyboard.KEY_SPACE).toLowerCase();
-        tooltip.addPara(Utils.getString("sms_masteryPanel.hotkey"), 0f, Misc.getGrayColor(), darkHighlightColor, key);
+        tooltip.addPara(Utils.getString("masteryPanel.hotkey"), 0f, Misc.getGrayColor(), darkHighlightColor, key);
         tooltip.setParaFontDefault();
-        tooltip.addPara(Utils.getString("sms_masteryPanel.confirmChangesTooltipText"), 10f);
+        tooltip.addPara(Utils.getString("masteryPanel.confirmChangesTooltipText"), 10f);
     }
 }

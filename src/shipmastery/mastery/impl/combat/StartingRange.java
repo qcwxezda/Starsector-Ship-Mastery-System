@@ -22,14 +22,14 @@ public class StartingRange extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.StartingRange"))
+        return MasteryDescription.init(Utils.getString("descriptions.StartingRange"))
                 .params(Utils.asPercent(MAX_RANGE_BONUS[Utils.hullSizeToInt(selectedVariant.getHullSize())]), Utils.asPercentNoDecimal(BASE_PPT_FRAC*getStrength(selectedVariant)))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.StartingRangePost"), 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
+        tooltip.addPara(Utils.getString("descriptions.StartingRangePost"), 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
     }
 
     @Override
@@ -76,8 +76,8 @@ public class StartingRange extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/sensor_array.png",
-                        Utils.getString("sms_descriptions.StartingRangeTitle"),
-                        String.format(Utils.getString("sms_descriptions.StartingRangeDesc1"), Utils.asPercent(rangeBoost)),
+                        Utils.getString("descriptions.StartingRangeTitle"),
+                        String.format(Utils.getString("descriptions.StartingRangeDesc1"), Utils.asPercent(rangeBoost)),
                         false
                 );
             }

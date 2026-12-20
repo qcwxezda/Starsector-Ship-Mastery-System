@@ -98,11 +98,11 @@ public class WarpedKnowledge {
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             init(stats, skill);
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeStandardEffect1"), 0f, hc, hc, Utils.asPercent(MAX_DAMAGE_SHIELDS));
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeStandardEffect2"), 0f, tc, hc, Utils.asFloatTwoDecimals(SHIELD_THRESHOLD_MIN), Utils.asFloatTwoDecimals(SHIELD_THRESHOLD_MAX));
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeStandardEffect3"), 0f, hc, hc, Utils.asPercent(MAX_DAMAGE_HULL_ARMOR));
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeStandardEffect4"), 0f, tc, hc, Utils.asInt(ARMOR_THRESHOLD_MAX), Utils.asInt(ARMOR_THRESHOLD_MIN));
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeStandardEffect5"), 0f, nhc, nhc, Utils.asPercent(DAMAGE_TAKEN_MOD));
+            info.addPara(Utils.getString("skills.warpedKnowledgeStandardEffect1"), 0f, hc, hc, Utils.asPercent(MAX_DAMAGE_SHIELDS));
+            info.addPara(Utils.getString("skills.warpedKnowledgeStandardEffect2"), 0f, tc, hc, Utils.asFloatTwoDecimals(SHIELD_THRESHOLD_MIN), Utils.asFloatTwoDecimals(SHIELD_THRESHOLD_MAX));
+            info.addPara(Utils.getString("skills.warpedKnowledgeStandardEffect3"), 0f, hc, hc, Utils.asPercent(MAX_DAMAGE_HULL_ARMOR));
+            info.addPara(Utils.getString("skills.warpedKnowledgeStandardEffect4"), 0f, tc, hc, Utils.asInt(ARMOR_THRESHOLD_MAX), Utils.asInt(ARMOR_THRESHOLD_MIN));
+            info.addPara(Utils.getString("skills.warpedKnowledgeStandardEffect5"), 0f, nhc, nhc, Utils.asPercent(DAMAGE_TAKEN_MOD));
         }
 
         @Override
@@ -177,8 +177,8 @@ public class WarpedKnowledge {
                         ship,
                         id,
                         "graphics/icons/nascent_well2.png",
-                        Utils.getString("sms_skills.warpedKnowledgeEliteEffectDebuffTitle"),
-                        String.format(Utils.getString("sms_skills.warpedKnowledgeEliteEffectDebuffDesc"), Utils.asPercentNoDecimal(mod/100f)),
+                        Utils.getString("skills.warpedKnowledgeEliteEffectDebuffTitle"),
+                        String.format(Utils.getString("skills.warpedKnowledgeEliteEffectDebuffDesc"), Utils.asPercentNoDecimal(mod/100f)),
                         true);
             }
         }
@@ -284,7 +284,7 @@ public class WarpedKnowledge {
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             initElite(stats, skill);
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeEliteEffect1"), 0f, hc, hc,
+            info.addPara(Utils.getString("skills.warpedKnowledgeEliteEffect1"), 0f, hc, hc,
                     Utils.asFloatOneDecimal(MIN_DELAY_BETWEEN_SHOTS_SECONDS[0]),
                     Utils.asFloatOneDecimal(MIN_DELAY_BETWEEN_SHOTS_SECONDS[1]),
                     Utils.asFloatOneDecimal(MIN_DELAY_BETWEEN_SHOTS_SECONDS[2]),
@@ -292,8 +292,8 @@ public class WarpedKnowledge {
                     Utils.asInt(EXPLOSION_DAMAGE),
                     Utils.asPercent(DAMAGE_TAKEN_PER_STACK),
                     Utils.asFloatOneDecimal(DURATION_SECONDS));
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeEliteEffect2"), 0f, tc, hc, Utils.asPercent(MAX_DAMAGE_TAKEN));
-            info.addPara(Utils.getString("sms_skills.warpedKnowledgeEliteEffect3"), tc, 0f);
+            info.addPara(Utils.getString("skills.warpedKnowledgeEliteEffect2"), 0f, tc, hc, Utils.asPercent(MAX_DAMAGE_TAKEN));
+            info.addPara(Utils.getString("skills.warpedKnowledgeEliteEffect3"), tc, 0f);
         }
     }
 

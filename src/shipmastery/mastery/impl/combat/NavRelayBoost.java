@@ -16,7 +16,7 @@ import shipmastery.util.Utils;
 public class NavRelayBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.NavRelayBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.NavRelayBoost"))
                                  .params(Global.getSettings().getHullModSpec(HullMods.NAV_RELAY).getDisplayName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

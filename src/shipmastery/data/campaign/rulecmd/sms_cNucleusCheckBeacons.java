@@ -24,9 +24,9 @@ public class sms_cNucleusCheckBeacons extends BaseCommandPlugin {
         var panel = dialog.getTextPanel();
 
         panel.setFontOrbitron();
-        panel.addPara(Utils.getString("sms_campaign.checkingBeacons") + " " + Utils.getString("sms_campaign.ellipses"));
-        panel.addPara(Utils.getString("sms_campaign.ellipses"));
-        panel.addPara(Utils.getString("sms_campaign.ellipses"));
+        panel.addPara(Utils.getString("campaign.checkingBeacons") + " " + Utils.getString("campaign.ellipses"));
+        panel.addPara(Utils.getString("campaign.ellipses"));
+        panel.addPara(Utils.getString("campaign.ellipses"));
 
         var mem = memoryMap.get(MemKeys.GLOBAL);
         //noinspection unchecked
@@ -38,19 +38,19 @@ public class sms_cNucleusCheckBeacons extends BaseCommandPlugin {
 
         int i = 0;
         for (; i < Generator.NUM_STATIONS_ITEM + Generator.NUM_STATIONS_HULLMOD; i++) {
-            String loc = locations.size() <= i ? Utils.getString("sms_campaign.unknown") : locations.get(i);
-            String status = salvagedIds.contains(i) ? Utils.getString("sms_campaign.noConnection") : Utils.getString("sms_campaign.ok");
+            String loc = locations.size() <= i ? Utils.getString("campaign.unknown") : locations.get(i);
+            String status = salvagedIds.contains(i) ? Utils.getString("campaign.noConnection") : Utils.getString("campaign.ok");
             Color highlight = salvagedIds.contains(i) ? Misc.getNegativeHighlightColor() : Misc.getHighlightColor();
             String br = i == 0 ? Utils.makeLineBreak(dialog.getTextWidth()-20f, Fonts.ORBITRON_12) + "\n\n": "";
-            panel.addPara(String.format(br + Utils.getString("sms_campaign.statusText") + "\n" + Utils.makeLineBreak(dialog.getTextWidth()-20f, Fonts.ORBITRON_12), i+1, loc, status), Misc.getTextColor(), highlight, status);
+            panel.addPara(String.format(br + Utils.getString("campaign.statusText") + "\n\n" + Utils.makeLineBreak(dialog.getTextWidth()-20f, Fonts.ORBITRON_12), i+1, loc, status), Misc.getTextColor(), highlight, status);
         }
 
         // Remote beacon
         boolean lootedRemote = mem.getBoolean("$sms_LootedRemoteBeacon");
-        String loc = Utils.getString("sms_campaign.questionMarks");
-        String status = lootedRemote ? Utils.getString("sms_campaign.noConnection") : Utils.getString("sms_campaign.ok");
+        String loc = Utils.getString("campaign.questionMarks");
+        String status = lootedRemote ? Utils.getString("campaign.noConnection") : Utils.getString("campaign.ok");
         Color highlight = lootedRemote ? Misc.getNegativeHighlightColor() : Misc.getHighlightColor();
-        panel.addPara(String.format(Utils.getString("sms_campaign.statusText") + "\n" + Utils.makeLineBreak(dialog.getTextWidth()-20f, Fonts.ORBITRON_12), i+1, loc, status), Misc.getTextColor(), highlight, status);
+        panel.addPara(String.format(Utils.getString("campaign.statusText") + "\n\n" + Utils.makeLineBreak(dialog.getTextWidth()-20f, Fonts.ORBITRON_12), i+1, loc, status), Misc.getTextColor(), highlight, status);
 
         panel.setFontInsignia();
         return true;

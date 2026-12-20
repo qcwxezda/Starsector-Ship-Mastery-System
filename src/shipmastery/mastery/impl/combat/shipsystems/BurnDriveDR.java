@@ -7,7 +7,7 @@ public class BurnDriveDR extends ShipSystemDR {
 
     @Override
     protected String getStatusTitle() {
-        return Utils.getString("sms_descriptions.BurnDriveDRTitle");
+        return Utils.getString("descriptions.BurnDriveDRTitle");
     }
 
     @Override

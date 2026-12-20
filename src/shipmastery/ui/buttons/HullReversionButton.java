@@ -23,12 +23,12 @@ public class HullReversionButton extends ButtonWithHullmodSelection {
 
     @Override
     protected String getTitle() {
-        return Utils.getString("sms_masteryPanel.removeSModsButton");
+        return Utils.getString("masteryPanel.removeSModsButton");
     }
 
     @Override
     protected String getCostDescriptionFormat() {
-        return Utils.getString("sms_masteryPanel.removeSModsPanelText");
+        return Utils.getString("masteryPanel.removeSModsPanelText");
     }
 
     @Override
@@ -40,7 +40,7 @@ public class HullReversionButton extends ButtonWithHullmodSelection {
     @Override
     protected String getUsedSPDescription() {
         return String.format(
-                Utils.getString("sms_masteryPanel.removeSModsPanelUsedSPText"),
+                Utils.getString("masteryPanel.removeSModsPanelUsedSPText"),
                 selectedItems.size(),
                 selectedShip.getName(),
                 selectedShip.getHullSpec().getNameWithDesignationWithDashClass());
@@ -73,13 +73,13 @@ public class HullReversionButton extends ButtonWithHullmodSelection {
 
     @Override
     public String getTooltipTitle() {
-        return Utils.getString("sms_masteryPanel.removeSModsButton");
+        return Utils.getString("masteryPanel.removeSModsButton");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         float frac = isStoryOption ? HullmodUtils.getCostMultSP() : 1f;
-        tooltip.addPara(Utils.getString("sms_masteryPanel.removeSModsTooltip"), 10f,
+        tooltip.addPara(Utils.getString("masteryPanel.removeSModsTooltip"), 10f,
                 isStoryOption ? Misc.getStoryBrightColor() : Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(HullmodUtils.SMOD_REMOVAL_COST_MULT * frac));
     }

@@ -29,7 +29,7 @@ public class SModsOverCapacity extends AdditiveMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         int increase = getIncreasePlayer();
         return MasteryDescription.initDefaultHighlight(
-                                         increase == 1 ? Utils.getString("sms_descriptions.SModsOverCapacitySingle") : Utils.getString("sms_descriptions.SModsOverCapacityPlural"))
+                                         increase == 1 ? Utils.getString("descriptions.SModsOverCapacitySingle") : Utils.getString("descriptions.SModsOverCapacityPlural"))
                                  .params(increase);
     }
 
@@ -79,6 +79,6 @@ public class SModsOverCapacity extends AdditiveMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.SModsOverCapacityPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asInt((100f * DP_PENALTY_PER_SMOD)) + "%");
+        tooltip.addPara(Utils.getString("descriptions.SModsOverCapacityPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asInt((100f * DP_PENALTY_PER_SMOD)) + "%");
     }
 }

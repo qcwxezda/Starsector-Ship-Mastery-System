@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class ExpandedFuelBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ExpandedFuelBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ExpandedFuelBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.AUXILIARY_FUEL_TANKS).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

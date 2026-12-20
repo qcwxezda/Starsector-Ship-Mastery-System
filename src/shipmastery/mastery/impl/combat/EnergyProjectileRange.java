@@ -13,7 +13,7 @@ import shipmastery.util.Utils;
 public class EnergyProjectileRange extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EnergyProjectileRange")).params(Utils.asInt(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.EnergyProjectileRange")).params(Utils.asInt(getStrength(selectedVariant)));
     }
 
     @Override

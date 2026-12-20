@@ -48,7 +48,7 @@ public class AmorphousKnowledge {
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             init(stats, skill);
-            info.addPara(Utils.getString("sms_skills.amorphousKnowledgeStandardEffect1"), 0f, hc, hc, SHARED_KNOWLEDGE_NAME, WARPED_KNOWLEDGE_NAME, CRYSTALLINE_KNOWLEDGE_NAME);
+            info.addPara(Utils.getString("skills.amorphousKnowledgeStandardEffect1"), 0f, hc, hc, SHARED_KNOWLEDGE_NAME, WARPED_KNOWLEDGE_NAME, CRYSTALLINE_KNOWLEDGE_NAME);
         }
     }
 
@@ -84,7 +84,7 @@ public class AmorphousKnowledge {
         @Override
         public void createCustomDescription(MutableCharacterStatsAPI stats, SkillSpecAPI skill, TooltipMakerAPI info, float width) {
             initElite(stats, skill);
-            info.addPara(Utils.getString("sms_skills.amorphousKnowledgeEliteEffect1"), 0f, hc, hc, SHARED_KNOWLEDGE_NAME, WARPED_KNOWLEDGE_NAME, CRYSTALLINE_KNOWLEDGE_NAME);
+            info.addPara(Utils.getString("skills.amorphousKnowledgeEliteEffect1"), 0f, hc, hc, SHARED_KNOWLEDGE_NAME, WARPED_KNOWLEDGE_NAME, CRYSTALLINE_KNOWLEDGE_NAME);
         }
     }
 

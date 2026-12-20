@@ -25,7 +25,7 @@ public class SystemRegenOnKill extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.SystemRegenOnKill"))
+        return MasteryDescription.init(Utils.getString("descriptions.SystemRegenOnKill"))
                                  .params(Misc.getHullSizeStr(selectedVariant.getHullSize()))
                                  .colors(Misc.getTextColor());
     }
@@ -33,9 +33,9 @@ public class SystemRegenOnKill extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.SystemRegenOnKillPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrength(selectedVariant)));
-        tooltip.addPara(Utils.getString("sms_descriptions.SystemRegenOnKillPost2"), 0f);
-        tooltip.addPara(Utils.getString("sms_descriptions.SystemRegenOnKillPost3"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.SystemRegenOnKillPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("descriptions.SystemRegenOnKillPost2"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.SystemRegenOnKillPost3"), 0f);
     }
 
     @Override

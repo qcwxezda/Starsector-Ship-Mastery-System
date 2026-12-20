@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class SModRemoval extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Utils.getString("sms_descriptions.SModRemoval"));
+        return MasteryDescription.init(Utils.getString("descriptions.SModRemoval"));
     }
 
     @Override
@@ -41,11 +41,11 @@ public class SModRemoval extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         if (Settings.CLEAR_SMODS_REFUND_FRACTION <= 0f) {
-            tooltip.addPara(Utils.getString("sms_descriptions.SModRemovalPost"), 0f);
+            tooltip.addPara(Utils.getString("descriptions.SModRemovalPost"), 0f);
         }
         else {
             tooltip.addPara(
-                    Utils.getString("sms_descriptions.SModRemovalPostWithRefund"),
+                    Utils.getString("descriptions.SModRemovalPostWithRefund"),
                     0f,
                     Misc.getTextColor(),
                     Utils.asPercent(Settings.CLEAR_SMODS_REFUND_FRACTION));

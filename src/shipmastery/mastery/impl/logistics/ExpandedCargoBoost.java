@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 public class ExpandedCargoBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ExpandedCargoBoost")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ExpandedCargoBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.EXPANDED_CARGO_HOLDS).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

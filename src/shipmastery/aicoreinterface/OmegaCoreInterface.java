@@ -22,19 +22,19 @@ public class OmegaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotRemoveReason(FleetMemberAPI member) {
         if (Misc.getCurrSpecialMods(member.getVariant()) > 0) {
-            return Utils.getString("sms_items.betaPseudocoreIntegrationCannotRemove");
+            return Utils.getString("items.betaPseudocoreIntegrationCannotRemove");
         }
         return null;
     }
 
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getMaxCombatReadiness().modifyFlat(id, CR_INCREASE, Utils.getString("sms_items.integratedDesc"));
+        stats.getMaxCombatReadiness().modifyFlat(id, CR_INCREASE, Utils.getString("items.integratedDesc"));
         stats.getDynamic().getMod(Stats.MAX_PERMANENT_HULLMODS_MOD).modifyFlat(id, S_CAPACITY);
     }
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.omegaCoreIntegrationEffect"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(CR_INCREASE), Utils.asInt(S_CAPACITY));
+        tooltip.addPara(Utils.getString("items.omegaCoreIntegrationEffect"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(CR_INCREASE), Utils.asInt(S_CAPACITY));
     }
 }

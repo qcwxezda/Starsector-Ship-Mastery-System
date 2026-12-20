@@ -16,7 +16,7 @@ import shipmastery.util.Utils;
 public class ECMPackageBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ECMPackageBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ECMPackageBoost"))
                                  .params(Global.getSettings().getHullModSpec(HullMods.ECM).getDisplayName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

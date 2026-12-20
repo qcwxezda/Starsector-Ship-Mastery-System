@@ -49,9 +49,9 @@ public class sms_cConcealedStationAddHullmod extends BaseCommandPlugin {
         ).toList();
 
         dialog.showFleetMemberPickerDialog(
-                Utils.getString("sms_misc.selectAShip"),
-                Utils.getString("sms_misc.confirm"),
-                Utils.getString("sms_misc.cancel"),
+                Utils.getString("misc.selectAShip"),
+                Utils.getString("misc.confirm"),
+                Utils.getString("misc.cancel"),
                 4,
                 6,
                 80f,

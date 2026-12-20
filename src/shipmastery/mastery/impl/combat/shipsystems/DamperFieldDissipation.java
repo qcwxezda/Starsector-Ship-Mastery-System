@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 public class DamperFieldDissipation extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DamperFieldDissipation"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.DamperFieldDissipation"))
                                  .params(getSystemName(), Utils.asFloatTwoDecimals(1f + getStrength(selectedVariant)));
     }
 
@@ -48,8 +48,8 @@ public class DamperFieldDissipation extends ShipSystemEffect {
                     ship,
                     id,
                     getSystemSpec().getIconSpriteName(),
-                    Utils.getString("sms_descriptions.DamperFieldDissipationTitle"),
-                    String.format(Utils.getString("sms_descriptions.DamperFieldDissipationDesc1"), Utils.asFloatTwoDecimals(mult)),
+                    Utils.getString("descriptions.DamperFieldDissipationTitle"),
+                    String.format(Utils.getString("descriptions.DamperFieldDissipationDesc1"), Utils.asFloatTwoDecimals(mult)),
                     false);
         }
     }

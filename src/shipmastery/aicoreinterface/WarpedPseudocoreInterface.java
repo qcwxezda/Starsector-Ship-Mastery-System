@@ -34,7 +34,7 @@ public class WarpedPseudocoreInterface implements AICoreInterfacePlugin {
         var captain = CampaignUtils.getCaptain(stats);
         boolean hasEliteWarpedKnowledge = WarpedKnowledge.hasEliteWarpedKnowledge(captain);
         if (!hasEliteWarpedKnowledge) {
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("items.integratedDesc"));
         }
     }
 
@@ -61,7 +61,7 @@ public class WarpedPseudocoreInterface implements AICoreInterfacePlugin {
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
         tooltip.addPara(
-                Utils.getString("sms_items.warpedPseudocoreIntegrationEffect"),
+                Utils.getString("items.warpedPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Global.getSettings().getSkillSpec("sms_warped_knowledge").getName(),

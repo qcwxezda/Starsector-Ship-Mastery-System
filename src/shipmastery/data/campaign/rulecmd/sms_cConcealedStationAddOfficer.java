@@ -30,7 +30,7 @@ public class sms_cConcealedStationAddOfficer extends BaseCommandPlugin {
 
         dialog.getTextPanel().setFontSmallInsignia();
         dialog.getTextPanel().addPara(
-                String.format(Utils.getString("sms_campaign.officerAddedToFleet"), officer.getNameString(), officer.getStats().getLevel()),
+                String.format(Utils.getString("campaign.officerAddedToFleet"), officer.getNameString(), officer.getStats().getLevel()),
                 Misc.getPositiveHighlightColor());
         dialog.getTextPanel().setFontInsignia();
 

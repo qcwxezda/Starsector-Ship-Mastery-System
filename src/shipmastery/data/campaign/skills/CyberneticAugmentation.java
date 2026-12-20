@@ -28,8 +28,8 @@ public class CyberneticAugmentation {
             int base = Global.getSettings().getInt("officerMaxEliteSkills");
             Integer count = (Integer) Global.getSector().getPlayerPerson().getMemoryWithoutUpdate().get(MasteredMany.MASTERED_COUNT_KEY);
             if (count == null) count = 0;
-            String masterDesc = count == 1 ? Utils.getString("sms_skills.cyberneticAugmentationDesc3Singular") : Utils.getString("sms_skills.cyberneticAugmentationDesc3");
-            return String.format(Utils.getString("sms_skills.cyberneticAugmentationDesc2"), base) + "\n" + String.format(masterDesc, count);
+            String masterDesc = count == 1 ? Utils.getString("skills.cyberneticAugmentationDesc3Singular") : Utils.getString("skills.cyberneticAugmentationDesc3");
+            return String.format(Utils.getString("skills.cyberneticAugmentationDesc2"), base) + "\n" + String.format(masterDesc, count);
         }
         public Color[] getHighlightColors() {
             Color h = Misc.getHighlightColor();
@@ -54,14 +54,14 @@ public class CyberneticAugmentation {
             init(stats, skill);
             float opad = 10f;
             Color c = Misc.getBasePlayerColor();
-            info.addPara(Utils.getString("sms_misc.scopePrefix"), opad + 5f, Misc.getGrayColor(), c, Utils.getString("sms_skills.cyberneticAugmentationScope"));
+            info.addPara(Utils.getString("misc.scopePrefix"), opad + 5f, Misc.getGrayColor(), c, Utils.getString("skills.cyberneticAugmentationScope"));
             info.addSpacer(opad);
             PersonAPI player = Global.getSector().getPlayerPerson();
             Integer count = (Integer) player.getMemoryWithoutUpdate().get(MasteredMany.MASTERED_COUNT_KEY);
             if (count == null) count = 0;
             int clusters = count / MASTERIES_PER_CLUSTER;
             float bonus = Math.min(Settings.CYBER_AUG_MAX_BONUS, Settings.CYBER_AUG_BASE_BONUS + clusters * Settings.CYBER_AUG_BONUS_PER_GROUP);
-            info.addPara(Utils.getString("sms_skills.cyberneticAugmentationDesc"), 0f, hc, hc,
+            info.addPara(Utils.getString("skills.cyberneticAugmentationDesc"), 0f, hc, hc,
                          Utils.asPercent(bonus),
                          Utils.asPercent(Settings.CYBER_AUG_BASE_BONUS),
                          Utils.asPercent(Settings.CYBER_AUG_BONUS_PER_GROUP),

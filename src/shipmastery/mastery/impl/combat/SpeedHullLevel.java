@@ -23,13 +23,13 @@ public class SpeedHullLevel extends BaseMasteryEffect {
     static final float MIN_HULL_LEVEL = 0.25f;
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.SpeedHullLevel")).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.SpeedHullLevel")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.SpeedHullLevelPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("descriptions.SpeedHullLevelPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.asPercent(MIN_HULL_LEVEL));
     }
 
@@ -79,8 +79,8 @@ public class SpeedHullLevel extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "1",
                         "graphics/icons/hullsys/infernium_injector.png",
-                        Utils.getString("sms_descriptions.SpeedHullLevelTitle"),
-                        String.format(Utils.getString("sms_descriptions.SpeedHullLevelDesc1"), Utils.asPercentNoDecimal(effectLevel), Utils.asPercentNoDecimal(2f*effectLevel)),
+                        Utils.getString("descriptions.SpeedHullLevelTitle"),
+                        String.format(Utils.getString("descriptions.SpeedHullLevelDesc1"), Utils.asPercentNoDecimal(effectLevel), Utils.asPercentNoDecimal(2f*effectLevel)),
                         false);
                 emitter.alphaMult = effectMult * 0.5f;
 

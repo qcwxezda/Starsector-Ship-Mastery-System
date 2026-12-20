@@ -198,12 +198,12 @@ public abstract class RecentBattlesReplay {
                 public void advance(float amount, List<InputEventAPI> events) {
                     if (engine.isEnemyInFullRetreat() && !removedConfirm) {
                         removedConfirm = true;
-                        engine.setCustomExit(Utils.getString("sms_recentBattles.exitReplay"), null);
+                        engine.setCustomExit(Utils.getString("recentBattles.exitReplay"), null);
                     }
                 }
                 @Override
                 public void init(CombatEngineAPI eng) {
-                    engine.setCustomExit(Utils.getString("sms_recentBattles.exitReplay"), Utils.getString("sms_recentBattles.confirmExitReplay"));
+                    engine.setCustomExit(Utils.getString("recentBattles.exitReplay"), Utils.getString("recentBattles.confirmExitReplay"));
                 }
             });
         }

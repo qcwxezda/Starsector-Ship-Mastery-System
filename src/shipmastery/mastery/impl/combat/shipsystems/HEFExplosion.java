@@ -38,14 +38,14 @@ public class HEFExplosion extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFExplosion")).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.HEFExplosion")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.HEFExplosionPost"), 0f, new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR}, Utils.asPercent(getStrengthForPlayer()), Utils.asPercent(0.75f));
-        tooltip.addPara(Utils.getString("sms_descriptions.HEFExplosionPost2"), 0f);
+        tooltip.addPara(Utils.getString("descriptions.HEFExplosionPost"), 0f, new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR}, Utils.asPercent(getStrengthForPlayer()), Utils.asPercent(0.75f));
+        tooltip.addPara(Utils.getString("descriptions.HEFExplosionPost2"), 0f);
     }
 
     @Override
@@ -90,8 +90,8 @@ public class HEFExplosion extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/high_energy_focus.png",
-                    Utils.getString("sms_descriptions.HEFExplosionTitle"),
-                    Utils.getString("sms_descriptions.HEFExplosionDesc1"),
+                    Utils.getString("descriptions.HEFExplosionTitle"),
+                    Utils.getString("descriptions.HEFExplosionDesc1"),
                     false);
         }
 

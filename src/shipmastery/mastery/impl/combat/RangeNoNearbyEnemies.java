@@ -31,7 +31,7 @@ public class RangeNoNearbyEnemies extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RangeNoNearbyEnemies")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.RangeNoNearbyEnemies")).params(
                 Utils.asPercent(getStrength(selectedVariant)));
     }
 
@@ -39,7 +39,7 @@ public class RangeNoNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.RangeNoNearbyEnemiesPost"),
+                Utils.getString("descriptions.RangeNoNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asInt(MAX_RANGE[Utils.hullSizeToInt(selectedVariant.getHullSize())]),
@@ -103,8 +103,8 @@ public class RangeNoNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/sensor_array.png",
-                        Utils.getString("sms_descriptions.RangeNoNearbyEnemiesTitle"),
-                        String.format(Utils.getString("sms_descriptions.RangeNoNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(currentIncrease)),
+                        Utils.getString("descriptions.RangeNoNearbyEnemiesTitle"),
+                        String.format(Utils.getString("descriptions.RangeNoNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(currentIncrease)),
                         false);
             }
             else {

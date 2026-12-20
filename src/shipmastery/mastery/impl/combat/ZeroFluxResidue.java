@@ -12,7 +12,7 @@ import shipmastery.util.Utils;
 public class ZeroFluxResidue extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ZeroFluxResidue")).params(Utils.asFloatOneDecimal(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.ZeroFluxResidue")).params(Utils.asFloatOneDecimal(getStrengthForPlayer()));
     }
 
     @Override
@@ -55,8 +55,8 @@ public class ZeroFluxResidue extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id,
                         "graphics/icons/tactical/engine_boost2.png",
-                        Utils.getString("sms_descriptions.ZeroFluxResidueTitle"),
-                        String.format(Utils.getString("sms_descriptions.ZeroFluxResidueDesc1"), (int) boost),
+                        Utils.getString("descriptions.ZeroFluxResidueTitle"),
+                        String.format(Utils.getString("descriptions.ZeroFluxResidueDesc1"), (int) boost),
                         false);
             }
             else {

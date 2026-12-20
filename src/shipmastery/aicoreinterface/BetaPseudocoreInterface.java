@@ -22,7 +22,7 @@ public class BetaPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.betaPseudocoreIntegrationEffect"),
+        tooltip.addPara(Utils.getString("items.betaPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {
                         Settings.POSITIVE_HIGHLIGHT_COLOR,
@@ -45,7 +45,7 @@ public class BetaPseudocoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotRemoveReason(FleetMemberAPI member) {
         if (Misc.getCurrSpecialMods(member.getVariant()) > 0) {
-            return Utils.getString("sms_items.betaPseudocoreIntegrationCannotRemove");
+            return Utils.getString("items.betaPseudocoreIntegrationCannotRemove");
         }
         return null;
     }
@@ -58,7 +58,7 @@ public class BetaPseudocoreInterface implements AICoreInterfacePlugin {
         var variant = stats.getVariant();
         if (variant == null) return;
         if (Misc.getCurrSpecialMods(variant) > S_LIMIT || DModManager.getNumDMods(variant) > D_LIMIT) {
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("items.integratedDesc"));
         }
     }
 }

@@ -22,12 +22,12 @@ public class GammaPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Utils.getString("sms_items.gammaPseudocoreIntegrationEffect"),
+        tooltip.addPara(Utils.getString("items.gammaPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(CR_INITIAL),
                 Utils.asPercent(CR_PER_HULLMOD),
-                Utils.getString("sms_misc.doubled"));
+                Utils.getString("misc.doubled"));
     }
 
     @Override
@@ -40,6 +40,6 @@ public class GammaPseudocoreInterface implements AICoreInterfacePlugin {
                 .count();
         float bonus = CR_INITIAL - CR_PER_HULLMOD * count;
         if (Misc.isAutomated(variant)) bonus *= 2f;
-        stats.getMaxCombatReadiness().modifyFlat(id, bonus, Utils.getString("sms_items.integratedDesc"));
+        stats.getMaxCombatReadiness().modifyFlat(id, bonus, Utils.getString("items.integratedDesc"));
     }
 }

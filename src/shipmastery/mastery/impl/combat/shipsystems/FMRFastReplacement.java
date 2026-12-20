@@ -17,7 +17,7 @@ public class FMRFastReplacement extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Utils.getString("sms_descriptions.FMRFastReplacement"))
+                .initDefaultHighlight(Utils.getString("descriptions.FMRFastReplacement"))
                 .params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

@@ -54,30 +54,30 @@ public class sms_cInsuranceFraudListShips extends BaseCommandPlugin {
         dialog.getTextPanel().beginTooltip().addShipList(8, (fraudMembers.size() + 7) / 8, 50f, Misc.getBasePlayerColor(), new ArrayList<>(fraudMembers), 10f);
         dialog.getTextPanel().addTooltip();
 
-        dialog.getTextPanel().addPara(Utils.getString("sms_graveyard.insuranceListShips1"));
-        dialog.getTextPanel().addPara(Utils.getString("sms_graveyard.insuranceListShips2"));
+        dialog.getTextPanel().addPara(Utils.getString("graveyard.insuranceListShips1"));
+        dialog.getTextPanel().addPara(Utils.getString("graveyard.insuranceListShips2"));
 
         if (noLongerInFleet.isEmpty()) {
             dialog.getOptionPanel()
-                  .addOptionConfirmation(FORFEIT_OPTION, Utils.getString("sms_graveyard.insuranceForfeitConfirm"),
-                                         Utils.getString("sms_masteryPanel.yes"), Utils.getString("sms_masteryPanel.no"));
+                  .addOptionConfirmation(FORFEIT_OPTION, Utils.getString("graveyard.insuranceForfeitConfirm"),
+                                         Utils.getString("masteryPanel.yes"), Utils.getString("masteryPanel.no"));
         }
         else {
-            dialog.getTextPanel().addPara(noLongerInFleet.size() == 1 ? Utils.getString("sms_graveyard.insuranceDiscrepancy1Single") : Utils.getString("sms_graveyard.insuranceDiscrepancy1Plural"),
+            dialog.getTextPanel().addPara(noLongerInFleet.size() == 1 ? Utils.getString("graveyard.insuranceDiscrepancy1Single") : Utils.getString("graveyard.insuranceDiscrepancy1Plural"),
                                           Misc.getTextColor(),
                                           Misc.getHighlightColor(),
                                           "" + noLongerInFleet.size());
-            dialog.getTextPanel().addPara(Utils.getString("sms_graveyard.insuranceDiscrepancy2"));
-            dialog.getTextPanel().addPara(Utils.getString("sms_graveyard.insuranceDiscrepancy3"), Misc.getTextColor(), Misc.getHighlightColor(), Misc.getDGSCredits(additionalCost));
+            dialog.getTextPanel().addPara(Utils.getString("graveyard.insuranceDiscrepancy2"));
+            dialog.getTextPanel().addPara(Utils.getString("graveyard.insuranceDiscrepancy3"), Misc.getTextColor(), Misc.getHighlightColor(), Misc.getDGSCredits(additionalCost));
             memoryMap.get(MemKeys.LOCAL).set(ADDITIONAL_COST_KEY, additionalCost);
             dialog.getOptionPanel()
-                  .addOptionConfirmation(FORFEIT_OPTION, String.format(Utils.getString("sms_graveyard.insuranceForfeitConfirm2"), Misc.getDGSCredits(additionalCost)),
-                                         Utils.getString("sms_masteryPanel.yes"), Utils.getString("sms_masteryPanel.no"));
+                  .addOptionConfirmation(FORFEIT_OPTION, String.format(Utils.getString("graveyard.insuranceForfeitConfirm2"), Misc.getDGSCredits(additionalCost)),
+                                         Utils.getString("masteryPanel.yes"), Utils.getString("masteryPanel.no"));
         }
 
         if (additionalCost > Global.getSector().getPlayerFleet().getCargo().getCredits().get()) {
             dialog.getOptionPanel().setEnabled(FORFEIT_OPTION, false);
-            dialog.getOptionPanel().setTooltip(FORFEIT_OPTION, Utils.getString("sms_graveyard.insuranceNotEnoughCredits"));
+            dialog.getOptionPanel().setTooltip(FORFEIT_OPTION, Utils.getString("graveyard.insuranceNotEnoughCredits"));
         }
 
         return true;

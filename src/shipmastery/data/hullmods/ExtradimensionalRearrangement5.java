@@ -52,11 +52,11 @@ public class ExtradimensionalRearrangement5 extends BaseHullMod implements HullM
                 Global.getSector().getPlayerStats().addStoryPoints(spGained);
                 Global.getCombatEngine().getCombatUI().addMessage(
                         1,
-                        Utils.getString("sms_hullmods.rearrangement5Message1"),
+                        Utils.getString("hullmods.rearrangement5Message1") + " ",
                         Misc.getStoryBrightColor(),
                         "" + spGained, Misc.getTextColor(),
-                        spGained == 1 ? Utils.getString("sms_hullmods.rearrangement5Message2Singular")
-                                : Utils.getString("sms_hullmods.rearrangement5Message2Plural"));
+                        spGained == 1 ? Utils.getString("hullmods.rearrangement5Message2Singular")
+                                : Utils.getString("hullmods.rearrangement5Message2Plural"));
                 Global.getSector().getPersistentData().compute(NUM_TIMES_ACTIVATED_KEY,
                         (k, v) -> v == null ? spGained : (int) v + spGained);
             }
@@ -78,7 +78,7 @@ public class ExtradimensionalRearrangement5 extends BaseHullMod implements HullM
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
         tooltip.addPara(
-                Utils.getString("sms_hullmods.rearrangement5Effect"),
+                Utils.getString("hullmods.rearrangement5Effect"),
                 8f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(SENSOR_RANGE_MULT - 1f),
@@ -125,8 +125,8 @@ public class ExtradimensionalRearrangement5 extends BaseHullMod implements HullM
             fleet.getDetectedRangeMod().unmodify(MOD_KEY);
             fleet.getSensorRangeMod().unmodify(MOD_KEY);
         } else {
-            fleet.getDetectedRangeMod().modifyMult(MOD_KEY, SENSOR_PROFILE_MULT, Utils.getString("sms_hullmods.rearrangement5Desc"));
-            fleet.getSensorRangeMod().modifyMult(MOD_KEY, SENSOR_RANGE_MULT, Utils.getString("sms_hullmods.rearrangement5Desc"));
+            fleet.getDetectedRangeMod().modifyMult(MOD_KEY, SENSOR_PROFILE_MULT, Utils.getString("hullmods.rearrangement5Desc"));
+            fleet.getSensorRangeMod().modifyMult(MOD_KEY, SENSOR_RANGE_MULT, Utils.getString("hullmods.rearrangement5Desc"));
         }
     }
 }

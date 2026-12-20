@@ -69,7 +69,7 @@ public class sms_cRemoteBeaconPostLoot extends BaseCommandPlugin {
             var fleet = FleetFactoryV3.createFleet(fParams);
 
             fleet.getInflater().setRemoveAfterInflating(false);
-            fleet.setName(Utils.getString("sms_campaign.continuum"));
+            fleet.setName(Utils.getString("campaign.continuum"));
             fleet.removeAbility(Abilities.EMERGENCY_BURN);
             fleet.removeAbility(Abilities.SENSOR_BURST);
             fleet.removeAbility(Abilities.GO_DARK);

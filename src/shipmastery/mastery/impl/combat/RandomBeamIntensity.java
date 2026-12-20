@@ -44,7 +44,7 @@ public class RandomBeamIntensity extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RandomBeamIntensity")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.RandomBeamIntensity")).params(
                 Utils.asInt(getStrength(selectedVariant) * 200f),
                 Utils.asPercent(getDamageIncrease()),
                 Utils.asFloatOneDecimal(getDuration(selectedVariant)))
@@ -59,7 +59,7 @@ public class RandomBeamIntensity extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.RandomBeamIntensityPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getChancePerSecond(selectedVariant)));
+        tooltip.addPara(Utils.getString("descriptions.RandomBeamIntensityPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getChancePerSecond(selectedVariant)));
     }
 
     @Override
@@ -141,8 +141,8 @@ public class RandomBeamIntensity extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Utils.getString("sms_descriptions.RandomBeamIntensityTitle"),
-                        String.format(Utils.getString("sms_descriptions.RandomBeamIntensityDesc1"), Utils.asPercentNoDecimal(damageIncrease * effectLevel)),
+                        Utils.getString("descriptions.RandomBeamIntensityTitle"),
+                        String.format(Utils.getString("descriptions.RandomBeamIntensityDesc1"), Utils.asPercentNoDecimal(damageIncrease * effectLevel)),
                         false);
 
                 activeDuration += amount;

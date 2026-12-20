@@ -30,7 +30,7 @@ public class PhaseCloakResidue extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Utils.getString("sms_descriptions.PhaseCloakResiduePost"),
+                Utils.getString("descriptions.PhaseCloakResiduePost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(MAX_DAMAGE_REDUCTION),
@@ -41,7 +41,7 @@ public class PhaseCloakResidue extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PhaseCloakResidue")).params(Utils.asFloatOneDecimal(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.PhaseCloakResidue")).params(Utils.asFloatOneDecimal(getStrengthForPlayer()));
     }
 
     @Override
@@ -125,8 +125,8 @@ public class PhaseCloakResidue extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "1",
                         ship.getPhaseCloak().getSpecAPI().getIconSpriteName(),
-                        Utils.getString("sms_descriptions.PhaseCloakResidueStatusTitle"),
-                        String.format(Utils.getString("sms_descriptions.PhaseCloakResidueStatusDesc1"), Utils.asPercentNoDecimal(targetTimeMult)),
+                        Utils.getString("descriptions.PhaseCloakResidueStatusTitle"),
+                        String.format(Utils.getString("descriptions.PhaseCloakResidueStatusDesc1"), Utils.asPercentNoDecimal(targetTimeMult)),
                         false);
                 float damageMult = 1f - ((targetTimeMult - 1f) / (maxTimeMult - 1f)) * MAX_DAMAGE_REDUCTION;
                 stats.getHullDamageTakenMult().modifyMult(id, damageMult);
@@ -135,8 +135,8 @@ public class PhaseCloakResidue extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "2",
                         ship.getPhaseCloak().getSpecAPI().getIconSpriteName(),
-                        Utils.getString("sms_descriptions.PhaseCloakResidueStatusTitle"),
-                        String.format(Utils.getString("sms_descriptions.PhaseCloakResidueStatusDesc2"), Utils.asPercentNoDecimal(1f - damageMult)),
+                        Utils.getString("descriptions.PhaseCloakResidueStatusTitle"),
+                        String.format(Utils.getString("descriptions.PhaseCloakResidueStatusDesc2"), Utils.asPercentNoDecimal(1f - damageMult)),
                         false);
                 if (timeAcceleratedUnphased >= maxTime) {
                     resetTimeMults();

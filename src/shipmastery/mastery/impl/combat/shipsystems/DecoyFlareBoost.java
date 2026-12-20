@@ -12,7 +12,7 @@ import shipmastery.util.Utils;
 public class DecoyFlareBoost extends ShipSystemEffect{
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DecoyFlareBoost"))
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.DecoyFlareBoost"))
                                  .params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

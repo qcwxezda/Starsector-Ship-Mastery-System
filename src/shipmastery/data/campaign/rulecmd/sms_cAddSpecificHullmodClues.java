@@ -12,11 +12,11 @@ import java.util.Map;
 @SuppressWarnings("unused")
 public class sms_cAddSpecificHullmodClues extends BaseCommandPlugin {
     private static final String[] HINTS = {
-            Utils.getString("sms_campaign.rearrangement1Hint"),
-            Utils.getString("sms_campaign.rearrangement2Hint"),
-            Utils.getString("sms_campaign.rearrangement3Hint"),
-            Utils.getString("sms_campaign.rearrangement4Hint"),
-            Utils.getString("sms_campaign.rearrangement5Hint"),
+            Utils.getString("campaign.rearrangement1Hint"),
+            Utils.getString("campaign.rearrangement2Hint"),
+            Utils.getString("campaign.rearrangement3Hint"),
+            Utils.getString("campaign.rearrangement4Hint"),
+            Utils.getString("campaign.rearrangement5Hint"),
     };
 
     @Override

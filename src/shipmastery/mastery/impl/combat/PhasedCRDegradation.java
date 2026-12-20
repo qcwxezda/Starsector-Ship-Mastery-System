@@ -12,7 +12,7 @@ import shipmastery.util.Utils;
 public class PhasedCRDegradation extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PhasedCRDegradation")).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("descriptions.PhasedCRDegradation")).params(
                 Utils.asPercent(getStrength(selectedVariant)));
     }
 

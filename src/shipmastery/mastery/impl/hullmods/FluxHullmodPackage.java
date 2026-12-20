@@ -15,7 +15,7 @@ public class FluxHullmodPackage extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Utils.getString("sms_descriptions.FluxHullmodPackage");
+        return Utils.getString("descriptions.FluxHullmodPackage");
     }
 
     @Override
@@ -30,7 +30,7 @@ public class FluxHullmodPackage extends HullmodPackage {
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Utils.getString("sms_descriptions.FluxHullmodPackagePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
+        tooltip.addPara(Utils.getString("descriptions.FluxHullmodPackagePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
     }
 
     @Override
