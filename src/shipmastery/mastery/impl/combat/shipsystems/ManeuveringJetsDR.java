@@ -1,11 +1,12 @@
 package shipmastery.mastery.impl.combat.shipsystems;
 
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
+
 
 public class ManeuveringJetsDR extends ShipSystemDR {
     @Override
     protected String getStatusTitle() {
-        return Strings.Descriptions.ManeuveringJetsDRTitle;
+        return Utils.getString("sms_descriptions.ManeuveringJetsDRTitle");
     }
 
     @Override

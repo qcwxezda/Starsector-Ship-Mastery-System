@@ -4,23 +4,22 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class HEFRangeRoF extends ShipSystemEffect {
     static final float[] FLUX_PER_SECOND = new float[] {100f, 200f, 300f, 400f};
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.HEFRangeRoF).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFRangeRoF")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.HEFRangeRoFPost, 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("sms_descriptions.HEFRangeRoFPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.asInt(FLUX_PER_SECOND[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }
 
@@ -64,8 +63,8 @@ public class HEFRangeRoF extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/high_energy_focus.png",
-                    Strings.Descriptions.HEFRangeRoFTitle,
-                    String.format(Strings.Descriptions.HEFRangeRoFDesc1, Utils.asPercentNoDecimal(effectLevel)),
+                    Utils.getString("sms_descriptions.HEFRangeRoFTitle"),
+                    String.format(Utils.getString("sms_descriptions.HEFRangeRoFDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                     false);
         }
     }

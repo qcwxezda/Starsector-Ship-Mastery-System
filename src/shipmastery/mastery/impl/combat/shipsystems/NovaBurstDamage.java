@@ -10,13 +10,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
-import shipmastery.config.Settings;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
+import shipmastery.Settings;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.CollisionUtils;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -29,7 +28,7 @@ public class NovaBurstDamage extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.NovaBurstDamage).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.NovaBurstDamage")).params(getSystemName());
     }
 
     @Override
@@ -41,7 +40,7 @@ public class NovaBurstDamage extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.NovaBurstDamagePost,
+                Utils.getString("sms_descriptions.NovaBurstDamagePost"),
                 0f,
                 new Color[]{Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor(), Misc.getTextColor()},
                 Utils.asInt(getStrengthForPlayer()),

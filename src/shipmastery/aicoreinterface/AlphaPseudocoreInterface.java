@@ -5,10 +5,9 @@ import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.campaign.skills.SharedKnowledge;
-import shipmastery.config.Settings;
+import shipmastery.data.campaign.skills.SharedKnowledge;
+import shipmastery.Settings;
 import shipmastery.util.CampaignUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -20,7 +19,7 @@ public class AlphaPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.alphaPseudocoreIntegrationEffect,
+        tooltip.addPara(Utils.getString("sms_items.alphaPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Global.getSettings().getSkillSpec("sms_shared_knowledge").getName(),
@@ -37,7 +36,7 @@ public class AlphaPseudocoreInterface implements AICoreInterfacePlugin {
         boolean hasEliteSharedKnowledge = SharedKnowledge.hasEliteSharedKnowledge(captain);
         if (!hasEliteSharedKnowledge) {
             SharedKnowledge.Elite.applyEffectsToStats(stats, FIRE_RATE_INCREASE, id);
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Strings.Items.integratedDesc);
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
         }
     }
 

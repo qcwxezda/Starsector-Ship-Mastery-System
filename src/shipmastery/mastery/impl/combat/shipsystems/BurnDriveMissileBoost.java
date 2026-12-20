@@ -10,10 +10,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import org.lwjgl.opengl.GL11;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.fx.BurstEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,7 +22,7 @@ import java.util.Map;
 public class BurnDriveMissileBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BurnDriveMissileBoost).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BurnDriveMissileBoost")).params(getSystemName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
     @Override
@@ -93,8 +92,8 @@ public class BurnDriveMissileBoost extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     getSystemSpec().getIconSpriteName(),
-                    Strings.Descriptions.BurnDriveMissileBoostTitle,
-                    String.format(Strings.Descriptions.BurnDriveMissileBoostDesc1, Utils.asPercentNoDecimal(modifiedMult)),
+                    Utils.getString("sms_descriptions.BurnDriveMissileBoostTitle"),
+                    String.format(Utils.getString("sms_descriptions.BurnDriveMissileBoostDesc1"), Utils.asPercentNoDecimal(modifiedMult)),
                     false);
         }
 

@@ -6,8 +6,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.StatBonus;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.stats.ShipStat;
-import shipmastery.util.Strings;
+import shipmastery.mastery.stats.ShipStat;
 import shipmastery.util.Utils;
 
 import java.util.List;
@@ -39,7 +38,7 @@ public class ModifyStatsMult extends ModifyStatsEffect {
         float mult = Math.max(0f, 1f + amount);
         if (statOrList instanceof StatBonus) {
             if (mult > 1) {
-                ((StatBonus) statOrList).modifyPercent(id, (mult - 1f) * 100f, Strings.Misc.shipMasteryEffect);
+                ((StatBonus) statOrList).modifyPercent(id, (mult - 1f) * 100f, Utils.getString("sms_misc.shipMasteryEffect"));
             }
             else {
                 ((StatBonus) statOrList).modifyMult(id, mult);
@@ -47,7 +46,7 @@ public class ModifyStatsMult extends ModifyStatsEffect {
         }
         else if (statOrList instanceof MutableStat) {
             if (mult > 1) {
-                ((MutableStat) statOrList).modifyPercent(id, (mult - 1f) * 100f, Strings.Misc.shipMasteryEffect);
+                ((MutableStat) statOrList).modifyPercent(id, (mult - 1f) * 100f, Utils.getString("sms_misc.shipMasteryEffect"));
             }
             else {
                 ((MutableStat) statOrList).modifyMult(id, mult);

@@ -7,7 +7,7 @@ import com.fs.starfarer.api.combat.MutableStat;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.StatBonus;
 import org.jetbrains.annotations.Nullable;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;

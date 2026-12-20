@@ -17,11 +17,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.fx.ParticleBurstEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -32,15 +31,15 @@ public class TPCUpgrade extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        return MasteryDescription.init(Strings.Descriptions.TPCUpgrade)
-                                 .params(Strings.Descriptions.TPCName, Utils.asPercent(strength), Utils.asPercent(DAMAGE_BONUS))
+        return MasteryDescription.init(Utils.getString("sms_descriptions.TPCUpgrade"))
+                                 .params(Utils.getString("sms_descriptions.TPCName"), Utils.asPercent(strength), Utils.asPercent(DAMAGE_BONUS))
                                  .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, null);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.TPCUpgradePost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt((getStrengthForPlayer() * 15f)));
+        tooltip.addPara(Utils.getString("sms_descriptions.TPCUpgradePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt((getStrengthForPlayer() * 15f)));
     }
 
     @Override

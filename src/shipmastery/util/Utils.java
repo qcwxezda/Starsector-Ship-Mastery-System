@@ -22,12 +22,13 @@ import com.fs.starfarer.combat.entities.Missile;
 import com.fs.starfarer.combat.entities.PlasmaShot;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.jetbrains.annotations.PropertyKey;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.ShipMastery;
-import shipmastery.data.MasteryInfo;
+import shipmastery.mastery.data.MasteryInfo;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.mastery.impl.stats.ModifyStatsEffect;
-import shipmastery.stats.ShipStat;
+import shipmastery.mastery.stats.ShipStat;
 
 import java.awt.Color;
 import java.io.PrintWriter;
@@ -42,9 +43,12 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.ResourceBundle;
 import java.util.Set;
 
 public abstract class Utils {
+    private static final ResourceBundle STRINGS = ResourceBundle.getBundle("shipmastery.util.resources.strings");
+
     public static final DecimalFormat percentFormat = new DecimalFormat("#,##0.###%");
     public static final DecimalFormat percentFormatOneDecimal = new DecimalFormat("#,##0.#%");
     public static final DecimalFormat percentFormatNoDecimal = new DecimalFormat("#,##0%");
@@ -262,8 +266,8 @@ public abstract class Utils {
         return arr3;
     }
 
-    public static String getString(String key1, String key2) {
-        return Global.getSettings().getString(key1, key2);
+    public static String getString(@PropertyKey(resourceBundle = "shipmastery.util.resources.strings") String key) {
+        return STRINGS.getString(key);
     }
 
     public static String absValueAsPercent(float num) {
@@ -335,7 +339,7 @@ public abstract class Utils {
             this.lm = lm;
             stotal = sb + se + sm;
             mtotal = mb + me + mm;
-            ltotal = lb + lm + lm;
+            ltotal = lb + lm + le;
         }
     }
 
@@ -437,7 +441,7 @@ public abstract class Utils {
         switch (items.size()) {
             case 0: return "";
             case 1: return items.get(0).toString();
-            case 2: return items.get(0).toString() + " " + Strings.Misc.and + items.get(1).toString();
+            case 2: return items.get(0).toString() + " " + Utils.getString("sms_misc.and") + items.get(1).toString();
             default:
                 StringBuilder join = new StringBuilder();
                 for (int i = 0; i < items.size(); i++) {
@@ -446,7 +450,7 @@ public abstract class Utils {
                         join.append(", ");
                     }
                     if (i == items.size() - 2) {
-                        join.append(Strings.Misc.and);
+                        join.append(Utils.getString("sms_misc.and"));
                     }
                 }
                 return join.toString();
@@ -480,7 +484,6 @@ public abstract class Utils {
         }
 //        if (clampOP(variant, Global.getSector().getPlayerStats())) {
 //            Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-//                    Strings.Misc.excessOPWarning,
 //                    Misc.getNegativeHighlightColor());
 //            changed = true;
 //        }
@@ -492,7 +495,7 @@ public abstract class Utils {
             // This just sets hasOpAffectingMods to null, forcing the variant to
             // recompute its statsForOpCosts (e.g. number of hangar bays)
             // (Normally this is naturally set when a hullmod is manually added or removed)
-            variant.addPermaMod(Strings.Hullmods.MASTERY_HANDLER);
+            variant.addPermaMod("sms_mastery_handler");
             Utils.fixVariantInconsistencies(fm.getStats(), true);
         }
     }

@@ -13,13 +13,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
-import shipmastery.deferred.DeferredActionPlugin;
+import shipmastery.data.campaign.DeferredActionPlugin;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.util.CampaignUtils;
 import shipmastery.util.IntRef;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 import java.util.Collections;
 import java.util.HashSet;
@@ -49,13 +48,13 @@ public class ApplyOfficerSkill extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ApplyOfficerSkill).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ApplyOfficerSkill")).params(
                 Global.getSettings().getSkillSpec(skillId).getName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ApplyOfficerSkillPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.ApplyOfficerSkillPost"), 0f);
     }
 
     private int getSkillLevelForStats(MutableShipStatsAPI stats) {

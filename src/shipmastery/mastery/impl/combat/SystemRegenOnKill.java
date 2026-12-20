@@ -10,13 +10,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import particleengine.Particles;
-import shipmastery.combat.listeners.ShipDestroyedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.ShipDestroyedListener;
+import shipmastery.Settings;
 import shipmastery.fx.OverlayEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -26,7 +25,7 @@ public class SystemRegenOnKill extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.SystemRegenOnKill)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.SystemRegenOnKill"))
                                  .params(Misc.getHullSizeStr(selectedVariant.getHullSize()))
                                  .colors(Misc.getTextColor());
     }
@@ -34,9 +33,9 @@ public class SystemRegenOnKill extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.SystemRegenOnKillPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrength(selectedVariant)));
-        tooltip.addPara(Strings.Descriptions.SystemRegenOnKillPost2, 0f);
-        tooltip.addPara(Strings.Descriptions.SystemRegenOnKillPost3, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.SystemRegenOnKillPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("sms_descriptions.SystemRegenOnKillPost2"), 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.SystemRegenOnKillPost3"), 0f);
     }
 
     @Override

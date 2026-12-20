@@ -12,25 +12,25 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.fx.GlowEmitter;
 import shipmastery.fx.ShapedChargeEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 
 import java.awt.Color;
+import shipmastery.util.Utils;
 
 public class BurnDriveImpulse extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BurnDriveImpulse).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BurnDriveImpulse")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.BurnDriveImpulsePost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.BurnDriveImpulsePost"), 0f);
     }
 
     @Override

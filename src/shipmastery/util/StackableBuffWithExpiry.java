@@ -1,7 +1,7 @@
 package shipmastery.util;
 
 import com.fs.starfarer.api.combat.ShipAPI;
-import shipmastery.combat.listeners.AdvanceIfAliveListener;
+import shipmastery.data.combat.listeners.AdvanceIfAliveListener;
 
 public abstract class StackableBuffWithExpiry extends AdvanceIfAliveListener {
 

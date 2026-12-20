@@ -5,9 +5,8 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.combat.AcausalDisruptorStats;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class QuantumDisruptorDuration extends ShipSystemEffect {
@@ -15,7 +14,7 @@ public class QuantumDisruptorDuration extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float str = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.QuantumDisruptorDuration)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.QuantumDisruptorDuration"))
                 .params(getSystemName(), Utils.asPercent(str), Utils.asPercent(str * 0.1f));
     }
 

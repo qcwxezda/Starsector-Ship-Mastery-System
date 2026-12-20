@@ -2,9 +2,8 @@ package shipmastery.ui.buttons;
 
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.util.HullmodUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class UseSPButton extends ButtonWithIcon {
@@ -20,15 +19,15 @@ public class UseSPButton extends ButtonWithIcon {
 
     @Override
     public String getTooltipTitle() {
-        return Strings.MasteryPanel.useSPButton;
+        return Utils.getString("sms_masteryPanel.useSPButton");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.MasteryPanel.useSPTooltip, 10f, Settings.POSITIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("sms_masteryPanel.useSPTooltip"), 10f, Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(1f - HullmodUtils.getCostMultSP()),
                 Misc.getDGSCredits(HullmodUtils.CREDITS_COST_BXP_CAP));
-        tooltip.addPara(Strings.MasteryPanel.buttonStatus, 10f, Settings.POSITIVE_HIGHLIGHT_COLOR,
-                thisButton.isChecked() ? Strings.MasteryPanel.active : Strings.MasteryPanel.inactive);
+        tooltip.addPara(Utils.getString("sms_masteryPanel.buttonStatus"), 10f, Settings.POSITIVE_HIGHLIGHT_COLOR,
+                thisButton.isChecked() ? Utils.getString("sms_masteryPanel.active") : Utils.getString("sms_masteryPanel.inactive"));
     }
 }

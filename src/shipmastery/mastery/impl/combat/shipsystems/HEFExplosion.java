@@ -19,14 +19,13 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
-import shipmastery.config.Settings;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
+import shipmastery.Settings;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.fx.ParticleBurstEmitter;
 import shipmastery.fx.TrailEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -39,14 +38,14 @@ public class HEFExplosion extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.HEFExplosion).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFExplosion")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.HEFExplosionPost, 0f, new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR}, Utils.asPercent(getStrengthForPlayer()), Utils.asPercent(0.75f));
-        tooltip.addPara(Strings.Descriptions.HEFExplosionPost2, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.HEFExplosionPost"), 0f, new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR}, Utils.asPercent(getStrengthForPlayer()), Utils.asPercent(0.75f));
+        tooltip.addPara(Utils.getString("sms_descriptions.HEFExplosionPost2"), 0f);
     }
 
     @Override
@@ -91,8 +90,8 @@ public class HEFExplosion extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/high_energy_focus.png",
-                    Strings.Descriptions.HEFExplosionTitle,
-                    Strings.Descriptions.HEFExplosionDesc1,
+                    Utils.getString("sms_descriptions.HEFExplosionTitle"),
+                    Utils.getString("sms_descriptions.HEFExplosionDesc1"),
                     false);
         }
 

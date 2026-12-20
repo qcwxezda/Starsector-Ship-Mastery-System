@@ -16,13 +16,12 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class OperationsCenterBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.OperationsCenterBoost)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.OperationsCenterBoost"))
                                  .params(Global.getSettings().getHullModSpec(HullMods.OPERATIONS_CENTER).getDisplayName(), Utils.asPercent(getStrength(selectedVariant)));    }
 
     @Override

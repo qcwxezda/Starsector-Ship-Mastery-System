@@ -16,11 +16,10 @@ import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.opengl.GL11;
 import shipmastery.ShipMastery;
 import shipmastery.aicoreinterface.AICoreInterfacePlugin;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.ui.triggers.DialogDismissedListener;
 import shipmastery.util.CampaignUtils;
 import shipmastery.util.ReflectionUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -48,18 +47,18 @@ public class IntegrateButton extends ButtonWithCost {
 
     @Override
     protected String getCostDescriptionFormat() {
-        return existingIntegrated != null ? Strings.MasteryPanel.aiInterfacePanelRemoveText : Strings.MasteryPanel.aiInterfacePanelText;
+        return existingIntegrated != null ? Utils.getString("sms_masteryPanel.aiInterfacePanelRemoveText") : Utils.getString("sms_masteryPanel.aiInterfacePanelText");
     }
 
     @Override
     protected String getUsedSPDescription() {
         if (existingIntegrated == null) {
-            return String.format(Strings.MasteryPanel.aiInterfacePanelUsedSPText,
+            return String.format(Utils.getString("sms_masteryPanel.aiInterfacePanelUsedSPText"),
                     selectedCoreId == null ? "?" : Global.getSettings().getCommoditySpec(selectedCoreId).getName(),
                     member.getShipName(),
                     member.getHullSpec().getNameWithDesignationWithDashClass());
         }
-        return String.format(Strings.MasteryPanel.aiInterfacePanelRemoveUsedSPText,
+        return String.format(Utils.getString("sms_masteryPanel.aiInterfacePanelRemoveUsedSPText"),
                 Global.getSettings().getCommoditySpec(existingIntegrated).getName(),
                 member.getShipName(),
                 member.getHullSpec().getNameWithDesignationWithDashClass());
@@ -159,8 +158,8 @@ public class IntegrateButton extends ButtonWithCost {
 
         var dialogData = ReflectionUtils.showGenericDialog(
                 "",
-                Strings.Misc.confirm,
-                Strings.Misc.cancel,
+                Utils.getString("sms_misc.confirm"),
+                Utils.getString("sms_misc.cancel"),
                 width,
                 height,
                 new DialogDismissedListener() {
@@ -194,12 +193,12 @@ public class IntegrateButton extends ButtonWithCost {
         var title = panel.createUIElement(width, 30f, false);
         title.setTitleFont(Fonts.ORBITRON_24AA);
         title.setTitleFontColor(isStoryOption ? Misc.getStoryBrightColor() : Misc.getBrightPlayerColor());
-        title.addTitle(Strings.MasteryPanel.aiInterfaceButton).setAlignment(Alignment.MID);
+        title.addTitle(Utils.getString("sms_masteryPanel.aiInterfaceButton")).setAlignment(Alignment.MID);
         panel.addUIElement(title).inTMid(15f);
 
         if (counts.isEmpty()) {
             var info = panel.createUIElement(width-45f, 50f, false);
-            info.addPara(Strings.Items.noneInCargo, Misc.getGrayColor(), 10f).setAlignment(Alignment.MID);
+            info.addPara(Utils.getString("sms_items.noneInCargo"), Misc.getGrayColor(), 10f).setAlignment(Alignment.MID);
             panel.addUIElement(info).inMid();
         } else {
             var buttonList = panel.createUIElement(width-45f, 400f, true);
@@ -267,10 +266,10 @@ public class IntegrateButton extends ButtonWithCost {
             if (plugin != null) {
                 if (existingIntegrated != null) {
                     cannotIntegrateOrRemoveReason = plugin.getCannotRemoveReason(member);
-                    cannotPerformLabel.setText(cannotIntegrateOrRemoveReason == null ? "" : Strings.MasteryPanel.aiInterfacePanelCannotRemove + plugin.getCannotRemoveReason(member));
+                    cannotPerformLabel.setText(cannotIntegrateOrRemoveReason == null ? "" : Utils.getString("sms_masteryPanel.aiInterfacePanelCannotRemove") + plugin.getCannotRemoveReason(member));
                 } else {
                     cannotIntegrateOrRemoveReason = plugin.getCannotIntegrateReason(member);
-                    cannotPerformLabel.setText(cannotIntegrateOrRemoveReason == null ? "" : Strings.MasteryPanel.aiInterfacePanelCannotIntegrate + plugin.getCannotIntegrateReason(member));
+                    cannotPerformLabel.setText(cannotIntegrateOrRemoveReason == null ? "" : Utils.getString("sms_masteryPanel.aiInterfacePanelCannotIntegrate") + plugin.getCannotIntegrateReason(member));
                 }
             }
         }
@@ -296,13 +295,13 @@ public class IntegrateButton extends ButtonWithCost {
 
     @Override
     public String getTooltipTitle() {
-        return Strings.MasteryPanel.aiInterfaceButton;
+        return Utils.getString("sms_masteryPanel.aiInterfaceButton");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         if (existingIntegrated == null) {
-            tooltip.addPara(Strings.MasteryPanel.aiInterfaceTooltip, 10f);
+            tooltip.addPara(Utils.getString("sms_masteryPanel.aiInterfaceTooltip"), 10f);
         } else {
             AICoreInterfacePlugin.addIntegratedDescToTooltip(tooltip, existingIntegrated, 10f);
         }

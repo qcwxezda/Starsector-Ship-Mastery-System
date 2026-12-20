@@ -3,15 +3,14 @@ package shipmastery.mastery.impl.combat.shipsystems;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class ManeuveringJetsBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ManeuveringJetsBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ManeuveringJetsBoost")).params(
                 getSystemName(), Utils.asInt(getStrength(selectedVariant)));
     }
 
@@ -52,8 +51,8 @@ public class ManeuveringJetsBoost extends ShipSystemEffect {
                     ship,
                     id,
                     "graphics/icons/hullsys/maneuvering_jets.png",
-                    Strings.Descriptions.ManeuveringJetsBoostTitle,
-                    String.format(Strings.Descriptions.ManeuveringJetsBoostDesc1, Utils.asInt(boost * effectLevel)),
+                    Utils.getString("sms_descriptions.ManeuveringJetsBoostTitle"),
+                    String.format(Utils.getString("sms_descriptions.ManeuveringJetsBoostDesc1"), Utils.asInt(boost * effectLevel)),
                     false);
         }
     }

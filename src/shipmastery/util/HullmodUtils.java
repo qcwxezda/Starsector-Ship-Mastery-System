@@ -11,11 +11,10 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.backgrounds.BackgroundUtils;
-import shipmastery.backgrounds.HullTinkerer;
-import shipmastery.config.Settings;
-import shipmastery.config.TransientSettings;
-import shipmastery.hullmods.EngineeringOverride;
+import shipmastery.integrations.backgrounds.BackgroundUtils;
+import shipmastery.integrations.backgrounds.HullTinkerer;
+import shipmastery.Settings;
+import shipmastery.data.hullmods.EngineeringOverride;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,7 +70,7 @@ public abstract class HullmodUtils {
 
         // Engineering override reduces by additional factor
         if (!ignoreEngineeringOverride) {
-            if (variant.hasHullMod(Strings.Hullmods.ENGINEERING_OVERRIDE)) {
+            if (variant.hasHullMod("sms_engineering_override")) {
                 cost *= EngineeringOverride.CREDITS_COST_MULT;
             }
         }
@@ -82,7 +81,7 @@ public abstract class HullmodUtils {
             cost *= EXTENDED_MODE_MULTIPLIER;
         }
 
-        cost *= TransientSettings.SMOD_CREDITS_COST_MULT.getModifiedValue();
+        cost *= Settings.TransientSettings.SMOD_CREDITS_COST_MULT.getModifiedValue();
         cost *= Settings.BUILD_IN_CREDITS_COST_MULTIPLIER;
 
         cost = Math.min(cost, CREDITS_HARD_CAP);
@@ -122,7 +121,7 @@ public abstract class HullmodUtils {
     public static boolean hasBonusLogisticSlot(ShipVariantAPI variant) {
         VariantLookup.VariantInfo info = VariantLookup.getVariantInfo(variant);
         ShipVariantAPI rootVariant = info == null || info.root == null ? variant : info.root;
-        return !variant.hasHullMod(Strings.Hullmods.ENGINEERING_OVERRIDE)
+        return !variant.hasHullMod("sms_engineering_override")
                 && MasteryUtils.getEnhanceCount(rootVariant.getHullSpec()) >= MasteryUtils.bonusLogisticSlotEnhanceNumber;
     }
 

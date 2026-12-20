@@ -9,7 +9,6 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class SafetyOverridesBoost extends BaseMasteryEffect {
@@ -17,7 +16,7 @@ public class SafetyOverridesBoost extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.SafetyOverridesBoost)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.SafetyOverridesBoost"))
                 .params(Global.getSettings().getHullModSpec(HullMods.SAFETYOVERRIDES).getDisplayName(), Utils.asFloatOneDecimal(strength), (int) (5f * strength));
     }
 

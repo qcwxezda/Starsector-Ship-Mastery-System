@@ -10,14 +10,14 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 public class ReducedDModEffect extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Strings.Descriptions.ReducedDModEffectPos,
-                Strings.Descriptions.ReducedDModEffectNeg,
+                Utils.getString("sms_descriptions.ReducedDModEffectPos"),
+                Utils.getString("sms_descriptions.ReducedDModEffectNeg"),
                 true,
                 true, getStrength(selectedVariant));
     }

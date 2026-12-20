@@ -7,13 +7,12 @@ import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class PhasedCRDegradation extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.PhasedCRDegradation).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PhasedCRDegradation")).params(
                 Utils.asPercent(getStrength(selectedVariant)));
     }
 

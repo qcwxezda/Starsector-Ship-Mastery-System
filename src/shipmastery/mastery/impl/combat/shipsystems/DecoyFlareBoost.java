@@ -5,15 +5,14 @@ import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class DecoyFlareBoost extends ShipSystemEffect{
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.DecoyFlareBoost)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DecoyFlareBoost"))
                                  .params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

@@ -6,7 +6,6 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MasteryUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 @SuppressWarnings("unused")
@@ -14,7 +13,7 @@ public class EnhanceMasteryDescOnly extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         int enhances = MasteryUtils.getEnhanceCount(selectedFleetMember.getHullSpec());
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EnhanceMasteryDescOnly).params(Utils.asPercent(MasteryUtils.getEnhanceMasteryAmount(enhances)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EnhanceMasteryDescOnly")).params(Utils.asPercent(MasteryUtils.getEnhanceMasteryAmount(enhances)));
     }
 
     @Override

@@ -3,25 +3,25 @@ package shipmastery.mastery.impl.logistics;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.config.TransientSettings;
+import shipmastery.Settings;
 import shipmastery.mastery.AdditiveMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 public class SModMPCost extends AdditiveMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return makeGenericDescriptionStatic(Strings.Descriptions.SModMPCost, Strings.Descriptions.SModMPCostNeg, true, getIncreasePlayer());
+        return makeGenericDescriptionStatic(Utils.getString("sms_descriptions.SModMPCost"), Utils.getString("sms_descriptions.SModMPCostNeg"), true, getIncreasePlayer());
     }
 
     @Override
     public void onBeginRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.SMOD_MP_COST_FLAT_REDUCTION.modifyFlat(id, -getIncreasePlayer());
+        Settings.TransientSettings.SMOD_MP_COST_FLAT_REDUCTION.modifyFlat(id, -getIncreasePlayer());
     }
 
     @Override
     public void onEndRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.SMOD_MP_COST_FLAT_REDUCTION.unmodify(id);
+        Settings.TransientSettings.SMOD_MP_COST_FLAT_REDUCTION.unmodify(id);
     }
 
     @Override

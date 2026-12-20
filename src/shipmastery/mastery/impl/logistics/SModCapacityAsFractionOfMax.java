@@ -8,14 +8,14 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
-import shipmastery.backgrounds.BackgroundUtils;
-import shipmastery.data.MasteryGenerator;
+import shipmastery.integrations.backgrounds.BackgroundUtils;
+import shipmastery.mastery.data.MasteryGenerator;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MasteryEffect;
-import shipmastery.util.Strings;
 
 import java.util.HashSet;
+import shipmastery.util.Utils;
 
 public class SModCapacityAsFractionOfMax extends BaseMasteryEffect {
 
@@ -57,7 +57,7 @@ public class SModCapacityAsFractionOfMax extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Strings.Descriptions.SModCapacity)
+                .init(Utils.getString("sms_descriptions.SModCapacity"))
                 .params(getIncrease())
                 .colors(Misc.getTextColor());
     }

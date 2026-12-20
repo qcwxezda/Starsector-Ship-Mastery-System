@@ -10,14 +10,13 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class FluxByShieldUpkeep extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.FluxByShieldUpkeepPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.FluxByShieldUpkeepPost"), 0f);
     }
 
     @Override
@@ -37,8 +36,8 @@ public class FluxByShieldUpkeep extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float increase = Math.max(getStrengthForPlayer(), -1f);
         return MultiplicativeMasteryEffect.makeGenericDescriptionStatic(
-                Strings.Descriptions.FluxByShieldUpkeep,
-                Strings.Descriptions.FluxByShieldUpkeepNeg,
+                Utils.getString("sms_descriptions.FluxByShieldUpkeep"),
+                Utils.getString("sms_descriptions.FluxByShieldUpkeepNeg"),
                 increase > 0f,
                 true,
                 false,

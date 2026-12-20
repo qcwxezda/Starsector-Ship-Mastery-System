@@ -7,8 +7,7 @@ import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -38,7 +37,7 @@ public class BetaCoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.betaCoreIntegrationEffect,
+        tooltip.addPara(Utils.getString("sms_items.betaCoreIntegrationEffect"),
                 0f,
                 new Color[] {
                         Settings.POSITIVE_HIGHLIGHT_COLOR,

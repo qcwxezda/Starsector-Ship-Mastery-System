@@ -4,8 +4,8 @@ import com.fs.starfarer.api.PluginPick;
 import com.fs.starfarer.api.campaign.BaseCampaignPlugin;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.plugins.AutofitPlugin;
-import shipmastery.campaign.AutofitPluginSModOption;
-import shipmastery.config.Settings;
+import shipmastery.data.campaign.AutofitPluginSModOption;
+import shipmastery.Settings;
 
 public class SModAutofitCampaignPluginSP extends BaseCampaignPlugin {
     @Override

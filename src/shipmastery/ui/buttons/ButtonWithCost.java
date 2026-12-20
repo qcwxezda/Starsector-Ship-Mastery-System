@@ -6,10 +6,9 @@ import com.fs.starfarer.api.ui.CustomPanelAPI;
 import com.fs.starfarer.api.ui.LabelAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.util.CampaignUtils;
 import shipmastery.util.HullmodUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -84,23 +83,23 @@ public abstract class ButtonWithCost extends ButtonWithIcon {
             float bxp = getBxpFraction();
             String bxpStr = Utils.asPercent(bxp);
             int sp = Global.getSector().getPlayerStats().getStoryPoints();
-            String pointOrPoints = sp == 1 ? Strings.Misc.storyPoint : Strings.Misc.storyPoints;
+            String pointOrPoints = sp == 1 ? Utils.getString("sms_misc.storyPoint") : Utils.getString("sms_misc.storyPoints");
             if (bxp <= 0f) {
                 spLabel.setText(String.format(
-                        Strings.Misc.requiresStoryPointNoBonus,
-                        Strings.Misc.storyPoint,
+                        Utils.getString("sms_misc.requiresStoryPointNoBonus"),
+                        Utils.getString("sms_misc.storyPoint"),
                         "" + sp,
                         pointOrPoints));
-                spLabel.setHighlight(Strings.Misc.storyPoint, "" + sp, pointOrPoints);
+                spLabel.setHighlight(Utils.getString("sms_misc.storyPoint"), "" + sp, pointOrPoints);
                 spLabel.setHighlightColor(hasEnoughSP ? Misc.getStoryOptionColor() : Settings.NEGATIVE_HIGHLIGHT_COLOR);
             } else {
                 spLabel.setText(String.format(
-                        Strings.Misc.requiresStoryPointWithBonus,
-                        Strings.Misc.storyPoint,
+                        Utils.getString("sms_misc.requiresStoryPointWithBonus"),
+                        Utils.getString("sms_misc.storyPoint"),
                         bxpStr,
                         "" + sp,
                         pointOrPoints));
-                spLabel.setHighlight(Strings.Misc.storyPoint, bxpStr, "" + sp, pointOrPoints);
+                spLabel.setHighlight(Utils.getString("sms_misc.storyPoint"), bxpStr, "" + sp, pointOrPoints);
                 Color hc = hasEnoughSP ? Misc.getStoryOptionColor() : Settings.NEGATIVE_HIGHLIGHT_COLOR;
                 spLabel.setHighlightColors(hc, Misc.getStoryOptionColor(), hc, hc);
             }

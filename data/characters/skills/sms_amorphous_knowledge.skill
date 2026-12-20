@@ -8,8 +8,8 @@
 			"requiredSkillLevel":1,
 			"effectBasedOnLevel":false,
 			"effects":[
-				{"type":"SHIP", "script":"shipmastery.campaign.skills.AmorphousKnowledge$Standard"},
-				{"type":"SHIP", "script":"shipmastery.campaign.skills.AmorphousKnowledge$Hidden"},
+				{"type":"SHIP", "script":"shipmastery.data.campaign.skills.AmorphousKnowledge$Standard"},
+				{"type":"SHIP", "script":"shipmastery.data.campaign.skills.AmorphousKnowledge$Hidden"},
 			]
 		},
 		{
@@ -17,7 +17,7 @@
 			"requiredSkillLevel":2,
 			"effectBasedOnLevel":false,
 			"effects":[
-				{"type":"SHIP", "script":"shipmastery.campaign.skills.AmorphousKnowledge$Elite"},
+				{"type":"SHIP", "script":"shipmastery.data.campaign.skills.AmorphousKnowledge$Elite"},
 			]
 		},
 	],

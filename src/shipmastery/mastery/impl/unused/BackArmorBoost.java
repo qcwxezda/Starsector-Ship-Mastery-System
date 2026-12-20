@@ -7,20 +7,19 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class BackArmorBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BackArmorBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BackArmorBoost")).params(
                 Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.BackArmorBoostPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.BackArmorBoostPost"), 0f);
     }
 
     @Override

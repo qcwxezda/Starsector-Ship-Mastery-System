@@ -7,12 +7,12 @@
   "drop_prob_officer_sms_alpha_pseudocore": 0.03,
 
   "ruleCommandPackages":[
-    "shipmastery.campaign.rulecmd"
+    "shipmastery.data.campaign.rulecmd"
   ],
 
   "plugins": {
-    "sms_CombatListenerManager": "shipmastery.combat.CombatListenerManager",
-    "sms_CombatDeferredActionPlugin": "shipmastery.deferred.CombatDeferredActionPlugin"
+    "sms_CombatListenerManager": "shipmastery.data.combat.CombatListenerManager",
+    "sms_CombatDeferredActionPlugin": "shipmastery.data.combat.CombatDeferredActionPlugin"
   },
 
   "graphics": {

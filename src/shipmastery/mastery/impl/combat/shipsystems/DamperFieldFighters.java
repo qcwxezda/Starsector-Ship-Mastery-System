@@ -14,7 +14,6 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,7 +22,7 @@ public class DamperFieldFighters extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.DamperFieldFighters)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.DamperFieldFighters"))
                 .params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

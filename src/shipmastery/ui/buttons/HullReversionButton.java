@@ -6,9 +6,8 @@ import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.util.HullmodUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -24,12 +23,12 @@ public class HullReversionButton extends ButtonWithHullmodSelection {
 
     @Override
     protected String getTitle() {
-        return Strings.MasteryPanel.removeSModsButton;
+        return Utils.getString("sms_masteryPanel.removeSModsButton");
     }
 
     @Override
     protected String getCostDescriptionFormat() {
-        return Strings.MasteryPanel.removeSModsPanelText;
+        return Utils.getString("sms_masteryPanel.removeSModsPanelText");
     }
 
     @Override
@@ -41,7 +40,7 @@ public class HullReversionButton extends ButtonWithHullmodSelection {
     @Override
     protected String getUsedSPDescription() {
         return String.format(
-                Strings.MasteryPanel.removeSModsPanelUsedSPText,
+                Utils.getString("sms_masteryPanel.removeSModsPanelUsedSPText"),
                 selectedItems.size(),
                 selectedShip.getName(),
                 selectedShip.getHullSpec().getNameWithDesignationWithDashClass());
@@ -74,13 +73,13 @@ public class HullReversionButton extends ButtonWithHullmodSelection {
 
     @Override
     public String getTooltipTitle() {
-        return Strings.MasteryPanel.removeSModsButton;
+        return Utils.getString("sms_masteryPanel.removeSModsButton");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         float frac = isStoryOption ? HullmodUtils.getCostMultSP() : 1f;
-        tooltip.addPara(Strings.MasteryPanel.removeSModsTooltip, 10f,
+        tooltip.addPara(Utils.getString("sms_masteryPanel.removeSModsTooltip"), 10f,
                 isStoryOption ? Misc.getStoryBrightColor() : Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(HullmodUtils.SMOD_REMOVAL_COST_MULT * frac));
     }

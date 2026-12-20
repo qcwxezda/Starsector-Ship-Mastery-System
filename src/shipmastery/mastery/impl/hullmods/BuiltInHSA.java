@@ -7,8 +7,7 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 public class BuiltInHSA extends HullmodPackage {
@@ -17,7 +16,7 @@ public class BuiltInHSA extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Strings.Descriptions.BuiltInHSA;
+        return Utils.getString("sms_descriptions.BuiltInHSA");
     }
 
     @Override
@@ -30,7 +29,7 @@ public class BuiltInHSA extends HullmodPackage {
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.BuiltInHSAPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
+        tooltip.addPara(Utils.getString("sms_descriptions.BuiltInHSAPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asInt(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
     }
 
     @Override

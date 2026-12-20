@@ -5,7 +5,7 @@ import com.fs.starfarer.api.ui.Fonts;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.jetbrains.annotations.Nullable;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 
 import java.awt.Color;
 import java.util.ArrayList;

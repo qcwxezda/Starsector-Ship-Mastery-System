@@ -16,13 +16,12 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import particleengine.Particles;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
+import shipmastery.Settings;
 import shipmastery.fx.JitterEmitter;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.CollisionUtils;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -39,7 +38,7 @@ public class EnergyMineConversion extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EnergyMineConversion).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EnergyMineConversion")).params(getSystemName());
     }
 
     @Override
@@ -53,7 +52,7 @@ public class EnergyMineConversion extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.EnergyMineConversionPost,
+                Utils.getString("sms_descriptions.EnergyMineConversionPost"),
                 0f, new Color[] {Settings.NEGATIVE_HIGHLIGHT_COLOR, Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(1f - DAMAGE_FRAC), "" + NUM_ARCS, Utils.asInt(getStrength(selectedVariant)), Utils.asInt(5f * getStrength(selectedVariant)));
     }

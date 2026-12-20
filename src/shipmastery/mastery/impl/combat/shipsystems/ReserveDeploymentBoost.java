@@ -6,23 +6,22 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.combat.ReserveWingStats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class ReserveDeploymentBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ReserveDeploymentBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ReserveDeploymentBoost")).params(
                 Utils.asInt(getCount(selectedVariant)), getSystemName(), Utils.asPercent(getRefitTimeDecrease(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ReserveDeploymentBoostPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.ReserveDeploymentBoostPost"), 0f);
     }
 
     @Override

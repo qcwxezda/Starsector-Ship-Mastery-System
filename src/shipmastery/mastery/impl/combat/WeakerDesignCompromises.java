@@ -7,10 +7,9 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class WeakerDesignCompromises extends BaseMasteryEffect {
@@ -19,7 +18,7 @@ public class WeakerDesignCompromises extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.WeakerDesignCompromises)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.WeakerDesignCompromises"))
                 .params(Global.getSettings().getHullModSpec("design_compromises").getDisplayName(),
                     Utils.asPercent(getStrengthForPlayer()),
                     Utils.asPercent(ENERGY_FLUX_GENERATION_PENALTY_REDUCTION))

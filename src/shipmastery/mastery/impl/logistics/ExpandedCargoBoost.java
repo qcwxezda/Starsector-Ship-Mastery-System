@@ -9,13 +9,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class ExpandedCargoBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ExpandedCargoBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ExpandedCargoBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.EXPANDED_CARGO_HOLDS).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

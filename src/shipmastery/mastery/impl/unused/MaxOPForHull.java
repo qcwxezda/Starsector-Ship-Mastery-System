@@ -7,10 +7,9 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 @Deprecated
@@ -23,7 +22,7 @@ public class MaxOPForHull extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         MasteryDescription description = makeGenericDescription(
-                Strings.Descriptions.MaxOPForHull,
+                Utils.getString("sms_descriptions.MaxOPForHull"),
                 null,
                 true,
                 false,
@@ -63,7 +62,7 @@ public class MaxOPForHull extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.MaxOPForHullPost, 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("sms_descriptions.MaxOPForHullPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR,
                         Utils.absValueAsPercent(1f - MAX_HULL_MODIFIER),
                         Utils.absValueAsPercent(1f - MIN_HULL_MODIFIER));
     }

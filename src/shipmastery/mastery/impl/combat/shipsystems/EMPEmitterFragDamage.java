@@ -7,15 +7,14 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.combat.listeners.EMPEmitterDamageListener;
+import shipmastery.data.combat.listeners.EMPEmitterDamageListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class EMPEmitterFragDamage extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EMPEmitterFragDamage)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EMPEmitterFragDamage"))
                                  .params(getSystemName(), Utils.asInt(getStrength(selectedVariant)));
     }
 

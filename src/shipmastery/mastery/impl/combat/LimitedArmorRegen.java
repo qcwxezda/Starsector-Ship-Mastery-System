@@ -10,7 +10,6 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Pair;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.HashMap;
@@ -28,13 +27,13 @@ public class LimitedArmorRegen extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.LimitedArmorRegen).params(Utils.asPercent(getRegenAmount(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.LimitedArmorRegen")).params(Utils.asPercent(getRegenAmount(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.LimitedArmorRegenPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.LimitedArmorRegenPost"), 0f);
     }
 
     @Override

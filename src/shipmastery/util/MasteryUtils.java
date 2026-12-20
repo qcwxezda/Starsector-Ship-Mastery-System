@@ -6,7 +6,7 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONObject;
 import shipmastery.ShipMastery;
-import shipmastery.campaign.FleetHandler;
+import shipmastery.data.campaign.FleetHandler;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.mastery.MasteryTags;
 import shipmastery.plugin.ModPlugin;

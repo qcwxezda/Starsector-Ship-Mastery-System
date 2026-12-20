@@ -8,13 +8,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class MaxCRFloor extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.MaxCRFloor).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MaxCRFloor")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -26,7 +25,7 @@ public class MaxCRFloor extends BaseMasteryEffect {
         maxCR += 0.7f;
         float str = getStrength(stats);
         if (maxCR < str) {
-            stats.getMaxCombatReadiness().modifyFlat(id, str - maxCR, Strings.Misc.shipMasteryEffect);
+            stats.getMaxCombatReadiness().modifyFlat(id, str - maxCR, Utils.getString("sms_misc.shipMasteryEffect"));
         }
     }
 

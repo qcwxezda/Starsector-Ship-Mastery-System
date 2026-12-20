@@ -27,30 +27,29 @@ import com.fs.starfarer.api.impl.codex.CodexDataV2;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
-import shipmastery.achievements.MasteredMany;
-import shipmastery.campaign.items.BasePseudocorePlugin;
-import shipmastery.campaign.listeners.CoreTabListener;
-import shipmastery.campaign.CuratorFleetHandler;
-import shipmastery.campaign.FleetHandler;
-import shipmastery.campaign.PlayerFleetHandler;
-import shipmastery.campaign.PlayerMPHandler;
-import shipmastery.campaign.RefitHandler;
-import shipmastery.campaign.graveyard.InsuranceFraudDetector;
-import shipmastery.campaign.graveyard.ShipGraveyardSpawner;
-import shipmastery.campaign.items.PseudocorePlugin;
-import shipmastery.campaign.listeners.FleetSyncListenerHandler;
-import shipmastery.campaign.listeners.PlayerGainedMPListenerHandler;
-import shipmastery.campaign.recentbattles.RecentBattlesIntel;
-import shipmastery.campaign.recentbattles.RecentBattlesTracker;
-import shipmastery.combat.CombatListenerManager;
-import shipmastery.config.LunaLibSettingsListener;
-import shipmastery.config.Settings;
-import shipmastery.deferred.DeferredActionPlugin;
-import shipmastery.hullmods.PseudocoreUplinkHullmod;
+import shipmastery.integrations.achievements.MasteredMany;
+import shipmastery.data.campaign.items.BasePseudocorePlugin;
+import shipmastery.data.campaign.listeners.CoreTabListener;
+import shipmastery.data.campaign.CuratorFleetHandler;
+import shipmastery.data.campaign.FleetHandler;
+import shipmastery.data.campaign.PlayerFleetHandler;
+import shipmastery.data.campaign.PlayerMPHandler;
+import shipmastery.data.campaign.RefitHandler;
+import shipmastery.data.campaign.graveyard.InsuranceFraudDetector;
+import shipmastery.data.campaign.graveyard.ShipGraveyardSpawner;
+import shipmastery.data.campaign.items.PseudocorePlugin;
+import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
+import shipmastery.data.campaign.listeners.PlayerGainedMPListenerHandler;
+import shipmastery.data.campaign.recentbattles.RecentBattlesIntel;
+import shipmastery.data.campaign.recentbattles.RecentBattlesTracker;
+import shipmastery.data.combat.CombatListenerManager;
+import shipmastery.integrations.LunaLibSettingsListener;
+import shipmastery.Settings;
+import shipmastery.data.campaign.DeferredActionPlugin;
+import shipmastery.data.hullmods.PseudocoreUplinkHullmod;
 import shipmastery.aicoreinterface.FracturedGammaCoreInterface;
-import shipmastery.procgen.Generator;
+import shipmastery.data.campaign.procgen.Generator;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 import shipmastery.util.VariantLookup;
 
@@ -248,7 +247,7 @@ public class ModPlugin extends BaseModPlugin {
         Global.getSector().getMemoryWithoutUpdate().set(DeferredActionPlugin.INSTANCE_KEY, deferredActionPlugin);
 
         // Start with the modspec, rather than the mod just unlocked, to highlight that the option exists
-        Global.getSector().getPlayerFleet().getCargo().addHullmods(Strings.Hullmods.ENGINEERING_OVERRIDE, 1);
+        Global.getSector().getPlayerFleet().getCargo().addHullmods("sms_engineering_override", 1);
     }
 
     @Override
@@ -275,7 +274,7 @@ public class ModPlugin extends BaseModPlugin {
         FleetSyncListenerHandler.clearListeners();
 
         try {
-            EveryFrameScript initializer = (EveryFrameScript) Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.campaign.Initializer"));
+            EveryFrameScript initializer = (EveryFrameScript) Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.Initializer"));
             Global.getSector().addTransientScript(initializer);
         } catch (Exception e) {
             throw new RuntimeException("Failed to add initializer", e);
@@ -289,7 +288,7 @@ public class ModPlugin extends BaseModPlugin {
         Object coreTabListenerHandler;
         MethodHandle registerCoreTabListener;
         try {
-            coreTabListenerHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.campaign.listeners.CoreTabListenerHandler"));
+            coreTabListenerHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.listeners.CoreTabListenerHandler"));
             // Can't do normal casting cause different classloaders
             MethodHandles.Lookup lookup = MethodHandles.lookup();
             registerCoreTabListener = lookup.findVirtual(coreTabListenerHandler.getClass(), "registerListener", MethodType.methodType(void.class, CoreTabListener.class));
@@ -298,7 +297,7 @@ public class ModPlugin extends BaseModPlugin {
         }
 
         if (!Settings.DISABLE_MAIN_FEATURES) {
-            Global.getSettings().getHullModSpec(Strings.Hullmods.ENGINEERING_OVERRIDE).setHiddenEverywhere(false);
+            Global.getSettings().getHullModSpec("sms_engineering_override").setHiddenEverywhere(false);
             // Time to generate masteries is roughly 1 second per 10,000 ship hull specs
             // (Tradeoff between saving the masteries in file and generating them on the fly from seed)
             String id = Global.getSector().getPlayerPerson().getId();
@@ -317,7 +316,7 @@ public class ModPlugin extends BaseModPlugin {
 
             Object refitHandler;
             try {
-                refitHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.campaign.RefitHandler"));
+                refitHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.RefitHandler"));
                 listeners.addListener(refitHandler, true);
             } catch (Exception e) {
                 throw new RuntimeException("Failed to add refit tab modifier", e);
@@ -325,7 +324,7 @@ public class ModPlugin extends BaseModPlugin {
 
             Object fleetPanelHandler;
             try {
-                fleetPanelHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.campaign.FleetPanelHandler"));
+                fleetPanelHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.FleetPanelHandler"));
                 Global.getSector().addTransientScript((EveryFrameScript) fleetPanelHandler);
             } catch (Exception e) {
                 throw new RuntimeException("Failed to add fleet panel modifier", e);
@@ -354,7 +353,7 @@ public class ModPlugin extends BaseModPlugin {
             PlayerFleetHandler.addMasteryHandlerToPlayerFleet();
             Global.getSector().getPlayerFleet().forceSync();
         } else {
-            Global.getSettings().getHullModSpec(Strings.Hullmods.ENGINEERING_OVERRIDE).setHiddenEverywhere(true);
+            Global.getSettings().getHullModSpec("sms_engineering_override").setHiddenEverywhere(true);
             try {
                 CampaignPlugin autofitPlugin = (CampaignPlugin) Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.plugin.SModAutofitCampaignPluginSP"));
                 Global.getSector().registerPlugin(autofitPlugin);
@@ -436,14 +435,14 @@ public class ModPlugin extends BaseModPlugin {
     }
 
     private static final String[] reflectionWhitelist = new String[] {
-            "shipmastery.campaign.RefitHandler",
-            "shipmastery.campaign.listeners.CoreTabListenerHandler",
-            "shipmastery.campaign.FleetPanelHandler",
-            "shipmastery.campaign.Initializer",
-            "shipmastery.campaign.AutofitPluginSModOption",
-            "shipmastery.campaign.graveyard.ClaimsHistoryGetter",
-            "shipmastery.campaign.recentbattles.RecentBattlesReplay",
-            "shipmastery.campaign.recentbattles.TooltipCreator",
+            "shipmastery.data.campaign.RefitHandler",
+            "shipmastery.data.campaign.listeners.CoreTabListenerHandler",
+            "shipmastery.data.campaign.FleetPanelHandler",
+            "shipmastery.data.campaign.Initializer",
+            "shipmastery.data.campaign.AutofitPluginSModOption",
+            "shipmastery.data.campaign.graveyard.ClaimsHistoryGetter",
+            "shipmastery.data.campaign.recentbattles.RecentBattlesReplay",
+            "shipmastery.data.campaign.recentbattles.TooltipCreator",
             "shipmastery.plugin.SModAutofitCampaignPlugin",
             "shipmastery.util.FleetMemberTooltipCreator",
             "shipmastery.util.ReflectionUtils",

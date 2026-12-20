@@ -5,10 +5,9 @@ import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.campaign.skills.CrystallineKnowledge;
-import shipmastery.config.Settings;
+import shipmastery.data.campaign.skills.CrystallineKnowledge;
+import shipmastery.Settings;
 import shipmastery.util.CampaignUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -39,14 +38,14 @@ public class CrystallinePseudocoreInterface implements AICoreInterfacePlugin {
             stats.getHighExplosiveDamageTakenMult().modifyMult(id, 1f-DAMAGE_TAKEN_REDUCTION);
             stats.getFragmentationDamageTakenMult().modifyMult(id, 1f-DAMAGE_TAKEN_REDUCTION);
             stats.getFragmentationShieldDamageTakenMult().modifyMult(id, 1f-DAMAGE_TAKEN_REDUCTION);
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Strings.Items.integratedDesc);
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
         }
     }
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
         tooltip.addPara(
-                Strings.Items.crystallinePseudocoreIntegrationEffect,
+                Utils.getString("sms_items.crystallinePseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Global.getSettings().getSkillSpec("sms_crystalline_knowledge").getName(),

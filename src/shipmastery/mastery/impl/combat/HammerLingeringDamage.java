@@ -19,12 +19,11 @@ import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Pair;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.fx.FireEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -45,7 +44,7 @@ public class HammerLingeringDamage extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.HammerLingeringDamage).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HammerLingeringDamage")).params(
                 Utils.asPercentNoDecimal(getAmmoGain(selectedVariant)));
     }
 
@@ -53,7 +52,7 @@ public class HammerLingeringDamage extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.HammerLingeringDamagePost,
+                Utils.getString("sms_descriptions.HammerLingeringDamagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(getStrength(selectedVariant)),

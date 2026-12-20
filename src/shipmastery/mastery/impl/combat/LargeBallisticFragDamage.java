@@ -19,12 +19,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.config.Settings;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.Settings;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.fx.ParticleBurstEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -37,7 +36,7 @@ public class LargeBallisticFragDamage extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.LargeBallisticFragDamage).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.LargeBallisticFragDamage")).params(
                 Utils.asPercent(DAMAGE_FRAC), Utils.asInt(getStrength(selectedVariant)))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
@@ -45,7 +44,7 @@ public class LargeBallisticFragDamage extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.LargeBallisticFragDamagePost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.LargeBallisticFragDamagePost"), 0f);
     }
 
     @Override

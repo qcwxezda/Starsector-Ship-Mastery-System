@@ -12,10 +12,9 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.fx.OverlayEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -26,7 +25,7 @@ public abstract class ShipSystemDR extends ShipSystemEffect {
     protected abstract boolean affectsFighters();
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ShipSystemDR).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ShipSystemDR")).params(
                 Global.getSettings().getShipSystemSpec(getSystemSpecId()).getName(), Utils.asPercent(getStrengthForPlayer()));
     }
 
@@ -34,7 +33,7 @@ public abstract class ShipSystemDR extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         if (selectedVariant.getHullSpec().getFighterBays() > 0 && affectsFighters()) {
-            tooltip.addPara(Strings.Descriptions.ShipSystemDRPost, 0f);
+            tooltip.addPara(Utils.getString("sms_descriptions.ShipSystemDRPost"), 0f);
         }
     }
 
@@ -66,7 +65,7 @@ public abstract class ShipSystemDR extends ShipSystemEffect {
                         id,
                         "graphics/icons/hullsys/burn_drive.png",
                         statusTitle,
-                        String.format(Strings.Descriptions.ShipSystemDRDesc1, Utils.asPercentNoDecimal(reduction)),
+                        String.format(Utils.getString("sms_descriptions.ShipSystemDRDesc1"), Utils.asPercentNoDecimal(reduction)),
                         false);
             }
         }

@@ -8,10 +8,9 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,7 +22,7 @@ public class RangeNotMoving extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.RangeNotMoving)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.RangeNotMoving"))
                 .params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
@@ -32,7 +31,7 @@ public class RangeNotMoving extends BaseMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Strings.Descriptions.RangeNotMovingPost,
+                Utils.getString("sms_descriptions.RangeNotMovingPost"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(strength / 5f),
@@ -86,8 +85,8 @@ public class RangeNotMoving extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/sensor_array.png",
-                        Strings.Descriptions.RangeNotMovingTitle,
-                        String.format(Strings.Descriptions.RangeNotMovingDesc1, Utils.asPercentNoDecimal(currentIncrease)),
+                        Utils.getString("sms_descriptions.RangeNotMovingTitle"),
+                        String.format(Utils.getString("sms_descriptions.RangeNotMovingDesc1"), Utils.asPercentNoDecimal(currentIncrease)),
                         false);
             }
             else {

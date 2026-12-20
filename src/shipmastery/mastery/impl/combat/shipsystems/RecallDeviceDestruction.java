@@ -11,11 +11,10 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.jetbrains.annotations.NotNull;
 import particleengine.Emitter;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.fx.JitterEmitter;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -30,13 +29,13 @@ public class RecallDeviceDestruction extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float radius = getEffectRadius(Global.getSector().getPlayerPerson(), selectedVariant.getHullSize());
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.RecallDeviceDestruction).params(getSystemName(), (int) radius);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RecallDeviceDestruction")).params(getSystemName(), (int) radius);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.RecallDeviceDestructionPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.RecallDeviceDestructionPost"), 0f);
     }
 
     @Override

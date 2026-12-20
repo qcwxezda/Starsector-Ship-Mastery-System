@@ -5,13 +5,12 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class TemporalShellCRDegradation extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.TemporalShellCRDegradation).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.TemporalShellCRDegradation")).params(
                 getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 

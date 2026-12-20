@@ -9,11 +9,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -26,7 +25,7 @@ public class DamageTakenNearbyEnemies extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Strings.Descriptions.DamageTakenNearbyEnemies)
+                .init(Utils.getString("sms_descriptions.DamageTakenNearbyEnemies"))
                 .params(Utils.asPercent(getStrength(selectedVariant)), Utils.asInt(getRange(selectedVariant)))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -35,7 +34,7 @@ public class DamageTakenNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.DamageTakenNearbyEnemiesPost,
+                Utils.getString("sms_descriptions.DamageTakenNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 "" + MAX_EFFECT_STACKS,
@@ -99,8 +98,8 @@ public class DamageTakenNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Strings.Descriptions.DamageTakenNearbyEnemiesTitle,
-                        String.format(Strings.Descriptions.DamageTakenNearbyEnemiesDesc1, Utils.asPercentNoDecimal(curCount * effectPerShip)),
+                        Utils.getString("sms_descriptions.DamageTakenNearbyEnemiesTitle"),
+                        String.format(Utils.getString("sms_descriptions.DamageTakenNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
                         false);
             }
         }

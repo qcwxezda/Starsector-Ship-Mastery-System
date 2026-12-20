@@ -8,7 +8,6 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.lang.invoke.MethodHandle;
@@ -18,14 +17,14 @@ public class FlareRegen extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.FlareRegen)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.FlareRegen"))
                 .params(getSystemName(), Utils.asFloatOneDecimal(1f / getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.FlareRegenPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.FlareRegenPost"), 0f);
     }
 
     @Override

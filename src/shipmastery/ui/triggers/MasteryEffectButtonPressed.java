@@ -8,11 +8,11 @@ import shipmastery.ShipMastery;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.ui.MasteryDisplay;
 import shipmastery.util.MasteryUtils;
-import shipmastery.util.Strings;
 
 import java.util.List;
 import java.util.NavigableMap;
 import java.util.Objects;
+import shipmastery.util.Utils;
 
 public class MasteryEffectButtonPressed extends ActionListener {
     final MasteryDisplay masteryDisplay;
@@ -48,7 +48,7 @@ public class MasteryEffectButtonPressed extends ActionListener {
                     if (!MasteryUtils.canDisable(effect)) {
                         button.setChecked(false);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                                Strings.Misc.effectCantBeDeactivated,
+                                Utils.getString("sms_misc.effectCantBeDeactivated"),
                                 Misc.getNegativeHighlightColor());
                         Global.getSoundPlayer().playUISound("ui_button_disabled_pressed", 1f, 1f);
                         return;
@@ -62,7 +62,7 @@ public class MasteryEffectButtonPressed extends ActionListener {
 
             if (!canDeactivate) {
                 Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                        Strings.Misc.effectCantBeDeactivatedWarning,
+                        Utils.getString("sms_misc.effectCantBeDeactivatedWarning"),
                         Misc.getNegativeHighlightColor());
             }
         }
@@ -70,7 +70,7 @@ public class MasteryEffectButtonPressed extends ActionListener {
             if (Objects.equals(optionId, activeMasteries.get(level))  && !canDeactivate) {
                 button.setChecked(true);
                 Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                        Strings.Misc.effectCantBeDeactivated,
+                        Utils.getString("sms_misc.effectCantBeDeactivated"),
                         Misc.getNegativeHighlightColor());
                 Global.getSoundPlayer().playUISound("ui_button_disabled_pressed", 1f, 1f);
             }

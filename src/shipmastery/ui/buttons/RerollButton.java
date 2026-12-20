@@ -6,11 +6,10 @@ import com.fs.starfarer.api.ui.Alignment;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
-import shipmastery.achievements.ManyRerolls;
-import shipmastery.achievements.UnlockAchievementAction;
-import shipmastery.data.MasteryGenerator;
+import shipmastery.integrations.achievements.ManyRerolls;
+import shipmastery.integrations.achievements.UnlockAchievementAction;
+import shipmastery.mastery.data.MasteryGenerator;
 import shipmastery.mastery.impl.random.RandomMastery;
-import shipmastery.util.Strings;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -23,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import shipmastery.util.Utils;
 
 public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollItem> {
 
@@ -110,12 +110,12 @@ public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollIte
                 .map(x -> {
                     var item = new RerollItem(x, randomizedLevels.contains(x), !inactiveLevels.contains(x));
                     if (!item.isRandomized) {
-                        item.disabledReason = Strings.MasteryPanel.cantRerollNotRandomized;
+                        item.disabledReason = Utils.getString("sms_masteryPanel.cantRerollNotRandomized");
                     }
                     else if (item.isActive) {
-                        item.disabledReason = Strings.MasteryPanel.cantRerollActive;
+                        item.disabledReason = Utils.getString("sms_masteryPanel.cantRerollActive");
                     } else if (item.level > playerLevel) {
-                        item.disabledReason = Strings.MasteryPanel.unknownMastery;
+                        item.disabledReason = Utils.getString("sms_masteryPanel.unknownMastery");
                     }
                     return item;
                 })
@@ -146,7 +146,7 @@ public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollIte
 
     @Override
     protected String getTitle() {
-        return Strings.MasteryPanel.rerollMasteries;
+        return Utils.getString("sms_masteryPanel.rerollMasteries");
     }
 
     @Override
@@ -193,12 +193,12 @@ public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollIte
 
     @Override
     public String getTooltipTitle() {
-        return Strings.MasteryPanel.rerollMasteries;
+        return Utils.getString("sms_masteryPanel.rerollMasteries");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.MasteryPanel.rerollTooltip, 10f);
+        tooltip.addPara(Utils.getString("sms_masteryPanel.rerollTooltip"), 10f);
     }
 
     @Override

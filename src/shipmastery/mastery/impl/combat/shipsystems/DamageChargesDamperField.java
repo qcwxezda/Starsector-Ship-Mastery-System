@@ -13,11 +13,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.fx.EntityBurstEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -25,20 +24,20 @@ import java.awt.Color;
 public class DamageChargesDamperField extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.DamageChargesDamperField).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DamageChargesDamperField")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.DamageChargesDamperFieldPost,
+                Utils.getString("sms_descriptions.DamageChargesDamperFieldPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(minChargePerHit(selectedVariant)),
                 Utils.asPercent(maxChargePerHit(selectedVariant)));
         tooltip.addPara(
-                Strings.Descriptions.DamageChargesDamperFieldPost2,
+                Utils.getString("sms_descriptions.DamageChargesDamperFieldPost2"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(minDRPerHit(selectedVariant)),
@@ -124,8 +123,8 @@ public class DamageChargesDamperField extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Strings.Descriptions.DamageChargesDamperFieldTitle,
-                        String.format(Strings.Descriptions.DamageChargesDamperFieldDesc1, Utils.asPercentNoDecimal(nextActivationExtraDR * effectLevel)),
+                        Utils.getString("sms_descriptions.DamageChargesDamperFieldTitle"),
+                        String.format(Utils.getString("sms_descriptions.DamageChargesDamperFieldDesc1"), Utils.asPercentNoDecimal(nextActivationExtraDR * effectLevel)),
                         false);
             }
         }
@@ -179,9 +178,9 @@ public class DamageChargesDamperField extends ShipSystemEffect {
                             ship,
                             id,
                             "graphics/icons/hullsys/damper_field.png",
-                            Strings.Descriptions.DamageChargesDamperFieldTitle,
+                            Utils.getString("sms_descriptions.DamageChargesDamperFieldTitle"),
                             String.format(
-                                    Strings.Descriptions.DamageChargesDamperFieldDesc2,
+                                    Utils.getString("sms_descriptions.DamageChargesDamperFieldDesc2"),
                                     Utils.asPercentNoDecimal(nextActivationExtraDR)),
                             false);
                 }

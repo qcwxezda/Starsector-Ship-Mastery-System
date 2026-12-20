@@ -7,10 +7,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class LatentDR extends BaseMasteryEffect {
@@ -20,14 +19,14 @@ public class LatentDR extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.LatentDR)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.LatentDR"))
                 .params(Utils.asPercent(MAX_DAMAGE_REDUCTION), Utils.asPercentNoDecimal(BASE_PPT_FRAC/getStrength(selectedVariant)))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.LatentDRPost, 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
+        tooltip.addPara(Utils.getString("sms_descriptions.LatentDRPost"), 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
     }
 
     @Override

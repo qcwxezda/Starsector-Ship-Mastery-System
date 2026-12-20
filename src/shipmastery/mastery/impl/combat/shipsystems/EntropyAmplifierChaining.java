@@ -8,10 +8,9 @@ import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.combat.EntropyAmplifierStats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.TargetChecker;
 import shipmastery.util.Utils;
 
@@ -27,7 +26,7 @@ public class EntropyAmplifierChaining extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EntropyAmplifierChaining)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EntropyAmplifierChaining"))
                                  .params(getSystemName(),
                                          Utils.asInt(getStrength(selectedVariant)),
                                          Utils.asFloatOneDecimal(MAX_RANGE));
@@ -36,7 +35,7 @@ public class EntropyAmplifierChaining extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.EntropyAmplifierChainingPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.EntropyAmplifierChainingPost"), 0f);
     }
 
     @Override
@@ -124,7 +123,7 @@ public class EntropyAmplifierChaining extends ShipSystemEffect {
                                                   ENTROPY_AMPLIFIER_ID,
                                                   getSystemSpec().getIconSpriteName(),
                                                   ship.getSystem().getDisplayName(),
-                                                  String.format(Strings.Descriptions.EntropyAmplifierChainingDesc1, (int)((curTargetData.currDamMult - 1f) * 100f)),
+                                                  String.format(Utils.getString("sms_descriptions.EntropyAmplifierChainingDesc1"), (int)((curTargetData.currDamMult - 1f) * 100f)),
                                                   true);
 
                 // Use ENTROPY_AMPLIFIER_ID so that the effect doesn't stack

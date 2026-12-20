@@ -7,10 +7,9 @@ import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.combat.listeners.EMPEmitterDamageListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.EMPEmitterDamageListener;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,14 +22,14 @@ public class EMPEmitterFluxBoost extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         String str = Utils.asPercent(getStrength(selectedVariant));
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EMPEmitterFluxBoost)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EMPEmitterFluxBoost"))
                                  .params(getSystemName(), str, str);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.EMPEmitterFluxBoostPost, 0f,
+        tooltip.addPara(Utils.getString("sms_descriptions.EMPEmitterFluxBoostPost"), 0f,
                         new Color[]{Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR,
                                 Settings.NEGATIVE_HIGHLIGHT_COLOR}, Utils.asInt(MAX_STACKS),
                         Utils.asPercent(MAX_STACKS * getStrength(selectedVariant)), Utils.asPercent(DECAY_RATE));
@@ -76,8 +75,8 @@ public class EMPEmitterFluxBoost extends ShipSystemEffect {
                         ship,
                         id,
                         getSystemSpec().getIconSpriteName(),
-                        Strings.Descriptions.EMPEmitterFluxBoostTitle,
-                        String.format(Strings.Descriptions.EMPEmitterFluxBoostDesc1, Utils.asPercentNoDecimal(currentBoost)),
+                        Utils.getString("sms_descriptions.EMPEmitterFluxBoostTitle"),
+                        String.format(Utils.getString("sms_descriptions.EMPEmitterFluxBoostDesc1"), Utils.asPercentNoDecimal(currentBoost)),
                         false);
             } else {
                 ship.getMutableStats().getFluxDissipation().unmodify(id);

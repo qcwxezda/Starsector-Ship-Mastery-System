@@ -4,9 +4,8 @@ import com.fs.starfarer.api.combat.FighterLaunchBayAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class TargetingFeedBoost extends ShipSystemEffect {
@@ -14,7 +13,7 @@ public class TargetingFeedBoost extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.TargetingFeedBoost)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.TargetingFeedBoost"))
                 .params(getSystemName(), Utils.asPercent(strength), Utils.asPercent(2f * strength));
     }
 
@@ -70,15 +69,15 @@ public class TargetingFeedBoost extends ShipSystemEffect {
                     ship,
                     id,
                     "graphics/icons/hullsys/targeting_feed.png",
-                    Strings.Descriptions.TargetingFeedBoostTitle,
-                    String.format(Strings.Descriptions.TargetingFeedBoostDesc1, Utils.asPercentNoDecimal(speedIncrease)),
+                    Utils.getString("sms_descriptions.TargetingFeedBoostTitle"),
+                    String.format(Utils.getString("sms_descriptions.TargetingFeedBoostDesc1"), Utils.asPercentNoDecimal(speedIncrease)),
                     false);
             Utils.maintainStatusForPlayerShip(
                     ship,
                     id + "2",
                     "graphics/icons/hullsys/targeting_feed.png",
-                    Strings.Descriptions.TargetingFeedBoostTitle,
-                    String.format(Strings.Descriptions.TargetingFeedBoostDesc2, Utils.asPercentNoDecimal(damageToFightersIncrease)),
+                    Utils.getString("sms_descriptions.TargetingFeedBoostTitle"),
+                    String.format(Utils.getString("sms_descriptions.TargetingFeedBoostDesc2"), Utils.asPercentNoDecimal(damageToFightersIncrease)),
                     false);
         }
     }

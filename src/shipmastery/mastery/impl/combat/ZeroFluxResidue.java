@@ -7,13 +7,12 @@ import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class ZeroFluxResidue extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ZeroFluxResidue).params(Utils.asFloatOneDecimal(getStrengthForPlayer()));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ZeroFluxResidue")).params(Utils.asFloatOneDecimal(getStrengthForPlayer()));
     }
 
     @Override
@@ -56,8 +55,8 @@ public class ZeroFluxResidue extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id,
                         "graphics/icons/tactical/engine_boost2.png",
-                        Strings.Descriptions.ZeroFluxResidueTitle,
-                        String.format(Strings.Descriptions.ZeroFluxResidueDesc1, (int) boost),
+                        Utils.getString("sms_descriptions.ZeroFluxResidueTitle"),
+                        String.format(Utils.getString("sms_descriptions.ZeroFluxResidueDesc1"), (int) boost),
                         false);
             }
             else {

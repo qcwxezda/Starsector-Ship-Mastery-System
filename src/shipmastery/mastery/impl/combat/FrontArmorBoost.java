@@ -7,7 +7,6 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class FrontArmorBoost extends BaseMasteryEffect {
@@ -16,14 +15,14 @@ public class FrontArmorBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.FrontArmorBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FrontArmorBoost")).params(
                 Utils.asPercent(getStrength(selectedVariant)*HULL_SIZE_MULTS[Utils.hullSizeToInt(selectedVariant.getHullSize())]));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.FrontArmorBoostPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.FrontArmorBoostPost"), 0f);
     }
 
     @Override

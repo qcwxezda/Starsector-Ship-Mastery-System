@@ -7,11 +7,10 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
-import shipmastery.config.TransientSettings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MasteryEffect;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -35,17 +34,17 @@ public class IgnoreNoBuildIn extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         Object[] params = new Object[hullmodIds.size()];
         String str = makeString(params);
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.IgnoreNoBuildIn + str).params(params);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.IgnoreNoBuildIn") + str).params(params);
     }
 
     @Override
     public void onBeginRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.IGNORE_NO_BUILD_IN_HULLMOD_IDS.addAll(hullmodIds);
+        Settings.TransientSettings.IGNORE_NO_BUILD_IN_HULLMOD_IDS.addAll(hullmodIds);
     }
 
     @Override
     public void onEndRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.IGNORE_NO_BUILD_IN_HULLMOD_IDS.removeAll(hullmodIds);
+        Settings.TransientSettings.IGNORE_NO_BUILD_IN_HULLMOD_IDS.removeAll(hullmodIds);
     }
 
     String makeString(Object[] params) {

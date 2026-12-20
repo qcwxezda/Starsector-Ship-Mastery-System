@@ -2,9 +2,8 @@ package shipmastery.ui.buttons;
 
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.campaign.MasterySharingHandler;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.data.campaign.MasterySharingHandler;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -28,20 +27,20 @@ public class MasterySharingButton extends ButtonWithIcon {
 
     @Override
     public String getTooltipTitle() {
-        return Strings.MasteryPanel.masterySharing;
+        return Utils.getString("sms_masteryPanel.masterySharing");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
-        String active = thisButton.isChecked() ? Strings.MasteryPanel.active : Strings.MasteryPanel.inactive;
+        String active = thisButton.isChecked() ? Utils.getString("sms_masteryPanel.active") : Utils.getString("sms_masteryPanel.inactive");
         Color hc = Settings.POSITIVE_HIGHLIGHT_COLOR;
         tooltip.addPara(
-                Strings.MasteryPanel.masterySharingTooltip,
+                Utils.getString("sms_masteryPanel.masterySharingTooltip"),
                 10f,
                 new Color[] {Settings.NEGATIVE_HIGHLIGHT_COLOR, hc, hc},
                 Utils.asPercent(1f - MasterySharingHandler.SHARED_MASTERY_MP_MULT),
                 Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_REQ),
                 Utils.asInt(MasterySharingHandler.SHARED_MASTERY_MP_GAIN));
-        tooltip.addPara(Strings.MasteryPanel.buttonStatus, 10f, hc, active);
+        tooltip.addPara(Utils.getString("sms_masteryPanel.buttonStatus"), 10f, hc, active);
     }
 }

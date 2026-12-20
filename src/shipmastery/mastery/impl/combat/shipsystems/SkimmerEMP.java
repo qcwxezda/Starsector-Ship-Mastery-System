@@ -7,10 +7,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.TargetChecker;
 import shipmastery.util.Utils;
 
@@ -27,7 +26,7 @@ public class SkimmerEMP extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         int hullSize = Utils.hullSizeToInt(selectedVariant.getHullSize());
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.SkimmerEMP)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.SkimmerEMP"))
                                  .params(
                                          getSystemName(),
                                          Utils.asInt(strength),
@@ -39,7 +38,7 @@ public class SkimmerEMP extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.SkimmerEMPPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.SkimmerEMPPost"), 0f);
     }
 
     @Override

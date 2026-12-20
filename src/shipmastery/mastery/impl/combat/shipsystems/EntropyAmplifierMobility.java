@@ -6,9 +6,8 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.combat.EntropyAmplifierStats;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class EntropyAmplifierMobility extends ShipSystemEffect {
@@ -16,7 +15,7 @@ public class EntropyAmplifierMobility extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EntropyAmplifierMobility)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EntropyAmplifierMobility"))
                                  .params(getSystemName(),
                                          Utils.asPercent(getStrength(selectedVariant)));
     }
@@ -72,7 +71,7 @@ public class EntropyAmplifierMobility extends ShipSystemEffect {
                                               ENTROPY_AMPLIFIER_ID,
                                               getSystemSpec().getIconSpriteName(),
                                               ship.getSystem().getDisplayName(),
-                                              String.format(Strings.Descriptions.EntropyAmplifierMobilityDesc1, Utils.asPercentNoDecimal(effectLevel*strength)),
+                                              String.format(Utils.getString("sms_descriptions.EntropyAmplifierMobilityDesc1"), Utils.asPercentNoDecimal(effectLevel*strength)),
                                               true);
 
             // Use ENTROPY_AMPLIFIER_ID so that the effect doesn't stack

@@ -6,17 +6,16 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class VentSpeedFluxLevel extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.VentSpeedFluxLevel)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.VentSpeedFluxLevel"))
                                  .params(Utils.asPercent(0.75f * getBaseStrength()), Utils.asPercent(getStrength(selectedVariant)))
                                  .colors(Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
@@ -49,12 +48,12 @@ public class VentSpeedFluxLevel extends BaseMasteryEffect {
             }
 
             if (modifier != 0f) {
-                String desc = modifier > 0f ? Strings.Descriptions.VentSpeedFluxLevelDesc2 : Strings.Descriptions.VentSpeedFluxLevelDesc1;
+                String desc = modifier > 0f ? Utils.getString("sms_descriptions.VentSpeedFluxLevelDesc2") : Utils.getString("sms_descriptions.VentSpeedFluxLevelDesc1");
                 Utils.maintainStatusForPlayerShip(
                         ship,
                         id,
                         "graphics/icons/tactical/venting_flux2.png",
-                        Strings.Descriptions.VentSpeedFluxLevelTitle,
+                        Utils.getString("sms_descriptions.VentSpeedFluxLevelTitle"),
                         String.format(desc, Utils.asPercentNoDecimal(Math.abs(modifier))),
                         modifier < 0f);
             }

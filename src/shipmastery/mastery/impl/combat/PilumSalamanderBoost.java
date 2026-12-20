@@ -17,12 +17,11 @@ import com.fs.starfarer.api.loading.DamagingExplosionSpec;
 import com.fs.starfarer.api.loading.MissileSpecAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -34,10 +33,10 @@ public class PilumSalamanderBoost extends BaseMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.PilumSalamanderBoost)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.PilumSalamanderBoost"))
                 .params(
-                        Strings.Descriptions.PilumName,
-                        Strings.Descriptions.SalamanderName,
+                        Utils.getString("sms_descriptions.PilumName"),
+                        Utils.getString("sms_descriptions.SalamanderName"),
                         Utils.asPercent(strength / 300f),
                         Utils.asInt(strength),
                         Utils.asInt(3f * strength));

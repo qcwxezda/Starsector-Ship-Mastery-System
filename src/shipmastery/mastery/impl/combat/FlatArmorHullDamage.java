@@ -7,10 +7,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class FlatArmorHullDamage extends BaseMasteryEffect {
@@ -20,7 +19,7 @@ public class FlatArmorHullDamage extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.FlatArmorHullDamage)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.FlatArmorHullDamage"))
                 .params(Utils.asInt(MAX_EFFECTIVE_ARMOR[Utils.hullSizeToInt(selectedVariant.getHullSize())]))
                 .colors(Misc.getTextColor());
     }
@@ -28,7 +27,7 @@ public class FlatArmorHullDamage extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.FlatArmorHullDamagePost,
+                Utils.getString("sms_descriptions.FlatArmorHullDamagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercentNoDecimal(BASE_HULL_FRAC_REQUIRED / getStrength(selectedVariant)));

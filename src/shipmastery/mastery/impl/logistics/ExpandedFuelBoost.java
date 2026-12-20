@@ -9,13 +9,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class ExpandedFuelBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ExpandedFuelBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ExpandedFuelBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.AUXILIARY_FUEL_TANKS).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

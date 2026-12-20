@@ -13,9 +13,8 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Utils;
-import shipmastery.campaign.industries.BluePlanetaryShield;
+import shipmastery.data.campaign.industries.BluePlanetaryShield;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -67,7 +66,7 @@ public class EmitterArrayPlugin extends BaseCustomEntityPlugin {
         center = entity.getOrbitFocus();
         if (entity.getMemoryWithoutUpdate().getBoolean(KEY_IS_FIRST_EMITTER) &&
                 center.getMarket() != null &&
-                center.getMarket().getMemoryWithoutUpdate().getBoolean(Strings.Campaign.REMOTE_BEACON_HAS_SHIELD)) {
+                center.getMarket().getMemoryWithoutUpdate().getBoolean("$sms_HasShield")) {
             BluePlanetaryShield.applyVisuals((PlanetAPI) center, 1f);
         }
         inited = true;
@@ -158,7 +157,7 @@ public class EmitterArrayPlugin extends BaseCustomEntityPlugin {
         }
 
         if (solved) {
-            Global.getSector().getMemoryWithoutUpdate().set(Strings.Campaign.EMITTER_SOLVED, true);
+            Global.getSector().getMemoryWithoutUpdate().set("$sms_EmitterArraySolved", true);
             for (var plugin : plugins) {
                 plugin.colorFader.fadeIn();
             }
@@ -206,10 +205,10 @@ public class EmitterArrayPlugin extends BaseCustomEntityPlugin {
             if (shieldFader.getBrightness() < 1f && shieldFader.getBrightness() > 0f) {
                 BluePlanetaryShield.applyVisuals((PlanetAPI) center, 1f - shieldFader.getBrightness());
             }
-            if (shieldFader.getBrightness() >= 1f && center.getMarket().getMemoryWithoutUpdate().getBoolean(Strings.Campaign.REMOTE_BEACON_HAS_SHIELD)) {
+            if (shieldFader.getBrightness() >= 1f && center.getMarket().getMemoryWithoutUpdate().getBoolean("$sms_HasShield")) {
                 Global.getSoundPlayer().playSound("ui_shutdown_industry", 1f, 1f, Global.getSector().getPlayerFleet().getLocation(), new Vector2f());
                 center.setCustomDescriptionId("sms_remote_beacon_no_shield");
-                center.getMarket().getMemoryWithoutUpdate().unset(Strings.Campaign.REMOTE_BEACON_HAS_SHIELD);
+                center.getMarket().getMemoryWithoutUpdate().unset("$sms_HasShield");
             }
         }
     }

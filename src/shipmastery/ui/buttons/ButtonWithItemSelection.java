@@ -9,7 +9,6 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ui.triggers.DialogDismissedListener;
 import shipmastery.util.ReflectionUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -72,8 +71,8 @@ public abstract class ButtonWithItemSelection<T> extends ButtonWithCost {
 
         var dialogData = ReflectionUtils.showGenericDialog(
                 "",
-                Strings.Misc.confirm,
-                Strings.Misc.cancel,
+                Utils.getString("sms_misc.confirm"),
+                Utils.getString("sms_misc.cancel"),
                 buttonListWidth+100f, buttonListHeight+155f + (isStoryOption ? 30f : 0f),
                 new DialogDismissedListener() {
                     @Override
@@ -160,7 +159,7 @@ public abstract class ButtonWithItemSelection<T> extends ButtonWithCost {
 
         @Override
         public String getTooltipTitle() {
-            return Strings.MasteryPanel.toggleAllButton;
+            return Utils.getString("sms_masteryPanel.toggleAllButton");
         }
 
         @Override

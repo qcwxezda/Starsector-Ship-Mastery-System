@@ -7,9 +7,8 @@ import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.fx.EntityBurstEmitter;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -24,7 +23,7 @@ public class AmorphousPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.amorphousCoreIntegrationEffect,
+        tooltip.addPara(Utils.getString("sms_items.amorphousCoreIntegrationEffect"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(CR_INCREASE),
@@ -36,7 +35,7 @@ public class AmorphousPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        stats.getMaxCombatReadiness().modifyFlat(id, CR_INCREASE, Strings.Items.integratedDesc);
+        stats.getMaxCombatReadiness().modifyFlat(id, CR_INCREASE, Utils.getString("sms_items.integratedDesc"));
     }
 
     @Override

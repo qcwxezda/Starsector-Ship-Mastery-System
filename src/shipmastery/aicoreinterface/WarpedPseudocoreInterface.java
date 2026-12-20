@@ -6,10 +6,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.listeners.DamageDealtModifier;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.campaign.skills.WarpedKnowledge;
-import shipmastery.config.Settings;
+import shipmastery.data.campaign.skills.WarpedKnowledge;
+import shipmastery.Settings;
 import shipmastery.util.CampaignUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -35,7 +34,7 @@ public class WarpedPseudocoreInterface implements AICoreInterfacePlugin {
         var captain = CampaignUtils.getCaptain(stats);
         boolean hasEliteWarpedKnowledge = WarpedKnowledge.hasEliteWarpedKnowledge(captain);
         if (!hasEliteWarpedKnowledge) {
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Strings.Items.integratedDesc);
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
         }
     }
 
@@ -62,7 +61,7 @@ public class WarpedPseudocoreInterface implements AICoreInterfacePlugin {
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
         tooltip.addPara(
-                Strings.Items.warpedPseudocoreIntegrationEffect,
+                Utils.getString("sms_items.warpedPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Global.getSettings().getSkillSpec("sms_warped_knowledge").getName(),

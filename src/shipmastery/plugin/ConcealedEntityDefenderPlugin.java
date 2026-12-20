@@ -14,7 +14,6 @@ import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithTriggers;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.SalvageGenFromSeed;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,7 +23,7 @@ public class ConcealedEntityDefenderPlugin extends BaseGenericPlugin implements 
     @Override
     public float getStrength(SalvageGenFromSeed.SDMParams p, float strength, Random random, boolean withOverride) {
         if (entityIsProbe(p)) return MathUtils.randBetween(20f, 60f, random);
-        int defeatedNum = Global.getSector().getMemoryWithoutUpdate().getInt(Strings.Campaign.NUM_STATIONS_DEFEATED);
+        int defeatedNum = Global.getSector().getMemoryWithoutUpdate().getInt("$sms_NumStationsDefeated");
         return switch (defeatedNum) {
             case 0 -> 150f;
             case 1 -> 180f;
@@ -67,7 +66,7 @@ public class ConcealedEntityDefenderPlugin extends BaseGenericPlugin implements 
         if (entityIsProbe(p)) {
             params.aiCores = HubMissionWithTriggers.OfficerQuality.AI_GAMMA;
         } else {
-            int numDefeated = Global.getSector().getMemoryWithoutUpdate().getInt(Strings.Campaign.NUM_STATIONS_DEFEATED);
+            int numDefeated = Global.getSector().getMemoryWithoutUpdate().getInt("$sms_NumStationsDefeated");
             switch (numDefeated) {
                 case 0 -> params.aiCores = HubMissionWithTriggers.OfficerQuality.AI_BETA_OR_GAMMA;
                 case 1 -> params.aiCores = HubMissionWithTriggers.OfficerQuality.AI_BETA;
@@ -75,7 +74,7 @@ public class ConcealedEntityDefenderPlugin extends BaseGenericPlugin implements 
                 case 3 -> params.aiCores = HubMissionWithTriggers.OfficerQuality.AI_ALPHA;
                 default -> params.aiCores = HubMissionWithTriggers.OfficerQuality.AI_OMEGA;
             }
-            fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_FLEET_TYPE, Strings.Campaign.CONCEALED_STATION_DEFENDER_FLEET_TYPE);
+            fleet.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_FLEET_TYPE, "sms_ConcealedStationDefender");
         }
 
         // Adding officers may change maximum CR, but we don't want to fully repair in case the fleet
@@ -99,7 +98,7 @@ public class ConcealedEntityDefenderPlugin extends BaseGenericPlugin implements 
 
         // Set the commander's id to seed the masteries properly
         if (fleet.getCommander() != null) {
-            String commanderId = p.entity.getMemoryWithoutUpdate().getString(Strings.Campaign.DEFENSES_COMMANDER_ID_KEY);
+            String commanderId = p.entity.getMemoryWithoutUpdate().getString("$sms_DefensesCommanderId");
             if (commanderId != null) {
                 fleet.getCommander().setId(commanderId);
             }
@@ -110,8 +109,8 @@ public class ConcealedEntityDefenderPlugin extends BaseGenericPlugin implements 
     public void reportDefeated(SalvageGenFromSeed.SDMParams p, SectorEntityToken entity, CampaignFleetAPI fleet) {
         if (entityIsProbe(p)) return;
         var memory = Global.getSector().getMemoryWithoutUpdate();
-        int defeatedNum = memory.getInt(Strings.Campaign.NUM_STATIONS_DEFEATED);
-        memory.set(Strings.Campaign.NUM_STATIONS_DEFEATED, defeatedNum + 1);
+        int defeatedNum = memory.getInt("$sms_NumStationsDefeated");
+        memory.set("$sms_NumStationsDefeated", defeatedNum + 1);
         Global.getSector().getPlayerFaction().ensureAtBest("sms_curator", RepLevel.HOSTILE);
     }
 

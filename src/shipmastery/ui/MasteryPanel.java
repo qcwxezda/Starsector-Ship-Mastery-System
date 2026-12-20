@@ -24,11 +24,10 @@ import com.fs.starfarer.campaign.ui.UITable;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.input.Keyboard;
 import shipmastery.ShipMastery;
-import shipmastery.campaign.FleetPanelHandler;
-import shipmastery.campaign.MasterySharingHandler;
-import shipmastery.campaign.RefitHandler;
-import shipmastery.config.Settings;
-import shipmastery.config.TransientSettings;
+import shipmastery.data.campaign.FleetPanelHandler;
+import shipmastery.data.campaign.MasterySharingHandler;
+import shipmastery.data.campaign.RefitHandler;
+import shipmastery.Settings;
 import shipmastery.ui.buttons.ButtonWithIcon;
 import shipmastery.ui.buttons.CancelButton;
 import shipmastery.ui.buttons.ConfirmButton;
@@ -46,7 +45,6 @@ import shipmastery.util.ClassRefs;
 import shipmastery.util.MasteryUtils;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.HullmodUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -68,12 +66,12 @@ public class MasteryPanel {
     public final static Float[] columnWidths = new Float[]{50f, 425f, 200f, 125f, 225f, 125f};
     public final static String[] columnNames =
             new String[]{
-                    Strings.MasteryPanel.iconHeader,
-                    Strings.MasteryPanel.hullmodHeader,
-                    Strings.MasteryPanel.designTypeHeader,
-                    Strings.MasteryPanel.ordnancePointsHeader,
-                    Strings.MasteryPanel.creditsHeader,
-                    Strings.MasteryPanel.modularHeader};
+                    Utils.getString("sms_masteryPanel.iconHeader"),
+                    Utils.getString("sms_masteryPanel.hullmodHeader"),
+                    Utils.getString("sms_masteryPanel.designTypeHeader"),
+                    Utils.getString("sms_masteryPanel.ordnancePointsHeader"),
+                    Utils.getString("sms_masteryPanel.creditsHeader"),
+                    Utils.getString("sms_masteryPanel.modularHeader")};
     public static final float tableEntryHeight = 38f;
 
 
@@ -91,9 +89,9 @@ public class MasteryPanel {
     public MasteryPanel(RefitHandler handler) {
 
         ReflectionUtils.GenericDialogData dialogData =
-                ReflectionUtils.showGenericDialog("", Strings.MasteryPanel.dismissWindow, null, 1200f, 700f, null);
+                ReflectionUtils.showGenericDialog("", Utils.getString("sms_masteryPanel.dismissWindow"), null, 1200f, 700f, null);
         if (dialogData == null) {
-            Global.getSector().getCampaignUI().getMessageDisplay().addMessage(Strings.MasteryPanel.cantOpenPanel, Settings.NEGATIVE_HIGHLIGHT_COLOR);
+            Global.getSector().getCampaignUI().getMessageDisplay().addMessage(Utils.getString("sms_masteryPanel.cantOpenPanel"), Settings.NEGATIVE_HIGHLIGHT_COLOR);
             return;
         }
 
@@ -167,7 +165,7 @@ public class MasteryPanel {
         CustomPanelAPI tabsPanel = Global.getSettings().createCustom(2 * w + pad, h, null);
         TooltipMakerAPI thisShipTab = tabsPanel.createUIElement(w, h, false);
         thisShipTab.setAreaCheckboxFont(checkboxFont);
-        sModButton = thisShipTab.addAreaCheckbox(Strings.MasteryPanel.hullmodsTab, null, Misc.getBasePlayerColor(),
+        sModButton = thisShipTab.addAreaCheckbox(Utils.getString("sms_masteryPanel.hullmodsTab"), null, Misc.getBasePlayerColor(),
                 Misc.getDarkPlayerColor(), Misc.getBrightPlayerColor(), w, h, 0f);
 
         ReflectionUtils.setButtonListener(sModButton, tabButtonListener);
@@ -189,7 +187,7 @@ public class MasteryPanel {
                 @Override
                 public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
                     tooltip.setParaSmallInsignia();
-                    tooltip.addPara(Strings.MasteryPanel.mustBeDockedHullmods, 0f);
+                    tooltip.addPara(Utils.getString("sms_masteryPanel.mustBeDockedHullmods"), 0f);
                 }
             }, TooltipMakerAPI.TooltipLocation.BELOW, false);
         }
@@ -197,7 +195,7 @@ public class MasteryPanel {
         TooltipMakerAPI hullTypeTab = tabsPanel.createUIElement(w, h, false);
         hullTypeTab.setAreaCheckboxFont(checkboxFont);
         masteryButton =
-                hullTypeTab.addAreaCheckbox(Strings.MasteryPanel.masteryTab, null, Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(),
+                hullTypeTab.addAreaCheckbox(Utils.getString("sms_masteryPanel.masteryTab"), null, Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(),
                         Misc.getBrightPlayerColor(), w, h, 0f);
 
         ReflectionUtils.setButtonListener(masteryButton, tabButtonListener);
@@ -212,11 +210,11 @@ public class MasteryPanel {
     void makeCurrencyLabels(CustomPanelAPI panel) {
         int creditsAmt = (int) Utils.getPlayerCredits().get();
         String creditsAmtFmt = Misc.getFormat().format(creditsAmt);
-        String creditsString = Strings.MasteryPanel.creditsDisplay + creditsAmtFmt;
+        String creditsString = Utils.getString("sms_masteryPanel.creditsDisplay") + creditsAmtFmt;
 
         int storyPointsAmt = Global.getSector().getPlayerStats().getStoryPoints();
         String storyPointsFmt = Misc.getFormat().format(storyPointsAmt);
-        String storyPointsString = Strings.MasteryPanel.storyPointsDisplay + storyPointsFmt;
+        String storyPointsString = Utils.getString("sms_masteryPanel.storyPointsDisplay") + storyPointsFmt;
 
         String fullString = creditsString + "     "  + storyPointsString;
 
@@ -243,18 +241,18 @@ public class MasteryPanel {
         var integrateButton = new IntegrateButton(usingSP, member, selectedVariant);
         addButton(integrateButton, panel, null, false, -38f, 25f);
         int integrateUnlockLevel = Math.min(maxLevel, MasteryUtils.UNLOCK_PSEUDOCORE_INTEGRATION_LEVEL);
-        integrateButton.setEnabled(level >= integrateUnlockLevel, String.format(Strings.MasteryPanel.unlockAtLevel, integrateUnlockLevel));
+        integrateButton.setEnabled(level >= integrateUnlockLevel, String.format(Utils.getString("sms_masteryPanel.unlockAtLevel"), integrateUnlockLevel));
         if (integrateButton.isEnabled() && selectedShip.getFleetMember() != member) {
-            integrateButton.setEnabled(false, Strings.Misc.doesntAffectModules);
+            integrateButton.setEnabled(false, Utils.getString("sms_misc.doesntAffectModules"));
         }
         integrateButton.onFinish(() -> forceRefresh(true, true, true, false));
 
         var removeSModsButton = new HullReversionButton(usingSP, selectedShip);
         addButton(removeSModsButton, panel, null, false, -83f, 25f);
         int removalUnlockLevel = Math.min(maxLevel, MasteryUtils.UNLOCK_SMOD_REMOVAL_LEVEL);
-        removeSModsButton.setEnabled(level >= removalUnlockLevel, String.format(Strings.MasteryPanel.unlockAtLevel, removalUnlockLevel));
+        removeSModsButton.setEnabled(level >= removalUnlockLevel, String.format(Utils.getString("sms_masteryPanel.unlockAtLevel"), removalUnlockLevel));
         if (removeSModsButton.isEnabled() && Misc.getCurrSpecialMods(selectedVariant) == 0) {
-            removeSModsButton.setEnabled(false, Strings.MasteryPanel.noSMods);
+            removeSModsButton.setEnabled(false, Utils.getString("sms_masteryPanel.noSMods"));
         }
         removeSModsButton.onFinish(() -> forceRefresh(true, true, true, false));
 
@@ -262,13 +260,13 @@ public class MasteryPanel {
         addButton(selectiveRestoreButton, panel, null, false, -128f, 25f);
         int restoreUnlockLevel = Math.min(maxLevel, MasteryUtils.UNLOCK_SELECTIVE_RESTORATION_LEVEL);
         boolean unrestorable = selectedVariant.hasTag(Tags.VARIANT_UNRESTORABLE) || selectedVariant.getHullSpec().hasTag(Tags.HULL_UNRESTORABLE);
-        selectiveRestoreButton.setEnabled(level >= restoreUnlockLevel, String.format(Strings.MasteryPanel.unlockAtLevel, restoreUnlockLevel));
+        selectiveRestoreButton.setEnabled(level >= restoreUnlockLevel, String.format(Utils.getString("sms_masteryPanel.unlockAtLevel"), restoreUnlockLevel));
         int numDMods = DModManager.getNumDMods(selectedVariant);
         if (selectiveRestoreButton.isEnabled()) {
             if (unrestorable) {
-                selectiveRestoreButton.setEnabled(false, Strings.MasteryPanel.cantRestore);
+                selectiveRestoreButton.setEnabled(false, Utils.getString("sms_masteryPanel.cantRestore"));
             } else if (numDMods <= 0) {
-                selectiveRestoreButton.setEnabled(false, Strings.MasteryPanel.noDMods);
+                selectiveRestoreButton.setEnabled(false, Utils.getString("sms_masteryPanel.noDMods"));
             }
         }
         selectiveRestoreButton.onFinish(() -> {
@@ -356,7 +354,7 @@ public class MasteryPanel {
             buildInList.addImage(spec.getSpriteName(), 50f, tableEntryHeight - 6f, 6f);
         }
 
-        buildInList.addTable(Strings.MasteryPanel.hullmodListsEmptyHint, -1, -buildInList.getHeightSoFar() + 10f);
+        buildInList.addTable(Utils.getString("sms_masteryPanel.hullmodListEmptyHint"), -1, -buildInList.getHeightSoFar() + 10f);
         if (table.getRows().size() < 13) {
             table.autoSizeToRows(13);
         }
@@ -367,7 +365,7 @@ public class MasteryPanel {
         var limit = getSModLimit(module);
         int sModLimit = limit.one;
         boolean limitEnhancedBySP = limit.two;
-        String builtInText = Strings.MasteryPanel.builtInDisplay + String.format("%s/%s", nSMods, sModLimit);
+        String builtInText = Utils.getString("sms_masteryPanel.builtInDisplay") + String.format("%s/%s", nSMods, sModLimit);
         var font = Fonts.ORBITRON_24AABOLD;
 
         float modularCountW = Global.getSettings().computeStringWidth(builtInText, font) + 10f, modularCountH = 40f;
@@ -398,7 +396,7 @@ public class MasteryPanel {
 //                sModLimit = 1;
 //                limitEnhancedBySP = true;
 //            }
-//            if (module.getVariant().hasHullMod(Strings.Hullmods.ENGINEERING_OVERRIDE) && sModLimit < 1 + EngineeringOverride.NUM_ADDITIONAL_SMODS) {
+//            if (module.getVariant().hasHullMod("sms_engineering_override") && sModLimit < 1 + EngineeringOverride.NUM_ADDITIONAL_SMODS) {
 //                sModLimit = 1 + EngineeringOverride.NUM_ADDITIONAL_SMODS;
 //                limitEnhancedBySP = true;
 //            }
@@ -412,21 +410,21 @@ public class MasteryPanel {
         int maxLevel = ShipMastery.getMaxMasteryLevel(spec);
         boolean canUpgrade = MasteryUtils.hasEnoughXPToUpgradeOrEnhance(spec);
         upgradeButton.setEnabled(canUpgrade, MasteryUtils.getEnhanceCount(spec) >= MasteryUtils.MAX_ENHANCES
-                ? Strings.MasteryPanel.maxReached
-                : Strings.MasteryPanel.notEnoughXP);
+                ? Utils.getString("sms_masteryPanel.maxReached")
+                : Utils.getString("sms_masteryPanel.notEnoughXP"));
         int constructLevel = Math.min(maxLevel, MasteryUtils.UNLOCK_MASTERY_SHARING_LEVEL);
-        constructButton.setEnabled(level >= constructLevel, String.format(Strings.MasteryPanel.unlockAtLevel, constructLevel));
+        constructButton.setEnabled(level >= constructLevel, String.format(Utils.getString("sms_masteryPanel.unlockAtLevel"), constructLevel));
         int rerollLevel = Math.min(maxLevel, MasteryUtils.UNLOCK_REROLL_LEVEL);
-        rerollButton.setEnabled(level >= rerollLevel, String.format(Strings.MasteryPanel.unlockAtLevel, rerollLevel));
-        confirmButton.setEnabled(false, Strings.MasteryPanel.noChangesPending);
-        cancelButton.setEnabled(false, Strings.MasteryPanel.noChangesPending);
+        rerollButton.setEnabled(level >= rerollLevel, String.format(Utils.getString("sms_masteryPanel.unlockAtLevel"), rerollLevel));
+        confirmButton.setEnabled(false, Utils.getString("sms_masteryPanel.noChangesPending"));
+        cancelButton.setEnabled(false, Utils.getString("sms_masteryPanel.noChangesPending"));
         if (changesPending) {
             if (upgradeButton.isEnabled())
-                upgradeButton.setEnabled(false, Strings.MasteryPanel.changesPending);
+                upgradeButton.setEnabled(false, Utils.getString("sms_masteryPanel.changesPending"));
             if (constructButton.isEnabled())
-                constructButton.setEnabled(false, Strings.MasteryPanel.changesPending);
+                constructButton.setEnabled(false, Utils.getString("sms_masteryPanel.changesPending"));
             if (rerollButton.isEnabled())
-                rerollButton.setEnabled(false, Strings.MasteryPanel.changesPending);
+                rerollButton.setEnabled(false, Utils.getString("sms_masteryPanel.changesPending"));
             confirmButton.setEnabled(true, null);
             cancelButton.setEnabled(true, null);
         }
@@ -579,7 +577,7 @@ public class MasteryPanel {
         int unassignedLevels = MasteryUtils.getPlayerUnassignedCount(root.getHullSpec());
         if (unassignedLevels > 0) {
             TooltipMakerAPI unassignedWarning = masteryPanel.createUIElement(300f, 20f, false);
-            String warningText = unassignedLevels == 1 ? Strings.MasteryPanel.unassignedWarningTextSingular : Strings.MasteryPanel.unassignedWarningTextPlural;
+            String warningText = unassignedLevels == 1 ? Utils.getString("sms_masteryPanel.unassignedWarningTextSingular") : Utils.getString("sms_masteryPanel.unassignedWarningTextPlural");
             String warningTextFmt = String.format(warningText, unassignedLevels);
             LabelAPI warningLabel = unassignedWarning.addPara(warningText, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, "" + unassignedLevels);
             warningLabel.setColor(Misc.getGrayColor());
@@ -606,7 +604,7 @@ public class MasteryPanel {
         String opCost = "" + (modular ? spec.getCostFor(module.getHullSize()) : 0);
         int creditsCost = HullmodUtils.getBuildInCost(spec, module, usingSP, false);
         String creditsCostStr = Misc.getFormat().format(creditsCost);
-        String modularString = modular ? Strings.MasteryPanel.yes : Strings.MasteryPanel.no;
+        String modularString = modular ? Utils.getString("sms_masteryPanel.yes") : Utils.getString("sms_masteryPanel.no");
         Color creditsColor = Misc.getHighlightColor();
         String cantBuildInReason = getCantBuildInReason(spec, modular, creditsCost);
 
@@ -626,7 +624,7 @@ public class MasteryPanel {
                     public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
                         super.createTooltip(tooltip, expanded, tooltipParam);
                         var color = cantBuildInReason != null ? Misc.getGrayColor() : usingSP ? Misc.getStoryBrightColor() : Misc.getHighlightColor();
-                        tooltip.addPara(Strings.MasteryPanel.doubleClickHint, color, 10f);
+                        tooltip.addPara(Utils.getString("sms_masteryPanel.doubleClickHint"), color, 10f);
                     }
                 },
                 TooltipMakerAPI.TooltipLocation.BELOW,
@@ -643,22 +641,22 @@ public class MasteryPanel {
      * Gives reason the mod can't be built in; returns null if hullmod can be built in
      */
     @Nullable String getCantBuildInReason(HullModSpecAPI spec, boolean modular, int creditsCost) {
-        if (spec.hasTag(Tags.HULLMOD_NO_BUILD_IN) && !TransientSettings.IGNORE_NO_BUILD_IN_HULLMOD_IDS.contains(spec.getId())) {
-            return spec.getDisplayName() + Strings.MasteryPanel.cantBuildIn;
+        if (spec.hasTag(Tags.HULLMOD_NO_BUILD_IN) && !Settings.TransientSettings.IGNORE_NO_BUILD_IN_HULLMOD_IDS.contains(spec.getId())) {
+            return spec.getDisplayName() + Utils.getString("sms_masteryPanel.cantBuildIn");
         }
         if (Global.getSettings().isDevMode()) return null;
 
         int logisticsEnhanceBonus = hasLogisticEnhanceBonus && !hasLogisticBuiltIn && spec.hasUITag(HullMods.TAG_UI_LOGISTICS) ? 1 : 0;
         if (Misc.getCurrSpecialMods(module.getVariant()) >= getSModLimit(module).one
-                + TransientSettings.OVER_LIMIT_SMOD_COUNT.getModifiedInt() + logisticsEnhanceBonus && modular) {
-            return Strings.MasteryPanel.limitReached;
+                + Settings.TransientSettings.OVER_LIMIT_SMOD_COUNT.getModifiedInt() + logisticsEnhanceBonus && modular) {
+            return Utils.getString("sms_masteryPanel.limitReached");
         }
 
         int credits = (int) Utils.getPlayerCredits().get();
         int sp = Global.getSector().getPlayerStats().getStoryPoints();
 
-        String notEnoughCredits = Strings.MasteryPanel.notEnoughCredits;
-        String notEnoughStoryPoints = Strings.Misc.noStoryPoints;
+        String notEnoughCredits = Utils.getString("sms_masteryPanel.notEnoughCredits");
+        String notEnoughStoryPoints = Utils.getString("sms_misc.noStoryPoints");
 
         StringBuilder sb = new StringBuilder();
         if (sp < 1 && usingSP) sb.append(notEnoughStoryPoints);

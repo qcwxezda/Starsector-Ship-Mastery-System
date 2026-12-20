@@ -7,14 +7,13 @@ import com.fs.starfarer.api.impl.campaign.plog.PlaythroughLog;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.ui.ButtonAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
-import shipmastery.deferred.DeferredActionPlugin;
+import shipmastery.Settings;
+import shipmastery.data.campaign.DeferredActionPlugin;
 import shipmastery.ui.MasteryPanel;
 import shipmastery.util.ClassRefs;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.HullmodUtils;
 import shipmastery.util.ShipMasterySModRecord;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.List;
@@ -63,7 +62,6 @@ public class SModTableRowPressed extends TriggerableProxy {
                 exclusiveHighlight(args[0], row);
 
 //                if (rowData.isModular && cur >= limit && !logisticDontTrack && !Global.getSettings().isDevMode()) {
-//                    Global.getSector().getCampaignUI().getMessageDisplay().addMessage(Strings.MasteryPanel.buildInOverMaxWarning, Misc.getNegativeHighlightColor());
 //                }
 
                 DeferredActionPlugin.performLater(button::unhighlight, Settings.DOUBLE_CLICK_INTERVAL);
@@ -87,7 +85,7 @@ public class SModTableRowPressed extends TriggerableProxy {
                                 true,
                                 bonusXPFraction,
                                 String.format(
-                                        Strings.RefitScreen.sModAutofitSPText,
+                                        Utils.getString("sms_refitScreen.sModAutofitSPText"),
                                         module.getName(),
                                         module.getHullSpec().getNameWithDesignationWithDashClass(),
                                         spec.getDisplayName()));
@@ -105,7 +103,7 @@ public class SModTableRowPressed extends TriggerableProxy {
                     if (isEnhance) {
                         variant.getSModdedBuiltIns().add(rowData.hullModSpecId);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                                Strings.MasteryPanel.enhanceConfirm + name, Settings.MASTERY_COLOR);
+                                Utils.getString("sms_masteryPanel.enhanceConfirm") + name, Settings.MASTERY_COLOR);
                     }
                     else {
 //                        if (module.getFleetMember() != null && cur >= limit && !logisticDontTrack) {
@@ -113,7 +111,7 @@ public class SModTableRowPressed extends TriggerableProxy {
 //                        }
                         variant.addPermaMod(rowData.hullModSpecId, true);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
-                                Strings.MasteryPanel.builtInConfirm + name, masteryPanel.isUsingSP() ? Misc.getStoryBrightColor() : Settings.MASTERY_COLOR);
+                                Utils.getString("sms_masteryPanel.builtInConfirm") + name, masteryPanel.isUsingSP() ? Misc.getStoryBrightColor() : Settings.MASTERY_COLOR);
                     }
 
                     if (masteryPanel.isUsingSP()) {
@@ -123,8 +121,8 @@ public class SModTableRowPressed extends TriggerableProxy {
                     }
 
                     // If engineering override is installed, it becomes permanent
-                    if (variant.hasHullMod(Strings.Hullmods.ENGINEERING_OVERRIDE) && !variant.getPermaMods().contains(Strings.Hullmods.ENGINEERING_OVERRIDE)) {
-                        variant.addPermaMod(Strings.Hullmods.ENGINEERING_OVERRIDE, false);
+                    if (variant.hasHullMod("sms_engineering_override") && !variant.getPermaMods().contains("sms_engineering_override")) {
+                        variant.addPermaMod("sms_engineering_override", false);
                     }
 
                     Utils.getPlayerCredits().subtract(rowData.creditsCost);

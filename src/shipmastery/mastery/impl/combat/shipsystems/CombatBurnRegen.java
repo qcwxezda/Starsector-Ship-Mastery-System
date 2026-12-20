@@ -7,10 +7,9 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -22,7 +21,7 @@ public class CombatBurnRegen extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .init(Strings.Descriptions.CombatBurnRegen)
+                .init(Utils.getString("sms_descriptions.CombatBurnRegen"))
                 .params(
                         Utils.asFloatOneDecimal(strength),
                         getSystemName(),
@@ -91,8 +90,8 @@ public class CombatBurnRegen extends ShipSystemEffect {
                         ship,
                         id + "1",
                         "graphics/icons/hullsys/combat_burn.png",
-                        Strings.Descriptions.CombatBurnRegenTitle,
-                        String.format(Strings.Descriptions.CombatBurnRegenDesc1, Utils.asInt(curIncrease)),
+                        Utils.getString("sms_descriptions.CombatBurnRegenTitle"),
+                        String.format(Utils.getString("sms_descriptions.CombatBurnRegenDesc1"), Utils.asInt(curIncrease)),
                         false);
             }
             if (curRegenProgress < 1f) {
@@ -101,16 +100,16 @@ public class CombatBurnRegen extends ShipSystemEffect {
                         ship,
                         id + "2",
                         "graphics/icons/hullsys/combat_burn.png",
-                        Strings.Descriptions.CombatBurnRegenTitle,
-                        String.format(Strings.Descriptions.CombatBurnRegenDesc2, Utils.asInt(secondsToRecharge)),
+                        Utils.getString("sms_descriptions.CombatBurnRegenTitle"),
+                        String.format(Utils.getString("sms_descriptions.CombatBurnRegenDesc2"), Utils.asInt(secondsToRecharge)),
                         false);
             } else {
                 Utils.maintainStatusForPlayerShip(
                         ship,
                         id + "2",
                         "graphics/icons/hullsys/combat_burn.png",
-                        Strings.Descriptions.CombatBurnRegenTitle,
-                        Strings.Descriptions.CombatBurnRegenDesc3,
+                        Utils.getString("sms_descriptions.CombatBurnRegenTitle"),
+                        Utils.getString("sms_descriptions.CombatBurnRegenDesc3"),
                         false);
             }
         }

@@ -12,13 +12,12 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.combat.ai.missile.RocketAI;
 import particleengine.Particles;
-import shipmastery.combat.ai.LOSMissileAI;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.ai.LOSMissileAI;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
+import shipmastery.Settings;
 import shipmastery.fx.TrailEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -30,7 +29,7 @@ public class TorpedoTracking extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.TorpedoTracking)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.TorpedoTracking"))
                                  .params(Utils.asInt(MIN_DAMAGE), Utils.asPercent(getStrengthForPlayer() * 0.1f), Utils.asPercent(1f - SPEED_MULT))
                                  .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR);
     }
@@ -38,7 +37,7 @@ public class TorpedoTracking extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.TorpedoTrackingPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrengthForPlayer()));
+        tooltip.addPara(Utils.getString("sms_descriptions.TorpedoTrackingPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(getStrengthForPlayer()));
     }
 
     @Override

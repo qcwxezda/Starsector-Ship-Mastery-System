@@ -114,12 +114,12 @@ public class CampaignUtils {
 
     public static LabelAPI addStoryPointUseInfo(TooltipMakerAPI tooltip, float bonusXPFrac) {
         int sp = Global.getSector().getPlayerStats().getStoryPoints();
-        String pointOrPoints = sp == 1 ? Strings.Misc.storyPoint : Strings.Misc.storyPoints;
+        String pointOrPoints = sp == 1 ? Utils.getString("sms_misc.storyPoint") : Utils.getString("sms_misc.storyPoints");
         Color hc = sp == 0 ? Misc.getNegativeHighlightColor() : Misc.getStoryOptionColor();
         if (bonusXPFrac <= 0f) {
-            return tooltip.addPara(Strings.Misc.requiresStoryPointNoBonus, 10f, new Color[] {hc, hc, hc}, Strings.Misc.storyPoint, "" + sp, pointOrPoints);
+            return tooltip.addPara(Utils.getString("sms_misc.requiresStoryPointNoBonus"), 10f, new Color[] {hc, hc, hc}, Utils.getString("sms_misc.storyPoint"), "" + sp, pointOrPoints);
         }
-        return tooltip.addPara(Strings.Misc.requiresStoryPointWithBonus, 10f, new Color[] {hc, Misc.getStoryOptionColor(), hc, hc}, Strings.Misc.storyPoint, Utils.asPercent(bonusXPFrac), "" + sp, pointOrPoints);
+        return tooltip.addPara(Utils.getString("sms_misc.requiresStoryPointWithBonus"), 10f, new Color[] {hc, Misc.getStoryOptionColor(), hc, hc}, Utils.getString("sms_misc.storyPoint"), Utils.asPercent(bonusXPFrac), "" + sp, pointOrPoints);
     }
 
     public static abstract class TextFieldDelegate implements CustomDialogDelegate {
@@ -168,12 +168,12 @@ public class CampaignUtils {
 
         @Override
         public String getConfirmText() {
-            return Strings.Misc.confirm;
+            return Utils.getString("sms_misc.confirm");
         }
 
         @Override
         public String getCancelText() {
-            return Strings.Misc.cancel;
+            return Utils.getString("sms_misc.cancel");
         }
 
         @Override

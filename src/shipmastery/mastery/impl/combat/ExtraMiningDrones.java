@@ -11,7 +11,6 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.List;
@@ -20,14 +19,14 @@ public class ExtraMiningDrones extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.ExtraMiningDrones)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.ExtraMiningDrones"))
                 .params(Utils.asInt(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ExtraMiningDronesPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.ExtraMiningDronesPost"), 0f);
     }
 
     @Override

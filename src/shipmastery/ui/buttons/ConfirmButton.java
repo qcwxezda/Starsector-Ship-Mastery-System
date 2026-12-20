@@ -7,12 +7,12 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.input.Keyboard;
 import shipmastery.ShipMastery;
-import shipmastery.util.Strings;
 
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
+import shipmastery.util.Utils;
 
 public class ConfirmButton extends ButtonWithIcon {
 
@@ -58,15 +58,15 @@ public class ConfirmButton extends ButtonWithIcon {
 
     @Override
     public String getTooltipTitle() {
-        return Strings.MasteryPanel.confirmChangesTooltipTitle;
+        return Utils.getString("sms_masteryPanel.confirmChangesTooltipTitle");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         tooltip.setParaFont(Fonts.ORBITRON_12);
         String key = Keyboard.getKeyName(Keyboard.KEY_SPACE).toLowerCase();
-        tooltip.addPara(Strings.MasteryPanel.hotkey, 0f, Misc.getGrayColor(), darkHighlightColor, key);
+        tooltip.addPara(Utils.getString("sms_masteryPanel.hotkey"), 0f, Misc.getGrayColor(), darkHighlightColor, key);
         tooltip.setParaFontDefault();
-        tooltip.addPara(Strings.MasteryPanel.confirmChangesTooltipText, 10f);
+        tooltip.addPara(Utils.getString("sms_masteryPanel.confirmChangesTooltipText"), 10f);
     }
 }

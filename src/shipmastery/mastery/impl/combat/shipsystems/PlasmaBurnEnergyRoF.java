@@ -9,11 +9,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.fx.EntityBurstEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,7 +22,7 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.PlasmaBurnEnergyRoF)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.PlasmaBurnEnergyRoF"))
                 .params(getSystemName(),Utils.asPercent(getStrength(selectedVariant)));
     }
 
@@ -31,7 +30,7 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.PlasmaBurnEnergyRoFPost,
+                Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asFloatOneDecimal(getStrength(selectedVariant) * 20f),
@@ -87,8 +86,8 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
                     ship,
                     id,
           "graphics/icons/hullsys/high_energy_focus.png",
-                    Strings.Descriptions.PlasmaBurnEnergyRoFTitle,
-                    String.format(Strings.Descriptions.PlasmaBurnEnergyRoFDesc1, Utils.asPercentNoDecimal(increase)),
+                    Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFTitle"),
+                    String.format(Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFDesc1"), Utils.asPercentNoDecimal(increase)),
                     false);
         }
 
@@ -108,8 +107,8 @@ public class PlasmaBurnEnergyRoF extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Strings.Descriptions.PlasmaBurnEnergyRoFTitle,
-                        String.format(Strings.Descriptions.PlasmaBurnEnergyRoFDesc1, Utils.asPercentNoDecimal(increase * postEffectLevel)),
+                        Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFTitle"),
+                        String.format(Utils.getString("sms_descriptions.PlasmaBurnEnergyRoFDesc1"), Utils.asPercentNoDecimal(increase * postEffectLevel)),
                         false);
             }
 

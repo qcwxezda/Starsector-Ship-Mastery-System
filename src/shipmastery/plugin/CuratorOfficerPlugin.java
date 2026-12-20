@@ -15,11 +15,10 @@ import com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantOfficerGenerator
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import com.fs.starfarer.campaign.CharacterStats;
-import shipmastery.campaign.FleetHandler;
-import shipmastery.campaign.items.PseudocorePlugin;
-import shipmastery.deferred.DeferredActionPlugin;
+import shipmastery.data.campaign.FleetHandler;
+import shipmastery.data.campaign.items.PseudocorePlugin;
+import shipmastery.data.campaign.DeferredActionPlugin;
 import shipmastery.util.IntRef;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.Random;
@@ -73,8 +72,8 @@ public class CuratorOfficerPlugin extends BaseGenerateFleetOfficersPlugin {
         FleetMemberAPI flagship = null;
         var mem = fleet.getMemoryWithoutUpdate();
         String fleetType = mem == null ? null : mem.getString("$fleetType");
-        boolean isNucleusDefender = Strings.Campaign.NUCLEUS_DEFENDER_FLEET_TYPE.equals(fleetType);
-        boolean isRemoteDefender = Strings.Campaign.REMOTE_BEACON_DEFENDER_FLEET_TYPE.equals(fleetType);
+        boolean isNucleusDefender = "sms_NucleusDefenderFleet".equals(fleetType);
+        boolean isRemoteDefender = "sms_RemoteBeaconDefender".equals(fleetType);
         float replaceCrystallineProb = (Misc.isExtended() ? 3f : 1f) * REPLACE_CRYSTALLINE_PROB;
         float replaceWarpedProb = (Misc.isExtended() ? 3f : 1f) * REPLACE_WARPED_PROB;
         if (isNucleusDefender) {

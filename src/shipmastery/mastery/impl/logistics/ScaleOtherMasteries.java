@@ -7,14 +7,14 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 public class ScaleOtherMasteries extends MultiplicativeMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Strings.Descriptions.ScaleOtherMasteries,
-                Strings.Descriptions.ScaleOtherMasteriesNeg,
+                Utils.getString("sms_descriptions.ScaleOtherMasteries"),
+                Utils.getString("sms_descriptions.ScaleOtherMasteriesNeg"),
                 true, false, getIncrease(null));
     }
 
@@ -54,7 +54,7 @@ public class ScaleOtherMasteries extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ScaleOtherMasteriesPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.ScaleOtherMasteriesPost"), 0f);
     }
 
     @Override

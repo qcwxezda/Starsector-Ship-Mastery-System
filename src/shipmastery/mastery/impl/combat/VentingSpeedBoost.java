@@ -8,13 +8,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class VentingSpeedBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.VentingSpeedBoost).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.VentingSpeedBoost")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -48,8 +47,8 @@ public class VentingSpeedBoost extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/infernium_injector.png",
-                        Strings.Descriptions.VentingSpeedBoostTitle,
-                        String.format(Strings.Descriptions.VentingSpeedBoostDesc1, Utils.asPercent(increase)),
+                        Utils.getString("sms_descriptions.VentingSpeedBoostTitle"),
+                        String.format(Utils.getString("sms_descriptions.VentingSpeedBoostDesc1"), Utils.asPercent(increase)),
                         false);
             }
             else {

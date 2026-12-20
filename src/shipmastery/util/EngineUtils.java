@@ -1,7 +1,6 @@
 package shipmastery.util;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.CombatEntityAPI;
 import com.fs.starfarer.api.combat.MissileAPI;
@@ -10,7 +9,7 @@ import com.fs.starfarer.api.combat.ShipwideAIFlags;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Pair;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.combat.listeners.EndOfCombatListener;
+import shipmastery.data.combat.listeners.EndOfCombatListener;
 
 import java.util.ArrayList;
 import java.util.Collection;

@@ -13,11 +13,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -31,13 +30,13 @@ public class BeamPartialHardFlux extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BeamPartialHardFlux);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BeamPartialHardFlux"));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.BeamPartialHardFluxPost,
+                Utils.getString("sms_descriptions.BeamPartialHardFluxPost"),
                 0f,
                 new Color[]{Misc.getTextColor(), Misc.getTextColor(), Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(CLOSE_RANGE_FRAC),

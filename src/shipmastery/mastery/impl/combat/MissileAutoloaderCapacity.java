@@ -7,16 +7,15 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.impl.hullmods.MissileAutoloader;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class MissileAutoloaderCapacity extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.MissileAutoloaderCapacity).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.MissileAutoloaderCapacity")).params(
                 Global.getSettings().getHullModSpec(HullMods.MISSILE_AUTOLOADER).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

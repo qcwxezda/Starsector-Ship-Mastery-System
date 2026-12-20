@@ -4,10 +4,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -18,7 +17,7 @@ public class FastSkimmer extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.FastSkimmer).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FastSkimmer")).params(getSystemName());
     }
 
     @Override
@@ -26,7 +25,7 @@ public class FastSkimmer extends ShipSystemEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Strings.Descriptions.FastSkimmerPost,
+                Utils.getString("sms_descriptions.FastSkimmerPost"),
                 0f,
                 new Color[] {
                         Settings.POSITIVE_HIGHLIGHT_COLOR,

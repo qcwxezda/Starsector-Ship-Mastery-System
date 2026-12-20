@@ -7,12 +7,11 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.combat.listeners.ShipDestroyedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.ShipDestroyedListener;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.Set;
@@ -24,7 +23,7 @@ public class DamagePerShipDestroyed extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.DamagePerShipDestroyed)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.DamagePerShipDestroyed"))
                 .params(Utils.asPercent(AMOUNT_FOR_EQUAL_DP), Utils.asPercent(AMOUNT_FOR_EQUAL_DP))
                 .colors(Misc.getTextColor(), Misc.getTextColor());
     }
@@ -32,7 +31,7 @@ public class DamagePerShipDestroyed extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.DamagePerShipDestroyedPost,
+                Utils.getString("sms_descriptions.DamagePerShipDestroyedPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercent(BASE_CAP * getStrength(selectedVariant)));
@@ -81,8 +80,8 @@ public class DamagePerShipDestroyed extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Strings.Descriptions.DamagePerShipDestroyedTitle,
-                        String.format(Strings.Descriptions.DamagePerShipDestroyedDesc1, Utils.asPercent(cur)),
+                        Utils.getString("sms_descriptions.DamagePerShipDestroyedTitle"),
+                        String.format(Utils.getString("sms_descriptions.DamagePerShipDestroyedDesc1"), Utils.asPercent(cur)),
                         false);
             }
         }

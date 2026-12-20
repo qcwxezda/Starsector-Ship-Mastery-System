@@ -8,8 +8,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.deferred.DeferredActionPlugin;
-import shipmastery.util.Strings;
+import shipmastery.data.campaign.DeferredActionPlugin;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -49,7 +48,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
                         if (fm.getStats().getMaxCombatReadiness().getModifiedValue() <= CR_THRESHOLD) return;
                         if (fm.getRepairTracker().getCR() >= CR_THRESHOLD) return;
                         float diff = fm.getRepairTracker().getMaxCR() - fm.getRepairTracker().getCR();
-                        fm.getRepairTracker().applyCREvent(Math.min(diff, REPAIR_AMT), Strings.Items.integratedDesc);
+                        fm.getRepairTracker().applyCREvent(Math.min(diff, REPAIR_AMT), Utils.getString("sms_items.integratedDesc"));
                         fm.getVariant().removeTag(TAG_ID);
                     });
         }
@@ -76,7 +75,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotIntegrateReason(FleetMemberAPI member) {
         if (member.getRepairTracker() == null || member.getRepairTracker().getCR() < CR_THRESHOLD) {
-            return String.format(Strings.Items.fracturedGammaCoreIntegrationCannotAdd, Utils.asPercent(CR_THRESHOLD));
+            return String.format(Utils.getString("sms_items.fracturedGammaCoreIntegrationCannotAdd"), Utils.asPercent(CR_THRESHOLD));
         }
         return null;
     }
@@ -84,7 +83,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
         tooltip.addPara(
-                Strings.Items.fracturedGammaCoreIntegrationEffect,
+                Utils.getString("sms_items.fracturedGammaCoreIntegrationEffect"),
                 0f,
                 new Color[] {
                         Misc.getHighlightColor(),

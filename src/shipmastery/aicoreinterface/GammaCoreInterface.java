@@ -5,8 +5,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 public class GammaCoreInterface implements AICoreInterfacePlugin {
@@ -25,6 +24,6 @@ public class GammaCoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.gammaCoreIntegrationEffect, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(REDUCTION));
+        tooltip.addPara(Utils.getString("sms_items.gammaCoreIntegrationEffect"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(REDUCTION));
     }
 }

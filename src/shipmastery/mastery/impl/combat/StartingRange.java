@@ -9,10 +9,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class StartingRange extends BaseMasteryEffect {
@@ -23,14 +22,14 @@ public class StartingRange extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.StartingRange)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.StartingRange"))
                 .params(Utils.asPercent(MAX_RANGE_BONUS[Utils.hullSizeToInt(selectedVariant.getHullSize())]), Utils.asPercentNoDecimal(BASE_PPT_FRAC*getStrength(selectedVariant)))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.StartingRangePost, 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
+        tooltip.addPara(Utils.getString("sms_descriptions.StartingRangePost"), 0f, Misc.getTextColor(), Utils.asInt(MAX_PPT), Utils.asInt(MAX_PPT));
     }
 
     @Override
@@ -77,8 +76,8 @@ public class StartingRange extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/sensor_array.png",
-                        Strings.Descriptions.StartingRangeTitle,
-                        String.format(Strings.Descriptions.StartingRangeDesc1, Utils.asPercent(rangeBoost)),
+                        Utils.getString("sms_descriptions.StartingRangeTitle"),
+                        String.format(Utils.getString("sms_descriptions.StartingRangeDesc1"), Utils.asPercent(rangeBoost)),
                         false
                 );
             }

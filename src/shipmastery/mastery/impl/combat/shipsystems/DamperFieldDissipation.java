@@ -3,15 +3,14 @@ package shipmastery.mastery.impl.combat.shipsystems;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class DamperFieldDissipation extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.DamperFieldDissipation)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DamperFieldDissipation"))
                                  .params(getSystemName(), Utils.asFloatTwoDecimals(1f + getStrength(selectedVariant)));
     }
 
@@ -49,8 +48,8 @@ public class DamperFieldDissipation extends ShipSystemEffect {
                     ship,
                     id,
                     getSystemSpec().getIconSpriteName(),
-                    Strings.Descriptions.DamperFieldDissipationTitle,
-                    String.format(Strings.Descriptions.DamperFieldDissipationDesc1, Utils.asFloatTwoDecimals(mult)),
+                    Utils.getString("sms_descriptions.DamperFieldDissipationTitle"),
+                    String.format(Utils.getString("sms_descriptions.DamperFieldDissipationDesc1"), Utils.asFloatTwoDecimals(mult)),
                     false);
         }
     }

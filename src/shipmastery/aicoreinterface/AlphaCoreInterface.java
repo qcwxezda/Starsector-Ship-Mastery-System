@@ -6,8 +6,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -25,14 +24,14 @@ public class AlphaCoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotIntegrateReason(FleetMemberAPI member) {
         if (Misc.getCurrSpecialMods(member.getVariant()) > 0)  {
-            return Strings.Items.alphaCoreIntegrationCannotAdd;
+            return Utils.getString("sms_items.alphaCoreIntegrationCannotAdd");
         }
         return null;
     }
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.alphaCoreIntegrationEffect,
+        tooltip.addPara(Utils.getString("sms_items.alphaCoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(STAT_BOOST),

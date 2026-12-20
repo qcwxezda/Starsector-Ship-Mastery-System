@@ -9,14 +9,13 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class BuiltInMissileRegen extends BaseMasteryEffect {
     public static final int NUM_SALVOS_REGEN = 1;
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BuiltInMissileRegen)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BuiltInMissileRegen"))
                                  .params(NUM_SALVOS_REGEN, Utils.asFloatOneDecimal(1f / getStrength(selectedVariant)));
     }
 

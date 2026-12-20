@@ -13,7 +13,6 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class ExtraFighterPerWing extends BaseMasteryEffect {
@@ -22,14 +21,14 @@ public class ExtraFighterPerWing extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.ExtraFighterPerWing).params(MIN_FIGHTERS_PER_WING).colors(
+        return MasteryDescription.init(Utils.getString("sms_descriptions.ExtraFighterPerWing")).params(MIN_FIGHTERS_PER_WING).colors(
                 Misc.getTextColor());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ExtraFighterPerWingPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.ExtraFighterPerWingPost"), 0f);
     }
 
     @Override

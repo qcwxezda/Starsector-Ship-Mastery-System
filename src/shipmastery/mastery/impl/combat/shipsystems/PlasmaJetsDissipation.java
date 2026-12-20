@@ -3,9 +3,8 @@ package shipmastery.mastery.impl.combat.shipsystems;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class PlasmaJetsDissipation extends ShipSystemEffect {
@@ -14,7 +13,7 @@ public class PlasmaJetsDissipation extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.PlasmaJetsDissipation)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PlasmaJetsDissipation"))
                                  .params(getSystemName(), Utils.asFloatTwoDecimals(1f + strength), Utils.asPercent(0.5f*strength));
     }
 

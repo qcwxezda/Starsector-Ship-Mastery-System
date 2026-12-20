@@ -14,7 +14,6 @@ import particleengine.Particles;
 import shipmastery.fx.EntityBurstEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -25,13 +24,13 @@ public class BallisticFireRateFluxLevel extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         String str = Utils.asPercent(getStrengthForPlayer());
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BallisticFireRateFluxLevel).params(str, str);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BallisticFireRateFluxLevel")).params(str, str);
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.BallisticFireRateFluxLevelPost, 0f, Misc.getTextColor(),
+        tooltip.addPara(Utils.getString("sms_descriptions.BallisticFireRateFluxLevelPost"), 0f, Misc.getTextColor(),
                         Utils.asPercent(MAX_FLUX_LEVEL));
     }
 
@@ -84,14 +83,14 @@ public class BallisticFireRateFluxLevel extends BaseMasteryEffect {
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "1",
                         "graphics/icons/hullsys/ammo_feeder.png",
-                        Strings.Descriptions.BallisticFireRateFluxLevelTitle,
-                        String.format(Strings.Descriptions.BallisticFireRateFluxLevelDesc1, Utils.asPercentNoDecimal(effectLevel)),
+                        Utils.getString("sms_descriptions.BallisticFireRateFluxLevelTitle"),
+                        String.format(Utils.getString("sms_descriptions.BallisticFireRateFluxLevelDesc1"), Utils.asPercentNoDecimal(effectLevel)),
                         false);
                 Utils.maintainStatusForPlayerShip(ship,
                         id + "2",
                         "graphics/icons/hullsys/ammo_feeder.png",
-                        Strings.Descriptions.BallisticFireRateFluxLevelTitle,
-                        String.format(Strings.Descriptions.BallisticFireRateFluxLevelDesc2, Utils.asPercentNoDecimal(effectLevel)),
+                        Utils.getString("sms_descriptions.BallisticFireRateFluxLevelTitle"),
+                        String.format(Utils.getString("sms_descriptions.BallisticFireRateFluxLevelDesc2"), Utils.asPercentNoDecimal(effectLevel)),
                         false);
                 outlineEmitter.alphaMult = effectMult * 0.25f;
                 outlineEmitter.widthGrowth = effectMult * 8f;

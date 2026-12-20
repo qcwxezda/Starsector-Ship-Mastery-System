@@ -9,13 +9,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import particleengine.Particles;
-import shipmastery.combat.listeners.ShipDestroyedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.ShipDestroyedListener;
+import shipmastery.Settings;
 import shipmastery.fx.OverlayEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -29,7 +28,7 @@ public class MissileRegenOnKill extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Strings.Descriptions.MissileRegenOnKill)
+                .init(Utils.getString("sms_descriptions.MissileRegenOnKill"))
                 .params(Misc.getHullSizeStr(selectedVariant.getHullSize()), Utils.asPercent(getStrength(selectedVariant)), Utils.asPercent(1f - DAMAGE_MULT))
                 .colors(Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR);
     }
@@ -37,7 +36,7 @@ public class MissileRegenOnKill extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.MissileRegenOnKillPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.MissileRegenOnKillPost"), 0f);
     }
 
     @Override

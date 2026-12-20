@@ -14,7 +14,6 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -23,14 +22,14 @@ import java.util.List;
 public class FlareLauncherWhileVenting extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.FlareLauncherWhileVenting).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FlareLauncherWhileVenting")).params(
                 Utils.asFloatOneDecimal(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.FlareLauncherWhileVentingPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.FlareLauncherWhileVentingPost"), 0f);
     }
 
     @Override

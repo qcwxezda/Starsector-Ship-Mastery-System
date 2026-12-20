@@ -10,7 +10,6 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import shipmastery.mastery.AdditiveMasteryEffect;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class DriveFieldStabilizerBoost extends BaseMasteryEffect {
@@ -21,7 +20,7 @@ public class DriveFieldStabilizerBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.DriveFieldStabilizerBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.DriveFieldStabilizerBoost")).params(
                 Global.getSettings().getHullModSpec("drive_field_stabilizer").getDisplayName(),
                 Utils.asInt(getBoost(getStrength(selectedVariant))));
     }

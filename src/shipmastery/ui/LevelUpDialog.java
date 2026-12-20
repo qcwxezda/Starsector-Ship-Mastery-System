@@ -10,14 +10,13 @@ import com.fs.starfarer.api.ui.Fonts;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
-import shipmastery.achievements.FullEnhance;
-import shipmastery.achievements.UnlockAchievementAction;
-import shipmastery.deferred.Action;
+import shipmastery.integrations.achievements.FullEnhance;
+import shipmastery.integrations.achievements.UnlockAchievementAction;
+import shipmastery.util.deferred.Action;
 import shipmastery.ui.triggers.DialogDismissedListener;
 import shipmastery.util.CampaignUtils;
 import shipmastery.util.MasteryUtils;
 import shipmastery.util.ReflectionUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.HashMap;
@@ -137,7 +136,7 @@ public class LevelUpDialog {
         }
 
         DialogDismissed listener = new DialogDismissed();
-        ReflectionUtils.GenericDialogData data = ReflectionUtils.showGenericDialog("", Strings.Misc.confirm, Strings.Misc.cancel, width, height, listener);
+        ReflectionUtils.GenericDialogData data = ReflectionUtils.showGenericDialog("", Utils.getString("sms_misc.confirm"), Utils.getString("sms_misc.cancel"), width, height, listener);
         if (data == null) return;
         listener.setConfirmButton(data.confirmButton);
 
@@ -153,7 +152,7 @@ public class LevelUpDialog {
         if (isEnhance) {
             levelUpTitle.setTitleFontColor(Misc.getStoryOptionColor());
         }
-        levelUpTitle.addTitle(String.format(isEnhance ? Strings.MasteryPanel.enhanceSelect :Strings.MasteryPanel.levelUpSelect, Utils.getRestoredHullSpec(spec).getHullNameWithDashClass())).setAlignment(Alignment.MID);
+        levelUpTitle.addTitle(String.format(isEnhance ? Utils.getString("sms_masteryPanel.enhanceSelect") :Utils.getString("sms_masteryPanel.levelUpSelect"), Utils.getRestoredHullSpec(spec).getHullNameWithDashClass())).setAlignment(Alignment.MID);
         panel.addUIElement(levelUpTitle).inTR(30f, 25f);
 
         TooltipMakerAPI outline = panel.createUIElement(displayW, displayH, false);

@@ -11,7 +11,6 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.util.IntervalUtil;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -20,7 +19,7 @@ import java.util.List;
 public class CanisterFlakWhileVenting extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.CanisterFlakWhileVenting).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.CanisterFlakWhileVenting")).params(
                 getSystemName(), Utils.asFloatOneDecimal(getStrength(selectedVariant)));
     }
 

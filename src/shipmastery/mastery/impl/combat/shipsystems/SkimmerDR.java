@@ -7,10 +7,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.fx.EntityBurstEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -20,7 +19,7 @@ public class SkimmerDR extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.SkimmerDR).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.SkimmerDR")).params(
                 getSystemName(),
                 Utils.asPercent(strength),
                 Utils.asFloatOneDecimal(15f * strength));
@@ -29,7 +28,7 @@ public class SkimmerDR extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.SkimmerDRPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.SkimmerDRPost"), 0f);
     }
 
     @Override
@@ -86,8 +85,8 @@ public class SkimmerDR extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Strings.Descriptions.SkimmerDRTitle,
-                        String.format(Strings.Descriptions.SkimmerDRDesc1, (int) (100f * (1f - damageMult) * effectLevel) + "%"),
+                        Utils.getString("sms_descriptions.SkimmerDRTitle"),
+                        String.format(Utils.getString("sms_descriptions.SkimmerDRDesc1"), (int) (100f * (1f - damageMult) * effectLevel) + "%"),
                         false);
 
                 emitter.width = 25f * effectLevel;

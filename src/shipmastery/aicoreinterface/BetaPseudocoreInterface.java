@@ -7,8 +7,7 @@ import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,7 +22,7 @@ public class BetaPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.betaPseudocoreIntegrationEffect,
+        tooltip.addPara(Utils.getString("sms_items.betaPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {
                         Settings.POSITIVE_HIGHLIGHT_COLOR,
@@ -46,7 +45,7 @@ public class BetaPseudocoreInterface implements AICoreInterfacePlugin {
     @Override
     public String getCannotRemoveReason(FleetMemberAPI member) {
         if (Misc.getCurrSpecialMods(member.getVariant()) > 0) {
-            return Strings.Items.betaPseudocoreIntegrationCannotRemove;
+            return Utils.getString("sms_items.betaPseudocoreIntegrationCannotRemove");
         }
         return null;
     }
@@ -59,7 +58,7 @@ public class BetaPseudocoreInterface implements AICoreInterfacePlugin {
         var variant = stats.getVariant();
         if (variant == null) return;
         if (Misc.getCurrSpecialMods(variant) > S_LIMIT || DModManager.getNumDMods(variant) > D_LIMIT) {
-            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Strings.Items.integratedDesc);
+            stats.getMaxCombatReadiness().modifyFlat(id, -CR_REDUCTION, Utils.getString("sms_items.integratedDesc"));
         }
     }
 }

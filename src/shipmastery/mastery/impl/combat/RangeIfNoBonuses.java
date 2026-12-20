@@ -12,16 +12,16 @@ import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
 
 import java.util.Collection;
+import shipmastery.util.Utils;
 
 public class RangeIfNoBonuses extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Strings.Descriptions.RangeIfNoBonuses,
-                Strings.Descriptions.RangeIfNoBonusesNeg,
+                Utils.getString("sms_descriptions.RangeIfNoBonuses"),
+                Utils.getString("sms_descriptions.RangeIfNoBonusesNeg"),
                 true,
                 false,
                 getIncreaseFor(Global.getSector().getPlayerPerson(), getHullSpec()));
@@ -62,7 +62,7 @@ public class RangeIfNoBonuses extends MultiplicativeMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.RangeIfNoBonusesPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.RangeIfNoBonusesPost"), 0f);
     }
 
     public float getIncreaseFor(ShipAPI ship, ShipHullSpecAPI spec) {

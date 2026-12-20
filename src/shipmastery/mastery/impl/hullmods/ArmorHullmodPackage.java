@@ -7,8 +7,7 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 public class ArmorHullmodPackage extends HullmodPackage {
@@ -19,7 +18,7 @@ public class ArmorHullmodPackage extends HullmodPackage {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.ArmorHullmodPackagePost,
+                Utils.getString("sms_descriptions.ArmorHullmodPackagePost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asPercentNoDecimal(getStrength(selectedVariant)*REQ_NOT_MET_MULT));
@@ -27,7 +26,7 @@ public class ArmorHullmodPackage extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Strings.Descriptions.ArmorHullmodPackage;
+        return Utils.getString("sms_descriptions.ArmorHullmodPackage");
     }
 
     @Override

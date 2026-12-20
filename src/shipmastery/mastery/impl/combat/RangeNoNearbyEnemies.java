@@ -9,11 +9,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -32,7 +31,7 @@ public class RangeNoNearbyEnemies extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.RangeNoNearbyEnemies).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RangeNoNearbyEnemies")).params(
                 Utils.asPercent(getStrength(selectedVariant)));
     }
 
@@ -40,7 +39,7 @@ public class RangeNoNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.RangeNoNearbyEnemiesPost,
+                Utils.getString("sms_descriptions.RangeNoNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR},
                 Utils.asInt(MAX_RANGE[Utils.hullSizeToInt(selectedVariant.getHullSize())]),
@@ -104,8 +103,8 @@ public class RangeNoNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/sensor_array.png",
-                        Strings.Descriptions.RangeNoNearbyEnemiesTitle,
-                        String.format(Strings.Descriptions.RangeNoNearbyEnemiesDesc1, Utils.asPercentNoDecimal(currentIncrease)),
+                        Utils.getString("sms_descriptions.RangeNoNearbyEnemiesTitle"),
+                        String.format(Utils.getString("sms_descriptions.RangeNoNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(currentIncrease)),
                         false);
             }
             else {

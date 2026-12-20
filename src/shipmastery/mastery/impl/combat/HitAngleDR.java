@@ -18,20 +18,19 @@ import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
 import shipmastery.util.CollisionUtils;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class HitAngleDR extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return makeGenericDescription(Strings.Descriptions.HitAngleDR, Strings.Descriptions.HitAngleDRNeg, true, true, getIncreasePlayer());
+        return makeGenericDescription(Utils.getString("sms_descriptions.HitAngleDR"), Utils.getString("sms_descriptions.HitAngleDRNeg"), true, true, getIncreasePlayer());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.HitAngleDRPost, 0f);
-        tooltip.addPara(Strings.Descriptions.HitAngleDRPost2, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.HitAngleDRPost"), 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.HitAngleDRPost2"), 0f);
     }
 
     @Override

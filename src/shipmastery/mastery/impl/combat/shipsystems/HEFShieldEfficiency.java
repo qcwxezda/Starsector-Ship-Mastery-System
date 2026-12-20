@@ -4,9 +4,8 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -14,7 +13,7 @@ import java.awt.Color;
 public class HEFShieldEfficiency extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.HEFShieldEfficiency).params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.HEFShieldEfficiency")).params(getSystemName(), Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -54,9 +53,9 @@ public class HEFShieldEfficiency extends ShipSystemEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/fortress_shield.png",
-                        Strings.Descriptions.HEFShieldEfficiencyTitle,
+                        Utils.getString("sms_descriptions.HEFShieldEfficiencyTitle"),
                         String.format(
-                                Strings.Descriptions.HEFShieldEfficiencyDesc1, Utils.asPercentNoDecimal(mult)),
+                                Utils.getString("sms_descriptions.HEFShieldEfficiencyDesc1"), Utils.asPercentNoDecimal(mult)),
                         false);
             }
             else {

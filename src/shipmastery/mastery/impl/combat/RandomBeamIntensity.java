@@ -15,11 +15,10 @@ import com.fs.starfarer.api.util.Misc;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import particleengine.Particles;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.fx.BeamParticleEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -45,7 +44,7 @@ public class RandomBeamIntensity extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.RandomBeamIntensity).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.RandomBeamIntensity")).params(
                 Utils.asInt(getStrength(selectedVariant) * 200f),
                 Utils.asPercent(getDamageIncrease()),
                 Utils.asFloatOneDecimal(getDuration(selectedVariant)))
@@ -60,7 +59,7 @@ public class RandomBeamIntensity extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.RandomBeamIntensityPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getChancePerSecond(selectedVariant)));
+        tooltip.addPara(Utils.getString("sms_descriptions.RandomBeamIntensityPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getChancePerSecond(selectedVariant)));
     }
 
     @Override
@@ -142,8 +141,8 @@ public class RandomBeamIntensity extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/high_energy_focus.png",
-                        Strings.Descriptions.RandomBeamIntensityTitle,
-                        String.format(Strings.Descriptions.RandomBeamIntensityDesc1, Utils.asPercentNoDecimal(damageIncrease * effectLevel)),
+                        Utils.getString("sms_descriptions.RandomBeamIntensityTitle"),
+                        String.format(Utils.getString("sms_descriptions.RandomBeamIntensityDesc1"), Utils.asPercentNoDecimal(damageIncrease * effectLevel)),
                         false);
 
                 activeDuration += amount;

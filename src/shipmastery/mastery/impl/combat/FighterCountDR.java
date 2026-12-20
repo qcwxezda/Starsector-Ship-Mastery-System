@@ -9,11 +9,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,7 +22,7 @@ public class FighterCountDR extends BaseMasteryEffect {
     public static final int MAX_STACKS_PER_WING = 5;
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.FighterCountDR).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FighterCountDR")).params(
                 Utils.asInt(getMaxRange(selectedVariant)),
                 Utils.asPercent(getDRPerFighter(selectedVariant)));
     }
@@ -33,7 +32,7 @@ public class FighterCountDR extends BaseMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         int maxStacks = getMaxStacks(selectedVariant);
         tooltip.addPara(
-                Strings.Descriptions.FighterCountDRPost,
+                Utils.getString("sms_descriptions.FighterCountDRPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asInt(maxStacks),
@@ -118,8 +117,8 @@ public class FighterCountDR extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/damper_field.png",
-                        Strings.Descriptions.FighterCountDRTitle,
-                        String.format(Strings.Descriptions.FighterCountDRDesc1, Utils.asPercentNoDecimal(currentStacks * amountPerFighter)),
+                        Utils.getString("sms_descriptions.FighterCountDRTitle"),
+                        String.format(Utils.getString("sms_descriptions.FighterCountDRDesc1"), Utils.asPercentNoDecimal(currentStacks * amountPerFighter)),
                         false);
             }
         }

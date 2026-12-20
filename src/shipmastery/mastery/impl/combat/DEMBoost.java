@@ -9,18 +9,17 @@ import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.combat.dem.DEMEffect;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class DEMBoost extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.DEMBoost);
+        return MasteryDescription.init(Utils.getString("sms_descriptions.DEMBoost"));
     }
 
     @Override
@@ -28,7 +27,7 @@ public class DEMBoost extends BaseMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Strings.Descriptions.DEMBoostPost,
+                Utils.getString("sms_descriptions.DEMBoostPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asFloatOneDecimal(1f / getRegenRate(selectedVariant, WeaponAPI.WeaponSize.SMALL)),

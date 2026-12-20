@@ -6,10 +6,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.combat.listeners.ShipDestroyedListener;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.ShipDestroyedListener;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.List;
@@ -21,7 +20,7 @@ public class DroneStrikeRegen extends ShipSystemEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         return MasteryDescription
-                .initDefaultHighlight(Strings.Descriptions.DroneStrikeRegen)
+                .initDefaultHighlight(Utils.getString("sms_descriptions.DroneStrikeRegen"))
                 .params(getSystemName(), Utils.asPercent(strength), Utils.asPercent(strength));
     }
 
@@ -36,7 +35,7 @@ public class DroneStrikeRegen extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.DroneStrikeRegenPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.DroneStrikeRegenPost"), 0f);
     }
 
     @Override

@@ -9,14 +9,14 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 /** Note: don't just remove the hullmod from the variant or suppress it,
  * as there's no way to properly add it back / un-suppress it should the mastery be deactivated. */
 public class ConvertedCargoBayNoPenalty extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ConvertedCargoBayNoPenalty).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedCargoBayNoPenalty")).params(
                 Global.getSettings().getHullModSpec(HullMods.CONVERTED_BAY).getDisplayName(),
                 Global.getSettings().getHullModSpec(HullMods.DEFECTIVE_MANUFACTORY).getDisplayName());
     }

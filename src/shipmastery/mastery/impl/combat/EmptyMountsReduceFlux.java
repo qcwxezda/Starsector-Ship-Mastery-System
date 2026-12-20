@@ -9,10 +9,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.loading.WeaponSlotAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class EmptyMountsReduceFlux extends BaseMasteryEffect {
@@ -33,7 +32,7 @@ public class EmptyMountsReduceFlux extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.EmptyMountsReduceFlux)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.EmptyMountsReduceFlux"))
                 .params(Utils.asPercent(getReduction(WeaponAPI.WeaponSize.SMALL)),
                                          Utils.asPercent(getReduction(WeaponAPI.WeaponSize.MEDIUM)),
                                          Utils.asPercent(getReduction(WeaponAPI.WeaponSize.LARGE)))
@@ -43,7 +42,7 @@ public class EmptyMountsReduceFlux extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.EmptyMountsReduceFluxPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("sms_descriptions.EmptyMountsReduceFluxPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override

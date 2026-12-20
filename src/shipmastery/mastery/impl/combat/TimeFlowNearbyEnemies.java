@@ -10,12 +10,11 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import particleengine.Particles;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.fx.JitterEmitter2;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -28,7 +27,7 @@ public class TimeFlowNearbyEnemies extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return MasteryDescription
-                .init(Strings.Descriptions.TimeFlowNearbyEnemies)
+                .init(Utils.getString("sms_descriptions.TimeFlowNearbyEnemies"))
                 .params(Utils.asPercent(getStrength(selectedVariant)), Utils.asInt(getRange(selectedVariant)))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -37,7 +36,7 @@ public class TimeFlowNearbyEnemies extends BaseMasteryEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.TimeFlowNearbyEnemiesPost,
+                Utils.getString("sms_descriptions.TimeFlowNearbyEnemiesPost"),
                 0f,
                 new Color[] {Misc.getTextColor(), Settings.POSITIVE_HIGHLIGHT_COLOR},
                 "" + MAX_EFFECT_STACKS,
@@ -106,8 +105,8 @@ public class TimeFlowNearbyEnemies extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/temporal_shell.png",
-                        Strings.Descriptions.TimeFlowNearbyEnemiesTitle,
-                        String.format(Strings.Descriptions.TimeFlowNearbyEnemiesDesc1, Utils.asPercentNoDecimal(curCount * effectPerShip)),
+                        Utils.getString("sms_descriptions.TimeFlowNearbyEnemiesTitle"),
+                        String.format(Utils.getString("sms_descriptions.TimeFlowNearbyEnemiesDesc1"), Utils.asPercentNoDecimal(curCount * effectPerShip)),
                         false);
                 burstInterval.advance(amount);
                 if (burstInterval.intervalElapsed()) {

@@ -8,10 +8,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.hullmods.BDeck;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.deferred.CombatDeferredActionPlugin;
+import shipmastery.data.combat.CombatDeferredActionPlugin;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class BDeckExtraCharges extends BaseMasteryEffect {
@@ -20,7 +19,7 @@ public class BDeckExtraCharges extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.BDeckExtraCharges)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.BDeckExtraCharges"))
                                  .params(Global.getSettings().getHullModSpec("bdeck").getDisplayName()
                                          , getExtraCharges(getStrength(selectedVariant)));
     }
@@ -28,7 +27,7 @@ public class BDeckExtraCharges extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.BDeckExtraChargesPost, 0f, Misc.getTextColor(), Utils.asFloatOneDecimal(DELAY_SECONDS));
+        tooltip.addPara(Utils.getString("sms_descriptions.BDeckExtraChargesPost"), 0f, Misc.getTextColor(), Utils.asFloatOneDecimal(DELAY_SECONDS));
     }
 
     public int getExtraCharges(float strength) {

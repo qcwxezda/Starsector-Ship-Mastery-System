@@ -6,14 +6,13 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class BuiltInNeuralIntegrator extends HullmodPackage {
 
     @Override
     protected String getDescriptionString() {
-        return Strings.Descriptions.BuiltInNeuralIntegrator;
+        return Utils.getString("sms_descriptions.BuiltInNeuralIntegrator");
     }
 
     @Override

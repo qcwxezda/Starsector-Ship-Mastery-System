@@ -4,10 +4,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -15,14 +14,14 @@ import java.awt.Color;
 public class ManeuveringJetsMobility extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ManeuveringJetsMobility).params(getSystemName());
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ManeuveringJetsMobility")).params(getSystemName());
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        tooltip.addPara(Strings.Descriptions.ManeuveringJetsMobilityPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(strength), Utils.asFloatOneDecimal(2f*strength));
+        tooltip.addPara(Utils.getString("sms_descriptions.ManeuveringJetsMobilityPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asFloatOneDecimal(strength), Utils.asFloatOneDecimal(2f*strength));
     }
 
     @Override
@@ -67,8 +66,8 @@ public class ManeuveringJetsMobility extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     id,
                     "graphics/icons/hullsys/maneuvering_jets.png",
-                    Strings.Descriptions.ManeuveringJetsMobilityTitle,
-                    String.format(Strings.Descriptions.ManeuveringJetsMobilityDesc1, Utils.asFloatOneDecimal(effectAmount)),
+                    Utils.getString("sms_descriptions.ManeuveringJetsMobilityTitle"),
+                    String.format(Utils.getString("sms_descriptions.ManeuveringJetsMobilityDesc1"), Utils.asFloatOneDecimal(effectAmount)),
                     false);
         }
     }

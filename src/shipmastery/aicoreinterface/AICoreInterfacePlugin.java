@@ -8,9 +8,9 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 public interface AICoreInterfacePlugin {
     String INTEGRATED_SUFFIX = "<sms_interface>";
@@ -20,7 +20,7 @@ public interface AICoreInterfacePlugin {
     }
 
     default void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Misc.noEffect, 0f);
+        tooltip.addPara(Utils.getString("sms_misc.noEffect"), 0f);
     }
 
     default String getCannotIntegrateReason(FleetMemberAPI member) {
@@ -55,7 +55,7 @@ public interface AICoreInterfacePlugin {
     }
 
     static void addIntegratedDescToTooltip(TooltipMakerAPI tooltip, String coreId, float pad) {
-        tooltip.addPara(Strings.MasteryPanel.aiIntegratedTooltip, pad, Settings.POSITIVE_HIGHLIGHT_COLOR, Global.getSettings().getCommoditySpec(coreId).getName());
+        tooltip.addPara(Utils.getString("sms_masteryPanel.aiIntegratedTooltip"), pad, Settings.POSITIVE_HIGHLIGHT_COLOR, Global.getSettings().getCommoditySpec(coreId).getName());
         tooltip.addSpacer(10f);
         var plugin = ShipMastery.getAICoreInterfacePlugin(coreId);
         if (plugin == null) return;

@@ -8,13 +8,11 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
-import shipmastery.config.TransientSettings;
+import shipmastery.Settings;
 import shipmastery.mastery.AdditiveMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MasteryUtils;
 import shipmastery.util.HullmodUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.HashMap;
@@ -31,18 +29,18 @@ public class SModsOverCapacity extends AdditiveMasteryEffect {
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         int increase = getIncreasePlayer();
         return MasteryDescription.initDefaultHighlight(
-                                         increase == 1 ? Strings.Descriptions.SModsOverCapacitySingle : Strings.Descriptions.SModsOverCapacityPlural)
+                                         increase == 1 ? Utils.getString("sms_descriptions.SModsOverCapacitySingle") : Utils.getString("sms_descriptions.SModsOverCapacityPlural"))
                                  .params(increase);
     }
 
     @Override
     public void onBeginRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.OVER_LIMIT_SMOD_COUNT.modifyFlat(id, getIncreasePlayer());
+        Settings.TransientSettings.OVER_LIMIT_SMOD_COUNT.modifyFlat(id, getIncreasePlayer());
     }
 
     @Override
     public void onEndRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.OVER_LIMIT_SMOD_COUNT.unmodify(id);
+        Settings.TransientSettings.OVER_LIMIT_SMOD_COUNT.unmodify(id);
     }
 
     @Override
@@ -81,6 +79,6 @@ public class SModsOverCapacity extends AdditiveMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.SModsOverCapacityPost, 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asInt((100f * DP_PENALTY_PER_SMOD)) + "%");
+        tooltip.addPara(Utils.getString("sms_descriptions.SModsOverCapacityPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, Utils.asInt((100f * DP_PENALTY_PER_SMOD)) + "%");
     }
 }

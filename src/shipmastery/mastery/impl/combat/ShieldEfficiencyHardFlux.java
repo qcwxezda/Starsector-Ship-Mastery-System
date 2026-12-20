@@ -10,7 +10,6 @@ import com.fs.starfarer.api.util.Misc;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -21,13 +20,13 @@ public class ShieldEfficiencyHardFlux extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ShieldEfficiencyHardFlux).params(Utils.asPercent(getStrength(selectedVariant)));
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ShieldEfficiencyHardFlux")).params(Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ShieldEfficiencyHardFluxPost, 0f, Misc.getTextColor(), Utils.asPercent(MIN_THRESHOLD), Utils.asPercent(MAX_THRESHOLD));
+        tooltip.addPara(Utils.getString("sms_descriptions.ShieldEfficiencyHardFluxPost"), 0f, Misc.getTextColor(), Utils.asPercent(MIN_THRESHOLD), Utils.asPercent(MAX_THRESHOLD));
     }
 
     @Override
@@ -64,8 +63,8 @@ public class ShieldEfficiencyHardFlux extends BaseMasteryEffect {
                         ship,
                         id,
                         "graphics/icons/hullsys/fortress_shield.png",
-                        Strings.Descriptions.ShieldEfficiencyHardFluxTitle,
-                        String.format(Strings.Descriptions.ShieldEfficiencyHardFluxDesc1, Utils.asPercentNoDecimal(strength)),
+                        Utils.getString("sms_descriptions.ShieldEfficiencyHardFluxTitle"),
+                        String.format(Utils.getString("sms_descriptions.ShieldEfficiencyHardFluxDesc1"), Utils.asPercentNoDecimal(strength)),
                         false);
             }
             else {

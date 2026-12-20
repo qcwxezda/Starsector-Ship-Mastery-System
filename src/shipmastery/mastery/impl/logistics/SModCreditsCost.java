@@ -3,28 +3,28 @@ package shipmastery.mastery.impl.logistics;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import shipmastery.config.TransientSettings;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 public class SModCreditsCost extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Strings.Descriptions.SModCreditsCost,
-                Strings.Descriptions.SModCreditsCostNeg,
+                Utils.getString("sms_descriptions.SModCreditsCost"),
+                Utils.getString("sms_descriptions.SModCreditsCostNeg"),
                 true, true, getIncreasePlayer());
     }
 
     @Override
     public void onBeginRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        modify(TransientSettings.SMOD_CREDITS_COST_MULT, id, getMultPlayer());
+        modify(Settings.TransientSettings.SMOD_CREDITS_COST_MULT, id, getMultPlayer());
     }
 
     @Override
     public void onEndRefit(ShipVariantAPI selectedVariant, boolean isModule) {
-        TransientSettings.SMOD_CREDITS_COST_MULT.unmodify(id);
+        Settings.TransientSettings.SMOD_CREDITS_COST_MULT.unmodify(id);
     }
 
     @Override

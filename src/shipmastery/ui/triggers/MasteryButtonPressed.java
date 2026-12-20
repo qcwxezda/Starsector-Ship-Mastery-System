@@ -1,6 +1,6 @@
 package shipmastery.ui.triggers;
 
-import shipmastery.campaign.RefitHandler;
+import shipmastery.data.campaign.RefitHandler;
 import shipmastery.ui.MasteryPanel;
 
 public class MasteryButtonPressed extends ActionListener {

@@ -10,12 +10,12 @@ import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 public class ConvertedHangarNoPenalty extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ConvertedHangarNoPenalty).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedHangarNoPenalty")).params(
                 Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName());
     }
 

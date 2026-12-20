@@ -5,10 +5,9 @@ import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.HashSet;
@@ -17,7 +16,7 @@ import java.util.Set;
 public class FMRRegen extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.FMRRegen).params(getSystemName(),
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FMRRegen")).params(getSystemName(),
                                                                                              Utils.asPercent(getStrengthForPlayer()));
     }
 
@@ -31,7 +30,7 @@ public class FMRRegen extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.FMRRegenPost, 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, "" + 1);
+        tooltip.addPara(Utils.getString("sms_descriptions.FMRRegenPost"), 0f, Settings.NEGATIVE_HIGHLIGHT_COLOR, "" + 1);
     }
 
     @Override

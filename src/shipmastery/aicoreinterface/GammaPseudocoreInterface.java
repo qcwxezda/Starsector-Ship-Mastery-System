@@ -6,8 +6,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.config.Settings;
-import shipmastery.util.Strings;
+import shipmastery.Settings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -23,12 +22,12 @@ public class GammaPseudocoreInterface implements AICoreInterfacePlugin {
 
     @Override
     public void addIntegrationDescriptionToTooltip(TooltipMakerAPI tooltip) {
-        tooltip.addPara(Strings.Items.gammaPseudocoreIntegrationEffect,
+        tooltip.addPara(Utils.getString("sms_items.gammaPseudocoreIntegrationEffect"),
                 0f,
                 new Color[] {Settings.POSITIVE_HIGHLIGHT_COLOR, Settings.NEGATIVE_HIGHLIGHT_COLOR, Settings.POSITIVE_HIGHLIGHT_COLOR},
                 Utils.asPercent(CR_INITIAL),
                 Utils.asPercent(CR_PER_HULLMOD),
-                Strings.Misc.doubled);
+                Utils.getString("sms_misc.doubled"));
     }
 
     @Override
@@ -41,6 +40,6 @@ public class GammaPseudocoreInterface implements AICoreInterfacePlugin {
                 .count();
         float bonus = CR_INITIAL - CR_PER_HULLMOD * count;
         if (Misc.isAutomated(variant)) bonus *= 2f;
-        stats.getMaxCombatReadiness().modifyFlat(id, bonus, Strings.Items.integratedDesc);
+        stats.getMaxCombatReadiness().modifyFlat(id, bonus, Utils.getString("sms_items.integratedDesc"));
     }
 }

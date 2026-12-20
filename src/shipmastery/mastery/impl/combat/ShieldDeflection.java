@@ -16,13 +16,12 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.fx.ShieldOutlineEmitter;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.CollisionUtils;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -53,7 +52,7 @@ public class ShieldDeflection extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.ShieldDeflection).params(
+        return MasteryDescription.init(Utils.getString("sms_descriptions.ShieldDeflection")).params(
                 Utils.asFloatOneDecimal(getMaxTime(selectedVariant)),
                 Utils.absValueAsPercent(1f - UNFOLD_RATE_MULT)).colors(
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
@@ -67,7 +66,7 @@ public class ShieldDeflection extends BaseMasteryEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.ShieldDeflectionPost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR,
+        tooltip.addPara(Utils.getString("sms_descriptions.ShieldDeflectionPost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR,
                         Utils.absValueAsPercent(DAMAGE_TAKEN_MULT));
     }
 
@@ -100,8 +99,8 @@ public class ShieldDeflection extends BaseMasteryEffect {
             Utils.maintainStatusForPlayerShip(ship,
                     this,
                     "graphics/icons/hullsys/fortress_shield.png",
-                    Strings.Descriptions.ShieldDeflectionStatusTitle,
-                    String.format(Strings.Descriptions.ShieldDeflectionStatusDesc, Utils.asPercentNoDecimal(1f -
+                    Utils.getString("sms_descriptions.ShieldDeflectionStatusTitle"),
+                    String.format(Utils.getString("sms_descriptions.ShieldDeflectionStatusDesc"), Utils.asPercentNoDecimal(1f -
                                                                                                                     DAMAGE_TAKEN_MULT)),
                     false);
             activatedTime += amount;

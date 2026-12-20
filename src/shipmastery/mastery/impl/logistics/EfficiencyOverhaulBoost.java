@@ -9,13 +9,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.HullMods;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class EfficiencyOverhaulBoost extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.EfficiencyOverhaulBoost).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.EfficiencyOverhaulBoost")).params(
                 Global.getSettings().getHullModSpec(HullMods.EFFICIENCY_OVERHAUL).getDisplayName(),
                 Utils.asPercent(getStrength(selectedVariant)));
     }

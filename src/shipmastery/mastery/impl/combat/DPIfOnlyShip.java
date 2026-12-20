@@ -12,7 +12,6 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MultiplicativeMasteryEffect;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.Objects;
@@ -21,8 +20,8 @@ public class DPIfOnlyShip extends MultiplicativeMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         return makeGenericDescription(
-                Strings.Descriptions.DPIfOnlyShip,
-                Strings.Descriptions.DPIfOnlyShipNeg,
+                Utils.getString("sms_descriptions.DPIfOnlyShip"),
+                Utils.getString("sms_descriptions.DPIfOnlyShipNeg"),
                 true,
                 true,
                 getHullSpec().getHullName(),
@@ -31,7 +30,7 @@ public class DPIfOnlyShip extends MultiplicativeMasteryEffect {
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.DPIfOnlyShipPost, 0f);
+        tooltip.addPara(Utils.getString("sms_descriptions.DPIfOnlyShipPost"), 0f);
     }
 
     @Override

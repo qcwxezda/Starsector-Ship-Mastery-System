@@ -12,7 +12,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.mastery.AdditiveMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
+import shipmastery.util.Utils;
 
 public class ConvertedHangarBays extends AdditiveMasteryEffect {
     @Override
@@ -36,7 +36,7 @@ public class ConvertedHangarBays extends AdditiveMasteryEffect {
                                           FleetMemberAPI selectedFleetMember) {
         if (getIncreasePlayer() > 0) {
             tooltip.addPara(
-                    Strings.Descriptions.ConvertedHangarBaysPost, 0f, Misc.getTextColor(),
+                    Utils.getString("sms_descriptions.ConvertedHangarBaysPost"), 0f, Misc.getTextColor(),
                     Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName());
         }
     }
@@ -44,12 +44,12 @@ public class ConvertedHangarBays extends AdditiveMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         if (getIncreasePlayer() > 0) {
-            return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ConvertedHangarBays)
+            return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedHangarBays"))
                                      .params(Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName(), getIncreasePlayer());
         }
         else {
             return MasteryDescription
-                    .initDefaultHighlight(Strings.Descriptions.ConvertedHangarBaysPost)
+                    .initDefaultHighlight(Utils.getString("sms_descriptions.ConvertedHangarBaysPost"))
                     .params(Global.getSettings().getHullModSpec(HullMods.CONVERTED_HANGAR).getDisplayName());
         }
     }

@@ -7,15 +7,14 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Pair;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import shipmastery.ShipMastery;
-import shipmastery.config.Settings;
-import shipmastery.data.MasteryGenerator;
+import shipmastery.Settings;
+import shipmastery.mastery.data.MasteryGenerator;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.plugin.ModPlugin;
-import shipmastery.stats.ShipStat;
-import shipmastery.stats.StatTags;
-import shipmastery.util.Strings;
+import shipmastery.mastery.stats.ShipStat;
+import shipmastery.mastery.stats.StatTags;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -89,7 +88,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
         List<Color> colors = new ArrayList<>();
 
         for (Pair<ShipStat, Float> item : positiveAmounts) {
-            descriptionListPos.add(Strings.Descriptions.StatListItem);
+            descriptionListPos.add(Utils.getString("sms_descriptions.StatListItem"));
             params.add(item.one.description);
             params.add(getAmountString(item.one, item.two));
             colors.add(null);
@@ -97,7 +96,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
         }
 
         for (Pair<ShipStat, Float> item : negativeAmounts) {
-            descriptionListNeg.add(Strings.Descriptions.StatListItem);
+            descriptionListNeg.add(Utils.getString("sms_descriptions.StatListItem"));
             params.add(item.one.description);
             params.add(getAmountString(item.one, item.two));
             colors.add(null);
@@ -107,7 +106,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
         StringBuilder sb = new StringBuilder();
 
         if (!positiveAmounts.isEmpty()) {
-            sb.append(Strings.Descriptions.StatIncrease);
+            sb.append(Utils.getString("sms_descriptions.StatIncrease"));
             sb.append(Utils.joinList(descriptionListPos));
             sb.append(".");
         }
@@ -116,7 +115,7 @@ public class ModifyStatsEffect extends BaseMasteryEffect {
             if (!positiveAmounts.isEmpty()) {
                 sb.append("\n");
             }
-            sb.append(Strings.Descriptions.StatDecrease);
+            sb.append(Utils.getString("sms_descriptions.StatDecrease"));
             sb.append(Utils.joinList(descriptionListNeg));
             sb.append(".");
         }

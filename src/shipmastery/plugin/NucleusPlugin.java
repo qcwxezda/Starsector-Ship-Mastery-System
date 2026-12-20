@@ -15,7 +15,6 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 import particleengine.Particles;
 import shipmastery.fx.StarSiphonEmitter;
-import shipmastery.util.Strings;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +59,7 @@ public class NucleusPlugin extends BaseCustomEntityPlugin {
             jumpPointsInHyper.forEach(jp -> jp.removeTag(Tags.STAR_HIDDEN_ON_MAP));
         }
 
-        if (playerLocation == containingLocation && !Global.getSector().getMemoryWithoutUpdate().getBoolean(Strings.Campaign.NUCLEUS_SHUT_DOWN)) {
+        if (playerLocation == containingLocation && !Global.getSector().getMemoryWithoutUpdate().getBoolean("$sms_NucleusShutDown")) {
             for (var pair : siphoningStars) {
                 if (Misc.random.nextFloat() < 0.1f) {
                     Particles.burst(pair.two, 1);

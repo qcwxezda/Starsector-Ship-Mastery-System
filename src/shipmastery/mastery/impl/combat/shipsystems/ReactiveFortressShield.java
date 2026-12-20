@@ -14,7 +14,6 @@ import org.lwjgl.util.vector.Vector2f;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.CollisionUtils;
 import shipmastery.util.MathUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -27,7 +26,7 @@ public class ReactiveFortressShield extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.ReactiveFortressShield)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.ReactiveFortressShield"))
                                  .params(getSystemName(),
                                          Utils.asPercent(strength),
                                          Utils.asFloatOneDecimal(strength*5000f),
@@ -38,7 +37,7 @@ public class ReactiveFortressShield extends ShipSystemEffect {
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         tooltip.addPara(
-                Strings.Descriptions.ReactiveFortressShieldPost,
+                Utils.getString("sms_descriptions.ReactiveFortressShieldPost"),
                 0f,
                 Misc.getTextColor(),
                 Utils.asFloatOneDecimal(BASE_RANGE[Utils.hullSizeToInt(selectedVariant.getHullSize())]),

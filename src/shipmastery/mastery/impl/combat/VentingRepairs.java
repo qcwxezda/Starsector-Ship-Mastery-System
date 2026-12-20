@@ -11,7 +11,6 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class VentingRepairs extends BaseMasteryEffect {
@@ -22,14 +21,14 @@ public class VentingRepairs extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.VentingRepairs)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.VentingRepairs"))
                 .params(Utils.asPercent(BASE_VENT_RATE * getStrength(selectedVariant)),
                         Utils.asPercentNoDecimal(BASE_FLUX_NEEDED / getStrength(selectedVariant)));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.VentingRepairsPost, 0f, Misc.getTextColor(), Utils.asInt(COOLDOWN_SECONDS));
+        tooltip.addPara(Utils.getString("sms_descriptions.VentingRepairsPost"), 0f, Misc.getTextColor(), Utils.asInt(COOLDOWN_SECONDS));
     }
 
     @Override

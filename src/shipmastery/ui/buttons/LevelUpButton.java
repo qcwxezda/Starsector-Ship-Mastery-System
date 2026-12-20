@@ -5,10 +5,9 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import shipmastery.ShipMastery;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.ui.LevelUpDialog;
 import shipmastery.util.MasteryUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class LevelUpButton extends ButtonWithIcon {
@@ -35,23 +34,23 @@ public class LevelUpButton extends ButtonWithIcon {
     @Override
     public String getTooltipTitle() {
         return isEnhance() ? String.format(
-                Strings.MasteryPanel.enhanceMastery,
+                Utils.getString("sms_masteryPanel.enhanceMastery"),
                 MasteryUtils.getEnhanceCount(member.getHullSpec()),
                 MasteryUtils.MAX_ENHANCES)
-                : Strings.MasteryPanel.levelUpMastery;
+                : Utils.getString("sms_masteryPanel.levelUpMastery");
     }
 
     @Override
     public void appendToTooltip(TooltipMakerAPI tooltip) {
         if (isEnhance()) {
             tooltip.addPara(
-                    Strings.MasteryPanel.enhanceMasteryTooltip,
+                    Utils.getString("sms_masteryPanel.enhanceMasteryTooltip"),
                     10f,
                     Settings.POSITIVE_HIGHLIGHT_COLOR,
                     Utils.asPercent(MasteryUtils.getModifiedMasteryEffectStrength(Global.getSector().getPlayerPerson(), member.getHullSpec(), 1f)));
         }
         else {
-            tooltip.addPara(Strings.MasteryPanel.levelUpTooltip, 10f);
+            tooltip.addPara(Utils.getString("sms_masteryPanel.levelUpTooltip"), 10f);
         }
     }
 }

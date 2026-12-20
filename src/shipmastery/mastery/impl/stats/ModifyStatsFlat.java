@@ -7,9 +7,8 @@ import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.StatBonus;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.stats.ShipStat;
-import shipmastery.stats.StatTags;
-import shipmastery.util.Strings;
+import shipmastery.mastery.stats.ShipStat;
+import shipmastery.mastery.stats.StatTags;
 import shipmastery.util.Utils;
 
 import java.util.List;
@@ -55,10 +54,10 @@ public class ModifyStatsFlat extends ModifyStatsEffect {
 
     void modify(Object stat, String id, float amount) {
         if (stat instanceof StatBonus) {
-            ((StatBonus) stat).modifyFlat(id, amount, Strings.Misc.shipMasteryEffect);
+            ((StatBonus) stat).modifyFlat(id, amount, Utils.getString("sms_misc.shipMasteryEffect"));
         }
         else if (stat instanceof MutableStat) {
-            ((MutableStat) stat).modifyFlat(id, amount, Strings.Misc.shipMasteryEffect);
+            ((MutableStat) stat).modifyFlat(id, amount, Utils.getString("sms_misc.shipMasteryEffect"));
         }
         else {
             for (Object o : (Object[]) stat) {

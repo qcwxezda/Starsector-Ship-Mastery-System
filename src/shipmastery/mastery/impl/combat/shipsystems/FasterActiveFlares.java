@@ -10,10 +10,9 @@ import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.loading.MissileSpecAPI;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
-import shipmastery.combat.listeners.ProjectileCreatedListener;
+import shipmastery.data.combat.listeners.ProjectileCreatedListener;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.ArrayList;
@@ -22,7 +21,7 @@ import java.util.List;
 public class FasterActiveFlares extends BaseMasteryEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.FasterActiveFlares).params(
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.FasterActiveFlares")).params(
                 Utils.asPercentNoDecimal(getStrength(selectedVariant)));
     }
 

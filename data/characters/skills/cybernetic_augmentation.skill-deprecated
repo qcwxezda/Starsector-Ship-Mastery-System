@@ -8,7 +8,7 @@
 		{
 			"requiredSkillLevel":0,
 			"effects":[
-				{"type":"DESCRIPTION", "script":"shipmastery.campaign.skills.CyberneticAugmentation$Level0"}
+				{"type":"DESCRIPTION", "script":"shipmastery.data.campaign.skills.CyberneticAugmentation$Level0"}
 			]
 		},
 		{
@@ -16,7 +16,7 @@
 			"effectBasedOnLevel":false,
 			"effects":[
 				{"type":"CHARACTER_STATS", "script":"com.fs.starfarer.api.impl.campaign.skills.CyberneticAugmentation$Level1"},
-				{"type":"CHARACTER_STATS", "script":"shipmastery.campaign.skills.CyberneticAugmentation$Level3"}
+				{"type":"CHARACTER_STATS", "script":"shipmastery.data.campaign.skills.CyberneticAugmentation$Level3"}
 			]
 		},
 	],

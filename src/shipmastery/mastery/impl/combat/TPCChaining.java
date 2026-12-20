@@ -17,11 +17,10 @@ import com.fs.starfarer.api.util.Misc;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.util.vector.Vector2f;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.mastery.BaseMasteryEffect;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -34,15 +33,15 @@ public class TPCChaining extends BaseMasteryEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.TPCChaining)
-                                 .params(Strings.Descriptions.TPCName);
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.TPCChaining"))
+                                 .params(Utils.getString("sms_descriptions.TPCName"));
     }
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrengthForPlayer();
-        tooltip.addPara(Strings.Descriptions.TPCChainingPost, 0f, new Color[] {
+        tooltip.addPara(Utils.getString("sms_descriptions.TPCChainingPost"), 0f, new Color[] {
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Misc.getTextColor(),
                 Settings.POSITIVE_HIGHLIGHT_COLOR

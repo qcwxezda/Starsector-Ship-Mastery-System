@@ -16,11 +16,10 @@ import com.fs.starfarer.api.util.Misc;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Vector2f;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.Settings;
 import shipmastery.fx.OverlayEmitter;
 import shipmastery.mastery.MasteryDescription;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 public class PlasmaJetsGrazeChance extends ShipSystemEffect {
@@ -29,7 +28,7 @@ public class PlasmaJetsGrazeChance extends ShipSystemEffect {
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
-        return MasteryDescription.init(Strings.Descriptions.PlasmaJetsGrazeChance)
+        return MasteryDescription.init(Utils.getString("sms_descriptions.PlasmaJetsGrazeChance"))
                 .params(getSystemName(), Utils.asPercent(DAMAGE_MULT))
                 .colors(Settings.POSITIVE_HIGHLIGHT_COLOR, Misc.getTextColor());
     }
@@ -37,7 +36,7 @@ public class PlasmaJetsGrazeChance extends ShipSystemEffect {
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,
                                           FleetMemberAPI selectedFleetMember) {
-        tooltip.addPara(Strings.Descriptions.PlasmaJetsGrazeChancePost, 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
+        tooltip.addPara(Utils.getString("sms_descriptions.PlasmaJetsGrazeChancePost"), 0f, Settings.POSITIVE_HIGHLIGHT_COLOR, Utils.asPercent(getStrength(selectedVariant)));
     }
 
     @Override
@@ -84,9 +83,9 @@ public class PlasmaJetsGrazeChance extends ShipSystemEffect {
                     ship,
                     id,
                     "graphics/icons/hullsys/displacer.png",
-                    Strings.Descriptions.PlasmaJetsGrazeChanceTitle,
+                    Utils.getString("sms_descriptions.PlasmaJetsGrazeChanceTitle"),
                     String.format(
-                            Strings.Descriptions.PlasmaJetsGrazeChanceDesc1,
+                            Utils.getString("sms_descriptions.PlasmaJetsGrazeChanceDesc1"),
                             Utils.asPercentNoDecimal(getGrazeChance()),
                             Utils.asPercent(1f-DAMAGE_MULT)),
                     false);

@@ -4,7 +4,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import org.jetbrains.annotations.Nullable;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 
 public abstract class AdditiveMasteryEffect extends BaseMasteryEffect {
     public final int getIncrease(PersonAPI commander) {

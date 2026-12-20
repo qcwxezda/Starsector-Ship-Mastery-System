@@ -5,9 +5,9 @@ import com.fs.starfarer.api.campaign.BaseCampaignPlugin;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.plugins.AutofitPlugin;
-import shipmastery.campaign.AutofitPluginSModOption;
-import shipmastery.campaign.RefitHandler;
-import shipmastery.config.Settings;
+import shipmastery.data.campaign.AutofitPluginSModOption;
+import shipmastery.data.campaign.RefitHandler;
+import shipmastery.Settings;
 import shipmastery.util.VariantLookup;
 
 public class SModAutofitCampaignPlugin extends BaseCampaignPlugin {

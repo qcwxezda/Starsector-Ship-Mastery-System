@@ -12,13 +12,12 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import org.jetbrains.annotations.NotNull;
 import particleengine.Particles;
-import shipmastery.combat.listeners.BaseShipSystemListener;
-import shipmastery.combat.listeners.ShipDestroyedListener;
-import shipmastery.config.Settings;
+import shipmastery.data.combat.listeners.BaseShipSystemListener;
+import shipmastery.data.combat.listeners.ShipDestroyedListener;
+import shipmastery.Settings;
 import shipmastery.fx.JitterEmitter;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.EngineUtils;
-import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.util.Set;
@@ -27,7 +26,7 @@ public class PhaseTeleporterTimeFlow extends ShipSystemEffect {
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
-        return MasteryDescription.initDefaultHighlight(Strings.Descriptions.PhaseTeleporterTimeFlow)
+        return MasteryDescription.initDefaultHighlight(Utils.getString("sms_descriptions.PhaseTeleporterTimeFlow"))
                                  .params(getSystemName(), Utils.asPercent(strength), Utils.asFloatOneDecimal(strength * 4f));
     }
 
@@ -36,7 +35,7 @@ public class PhaseTeleporterTimeFlow extends ShipSystemEffect {
                                           FleetMemberAPI selectedFleetMember) {
         float strength = getStrength(selectedVariant);
         tooltip.addPara(
-                Strings.Descriptions.PhaseTeleporterTimeFlowPost,
+                Utils.getString("sms_descriptions.PhaseTeleporterTimeFlowPost"),
                 0f,
                 Settings.POSITIVE_HIGHLIGHT_COLOR,
                 Utils.asFloatOneDecimal(10f*strength),
@@ -123,8 +122,8 @@ public class PhaseTeleporterTimeFlow extends ShipSystemEffect {
             Utils.maintainStatusForPlayerShip(ship,
                                               id,
                                               getSystemSpec().getIconSpriteName(),
-                                              Strings.Descriptions.PhaseTeleporterTimeFlowTitle,
-                                              String.format(Strings.Descriptions.PhaseTeleporterTimeFlowDesc1, Utils.asPercentNoDecimal(targetTimeMult)),
+                                              Utils.getString("sms_descriptions.PhaseTeleporterTimeFlowTitle"),
+                                              String.format(Utils.getString("sms_descriptions.PhaseTeleporterTimeFlowDesc1"), Utils.asPercentNoDecimal(targetTimeMult)),
                                               false);
         }
 

@@ -10,7 +10,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
-import shipmastery.config.Settings;
+import shipmastery.Settings;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.Utils;
 
