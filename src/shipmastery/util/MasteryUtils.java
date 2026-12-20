@@ -3,7 +3,6 @@ package shipmastery.util;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
-import com.fs.starfarer.api.util.Misc;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONObject;
 import shipmastery.ShipMastery;
@@ -24,8 +23,8 @@ public abstract class MasteryUtils {
 
     public static final int bonusLogisticSlotEnhanceNumber = 9999; // Disabled, sorry
     public static final String CONSTRUCT_MP_OVERRIDE_KEY = "$sms_ConstructMPOverride";
-    private static final float[] ENHANCE_MASTERY_AMOUNT = new float[]{0.1f, 0.1f, 0.1f, 0.1f, 0.1f, 0.1f, 0.1f, 0.1f, 0.1f, 0.1f};
-    private static final float[] ENHANCE_BONUS_XP = {0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f};
+    private static final float[] ENHANCE_MASTERY_AMOUNT = new float[]{0.1f, 0.1f, 0.05f, 0.05f, 0.05f, 0.05f, 0.025f, 0.025f, 0.025f, 0.025f};
+    private static final float[] ENHANCE_BONUS_XP = {0.5f, 0.5f, 0.5f, 0.25f, 0.25f, 0f, 0f, 0f, 0f, 0f};
     public static final float ENHANCE_BONUS_XP_CIV = 0.9f;
     public static final int MAX_ENHANCES = 10;
     public static final int UNLOCK_SELECTIVE_RESTORATION_LEVEL;
@@ -51,7 +50,7 @@ public abstract class MasteryUtils {
 
     public static float getEnhanceMasteryAmount(int level) {
         if (level < 0 || level >= ENHANCE_MASTERY_AMOUNT.length) return 0f;
-        return ENHANCE_MASTERY_AMOUNT[level] * (Misc.isExtended() ? 0.5f : 1f);
+        return ENHANCE_MASTERY_AMOUNT[level];
     }
 
     public static float getEnhanceBonusXP(ShipHullSpecAPI spec) {
@@ -64,16 +63,16 @@ public abstract class MasteryUtils {
         int count = getEnhanceCount(spec);
         if (count >= MAX_ENHANCES) return Integer.MAX_VALUE;
         return switch (count) {
-            case 0 -> 300;
-            case 1 -> 450;
-            case 2 -> 650;
-            case 3 -> 900;
-            case 4 -> 1200;
-            case 5 -> 1550;
-            case 6 -> 2000;
-            case 7 -> 2500;
-            case 8 -> 3500;
-            case 9 -> 5000;
+            case 0 -> 600;
+            case 1 -> 900;
+            case 2 -> 1200;
+            case 3 -> 1500;
+            case 4 -> 1800;
+            case 5 -> 2100;
+            case 6 -> 2400;
+            case 7 -> 2700;
+            case 8 -> 3000;
+            case 9 -> 4000;
             default -> Integer.MAX_VALUE;
         };
     }

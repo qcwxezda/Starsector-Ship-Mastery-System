@@ -8,13 +8,13 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
+import shipmastery.campaign.recentbattles.RecentBattlesReplay;
 import shipmastery.combat.listeners.ShipDestroyedListener;
 import shipmastery.config.Settings;
 import shipmastery.util.Strings;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
-import java.util.Objects;
 import java.util.Set;
 
 public class ExtradimensionalRearrangement5 extends BaseHullMod implements HullModFleetEffect {
@@ -32,7 +32,8 @@ public class ExtradimensionalRearrangement5 extends BaseHullMod implements HullM
         public void reportShipDestroyed(Set<ShipAPI> recentlyDamagedBy, ShipAPI target) {
             if (target.isFighter()) return;
             if (target.getFleetMember() == null) return;
-            if (Global.getCombatEngine().isSimulation() || Objects.equals(Global.getCombatEngine().getCustomExitButtonTitle(), Strings.RecentBattles.exitReplay)) return;
+            if (Global.getCombatEngine().isSimulation()
+                    || Boolean.TRUE.equals(Global.getCombatEngine().getCustomData().get(RecentBattlesReplay.isReplayKey))) return;
 
             float dp = target.getFleetMember().getDeploymentPointsCost();
             boolean counts = false;

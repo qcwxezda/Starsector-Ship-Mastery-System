@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 
 public class FighterHullmodPackage extends HullmodPackage {
 
-    public static final float REQ_NOT_MET_MULT = 2f/3f;
+    public static final float REQ_NOT_MET_MULT = 0.5f;
 
     @Override
     protected String getDescriptionString() {

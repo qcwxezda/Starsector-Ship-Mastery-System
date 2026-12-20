@@ -5,6 +5,7 @@ import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import shipmastery.campaign.recentbattles.RecentBattlesReplay;
 import shipmastery.combat.listeners.ShipDestroyedListener;
 import shipmastery.config.Settings;
 import shipmastery.util.EngineUtils;
@@ -14,7 +15,6 @@ import shipmastery.util.Utils;
 import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 public class ExtradimensionalRearrangement3 extends BaseHullMod {
     public static final float INITIAL_FLUX_CAPACITY = 0.8f;
@@ -53,8 +53,8 @@ public class ExtradimensionalRearrangement3 extends BaseHullMod {
             if (target.isFighter() || target.getOwner() == ship.getOwner()) return;
             if (!EngineUtils.shipOrOwnerInSet(recentlyDamagedBy, ship)) return;
             if (ship.getFleetMemberId() == null) return;
-            if (Global.getCombatEngine().isSimulation() ||
-                    Objects.equals(Global.getCombatEngine().getCustomExitButtonTitle(), Strings.RecentBattles.exitReplay)) return;
+            if (Global.getCombatEngine().isSimulation()
+                    || Boolean.TRUE.equals(Global.getCombatEngine().getCustomData().get(RecentBattlesReplay.isReplayKey))) return;
             //noinspection unchecked
             int kills = ((Map<String, Integer>) Global.getSector().getPersistentData()
                     .computeIfAbsent(KILL_COUNT_KEY, k -> new HashMap<>()))

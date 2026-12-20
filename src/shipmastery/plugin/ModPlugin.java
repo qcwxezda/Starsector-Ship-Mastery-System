@@ -352,6 +352,7 @@ public class ModPlugin extends BaseModPlugin {
             // for some reason, which is too late as the UID tags aren't in the clones,
             // so we need to add the mastery handler when the game loads as well
             PlayerFleetHandler.addMasteryHandlerToPlayerFleet();
+            Global.getSector().getPlayerFleet().forceSync();
         } else {
             Global.getSettings().getHullModSpec(Strings.Hullmods.ENGINEERING_OVERRIDE).setHiddenEverywhere(true);
             try {

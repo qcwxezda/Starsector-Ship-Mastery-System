@@ -14,7 +14,7 @@ import java.awt.Color;
 
 public class FastSkimmer extends ShipSystemEffect {
 
-    public static final float RANGE_MULT = 0.4f;
+    public static final float RANGE_MULT = 0.5f;
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {

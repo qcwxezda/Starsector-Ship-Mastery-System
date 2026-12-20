@@ -76,10 +76,6 @@ public abstract class HullmodUtils {
             }
         }
 
-        // Using SP reduces by additional factor
-        if (usingSP) {
-            cost *= getCostMultSP();
-        }
 
         // Extended mode increases costs
         if (Misc.isExtended()) {
@@ -89,8 +85,14 @@ public abstract class HullmodUtils {
         cost *= TransientSettings.SMOD_CREDITS_COST_MULT.getModifiedValue();
         cost *= Settings.BUILD_IN_CREDITS_COST_MULTIPLIER;
 
-        // Hard cap at 5 million credits
-        return (int) (Math.min(cost, CREDITS_HARD_CAP));
+        cost = Math.min(cost, CREDITS_HARD_CAP);
+        // Using SP reduces by additional factor
+        if (usingSP) {
+            cost *= getCostMultSP();
+        }
+
+        // Hard cap at 3 million credits
+        return (int) cost;
     }
 
     public static boolean hasLogisticSMod(ShipVariantAPI variant) {

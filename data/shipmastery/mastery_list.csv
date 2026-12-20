@@ -22,9 +22,9 @@ EfficiencyOverhaulBoost,3,unique logistic,1,0.2,shipmastery.mastery.impl.logisti
 ExpandedCargoBoost,4,unique logistic,1,0.2,shipmastery.mastery.impl.logistics.ExpandedCargoBoost
 ExpandedFuelBoost,4,unique logistic,1,0.2,shipmastery.mastery.impl.logistics.ExpandedFuelBoost
 ExpandedCrewBoost,4,unique logistic,1,0.2,shipmastery.mastery.impl.logistics.ExpandedCrewBoost
-DriveFieldStabilizerBoost,4,unique logistic,1,0.5,shipmastery.mastery.impl.logistics.DriveFieldStabilizerBoost
+DriveFieldStabilizerBoost,4,unique logistic,1,1,shipmastery.mastery.impl.logistics.DriveFieldStabilizerBoost
 GroundSupportBoost,4,unique logistic,1,100,shipmastery.mastery.impl.logistics.GroundSupportBoost
-# This has to be a mastery effect and not a stat, as the reduced d-mods need to be reapplied for the changes to take effect
+# This has to be a mastery effect and not a stat as the reduced d-mods need to be reapplied for the changes to take effect
 ReducedDModEffect,1,logistic,-1,-0.25,shipmastery.mastery.impl.logistics.ReducedDModEffect
 #### STATS ####
 # Increases are additive while decreases are multiplicative.
@@ -38,42 +38,42 @@ ModifyStatsFlat,,varying negative_strength_allowed scale_selection_weight,,1,shi
 ModifyStatsEffect,,varying negative_strength_allowed scale_selection_weight,,1,shipmastery.mastery.impl.stats.ModifyStatsEffect
 #### COMBAT ####
 ApplyOfficerSkill,2,varying combat,,1,shipmastery.mastery.impl.combat.ApplyOfficerSkill
-ShieldHullmodPackage,2,combat unique,,0.1,shipmastery.mastery.impl.hullmods.ShieldHullmodPackage
-ArmorHullmodPackage,2,combat unique,,0.12,shipmastery.mastery.impl.hullmods.ArmorHullmodPackage
-HullHullmodPackage,2,combat unique,,0.1,shipmastery.mastery.impl.hullmods.HullHullmodPackage
+ShieldHullmodPackage,2,combat unique,,0.12,shipmastery.mastery.impl.hullmods.ShieldHullmodPackage
+ArmorHullmodPackage,2,combat unique,,0.15,shipmastery.mastery.impl.hullmods.ArmorHullmodPackage
+HullHullmodPackage,2,combat unique,,0.15,shipmastery.mastery.impl.hullmods.HullHullmodPackage
 EngineHullmodPackage,2,combat unique,,1,shipmastery.mastery.impl.hullmods.EngineHullmodPackage
-FighterHullmodPackage,2,combat unique,,0.15,shipmastery.mastery.impl.hullmods.FighterHullmodPackage
-FluxHullmodPackage,2,combat unique,,0.1,shipmastery.mastery.impl.hullmods.FluxHullmodPackage
-BuiltInHSA,2,combat unique,,150,shipmastery.mastery.impl.hullmods.BuiltInHSA
-AmmoHullmodPackage,2,combat unique,,0.25,shipmastery.mastery.impl.hullmods.AmmoHullmodPackage
+FighterHullmodPackage,2,combat unique,,0.2,shipmastery.mastery.impl.hullmods.FighterHullmodPackage
+FluxHullmodPackage,2,combat unique,,0.12,shipmastery.mastery.impl.hullmods.FluxHullmodPackage
+BuiltInHSA,2,combat unique,,200,shipmastery.mastery.impl.hullmods.BuiltInHSA
+AmmoHullmodPackage,2,combat unique,,0.3,shipmastery.mastery.impl.hullmods.AmmoHullmodPackage
 BuiltInNeuralIntegrator,3,combat unique,,1,shipmastery.mastery.impl.hullmods.BuiltInNeuralIntegrator
-FluxByShieldUpkeep,2,negative_strength_allowed combat,1,0.25,shipmastery.mastery.impl.combat.FluxByShieldUpkeep
-RangeIfNoBonuses,2,negative_strength_allowed unique combat,1,0.25,shipmastery.mastery.impl.combat.RangeIfNoBonuses
+FluxByShieldUpkeep,2,negative_strength_allowed combat,1,0.3,shipmastery.mastery.impl.combat.FluxByShieldUpkeep
+RangeIfNoBonuses,2,negative_strength_allowed unique combat,1,0.3,shipmastery.mastery.impl.combat.RangeIfNoBonuses
 EmptyMountsReduceFlux,3,unique combat,,0.1,shipmastery.mastery.impl.combat.EmptyMountsReduceFlux
 # Doesn't work
 # MaxOPForHull,7,combat,,0.1,shipmastery.mastery.impl.unused.MaxOPForHull
 DPIfOnlyShip,3,negative_strength_allowed combat unique doesnt_affect_modules,,-0.2,shipmastery.mastery.impl.combat.DPIfOnlyShip
 PeakCRMultipleShips,2,negative_strength_allowed combat unique doesnt_affect_modules,,0.25,shipmastery.mastery.impl.combat.PeakCRMultipleShips
-ShieldDeflection,4,combat unique doesnt_affect_modules prefix_flagship_only,,7,shipmastery.mastery.impl.combat.ShieldDeflection
+ShieldDeflection,4,combat unique doesnt_affect_modules prefix_flagship_only,,6,shipmastery.mastery.impl.combat.ShieldDeflection
 PhaseCloakResidue,4,combat unique doesnt_affect_modules,,3,shipmastery.mastery.impl.combat.PhaseCloakResidue
 ZeroFluxResidue,3,combat unique doesnt_affect_modules,,5,shipmastery.mastery.impl.combat.ZeroFluxResidue
-BallisticFireRateHullLevel,4,combat unique,,0.125,shipmastery.mastery.impl.combat.BallisticFireRateHullLevel
-BallisticFireRateFluxLevel,4,combat unique,,0.1,shipmastery.mastery.impl.combat.BallisticFireRateFluxLevel
-EnergyDamageFluxLevel,4,combat unique,,0.1,shipmastery.mastery.impl.combat.EnergyDamageFluxLevel
-MissileRoFFluxLevel,4,combat unique,,0.1,shipmastery.mastery.impl.combat.MissileRoFFluxLevel
+BallisticFireRateHullLevel,4,combat unique,,0.15,shipmastery.mastery.impl.combat.BallisticFireRateHullLevel
+BallisticFireRateFluxLevel,4,combat unique,,0.12,shipmastery.mastery.impl.combat.BallisticFireRateFluxLevel
+EnergyDamageFluxLevel,4,combat unique,,0.12,shipmastery.mastery.impl.combat.EnergyDamageFluxLevel
+MissileRoFFluxLevel,4,combat unique,,0.12,shipmastery.mastery.impl.combat.MissileRoFFluxLevel
 SpeedHullLevel,4,combat unique doesnt_affect_modules,,0.15,shipmastery.mastery.impl.combat.SpeedHullLevel
-HitAngleDR,3,combat unique negative_strength_allowed,,-0.15,shipmastery.mastery.impl.combat.HitAngleDR
+HitAngleDR,3,combat unique negative_strength_allowed,,-0.2,shipmastery.mastery.impl.combat.HitAngleDR
 TPCUpgrade,4,combat unique prefix_flagship_only,,0.1,shipmastery.mastery.impl.combat.TPCUpgrade
 TPCChaining,4,combat unique prefix_flagship_only,,0.1,shipmastery.mastery.impl.combat.TPCChaining
-TorpedoTracking,4,combat unique,,4,shipmastery.mastery.impl.combat.TorpedoTracking
+TorpedoTracking,4,combat unique,,5,shipmastery.mastery.impl.combat.TorpedoTracking
 ArmorRepair,4,combat unique,,0.03,shipmastery.mastery.impl.combat.ArmorRepair
 HullThresholdDR,4,combat unique,,2.5,shipmastery.mastery.impl.combat.HullThresholdDR
 BackArmorBoost,2,combat unique,,0.2,shipmastery.mastery.impl.unused.BackArmorBoost
-FrontArmorBoost,2,combat unique,,0.2,shipmastery.mastery.impl.combat.FrontArmorBoost
+FrontArmorBoost,2,combat unique,,0.25,shipmastery.mastery.impl.combat.FrontArmorBoost
 ShieldEfficiencyNearbyEnemies,3,combat unique,,0.02,shipmastery.mastery.impl.combat.ShieldEfficiencyNearbyEnemies
-VentingSpeedBoost,3,combat unique,,0.2,shipmastery.mastery.impl.combat.VentingSpeedBoost
+VentingSpeedBoost,3,combat unique,,0.25,shipmastery.mastery.impl.combat.VentingSpeedBoost
 RangeNotMoving,2,combat unique,,0.15,shipmastery.mastery.impl.unused.RangeNotMoving
-SafetyOverridesBoost,2,combat unique,,15,shipmastery.mastery.impl.combat.SafetyOverridesBoost
+SafetyOverridesBoost,2,combat unique,,20,shipmastery.mastery.impl.combat.SafetyOverridesBoost
 BuiltInMissileRegen,3,combat unique,,0.03333,shipmastery.mastery.impl.combat.BuiltInMissileRegen
 TimeFlowNearbyEnemies,4,combat,,0.01,shipmastery.mastery.impl.combat.TimeFlowNearbyEnemies
 # Note: can't just use Stats.CONVERTED_HANGAR_MOD because mastery effects always get applied after all other hullmods, including converted hangar
@@ -81,35 +81,35 @@ ConvertedHangarBays,4,combat triggers_autofit,,0.5,shipmastery.mastery.impl.comb
 ConvertedCargoBayNoPenalty,2,combat unique,,1,shipmastery.mastery.impl.combat.ConvertedCargoBayNoPenalty
 ExtraFighterPerWing,3,combat unique,1,1,shipmastery.mastery.impl.combat.ExtraFighterPerWing
 DamageTakenNearbyEnemies,3,combat unique,,0.02,shipmastery.mastery.impl.combat.DamageTakenNearbyEnemies
-LargeBallisticFragDamage,4,combat unique prefix_flagship_only,,150,shipmastery.mastery.impl.combat.LargeBallisticFragDamage
-PhasedCRDegradation,2,combat unique doesnt_affect_modules,,0.25,shipmastery.mastery.impl.combat.PhasedCRDegradation
-RangeNoNearbyEnemies,2,combat unique,,0.1,shipmastery.mastery.impl.combat.RangeNoNearbyEnemies
-EnergyProjectileRange,3,combat,,60,shipmastery.mastery.impl.combat.EnergyProjectileRange
+LargeBallisticFragDamage,4,combat unique prefix_flagship_only,,200,shipmastery.mastery.impl.combat.LargeBallisticFragDamage
+PhasedCRDegradation,2,combat unique doesnt_affect_modules,,0.3,shipmastery.mastery.impl.combat.PhasedCRDegradation
+RangeNoNearbyEnemies,2,combat unique,,0.15,shipmastery.mastery.impl.combat.RangeNoNearbyEnemies
+EnergyProjectileRange,3,combat,,80,shipmastery.mastery.impl.combat.EnergyProjectileRange
 RandomBeamIntensity,4,combat unique prefix_flagship_only,,0.5,shipmastery.mastery.impl.combat.RandomBeamIntensity
 SystemRegenOnKill,3,combat unique,,15,shipmastery.mastery.impl.combat.SystemRegenOnKill
 MissileRegenOnKill,3,combat unique,,0.2,shipmastery.mastery.impl.combat.MissileRegenOnKill
 SafetyOverridesPPT,2,combat doesnt_affect_modules,,0.5,shipmastery.mastery.impl.combat.SafetyOverridesPPT
 DEMBoost,4,combat unique,,0.01,shipmastery.mastery.impl.combat.DEMBoost
-RegroupReplacement,2,combat unique,,0.25,shipmastery.mastery.impl.combat.RegroupReplacement
+RegroupReplacement,2,combat unique,,0.3,shipmastery.mastery.impl.combat.RegroupReplacement
 ExtraMiningDrones,3,combat unique,,4,shipmastery.mastery.impl.combat.ExtraMiningDrones
-LimitedArmorRegen,3,combat unique,,0.4,shipmastery.mastery.impl.combat.LimitedArmorRegen
-HammerLingeringDamage,3,combat unique,,0.25,shipmastery.mastery.impl.combat.HammerLingeringDamage
-PilumSalamanderBoost,3,combat unique,,150,shipmastery.mastery.impl.combat.PilumSalamanderBoost
+LimitedArmorRegen,3,combat unique,,0.5,shipmastery.mastery.impl.combat.LimitedArmorRegen
+HammerLingeringDamage,3,combat unique,,0.3,shipmastery.mastery.impl.combat.HammerLingeringDamage
+PilumSalamanderBoost,3,combat unique,,200,shipmastery.mastery.impl.combat.PilumSalamanderBoost
 PhasedArmorRepair,4,combat unique,,0.02,shipmastery.mastery.impl.combat.PhasedArmorRepair
 MissileAutoloaderCapacity,3,combat unique,,0.5,shipmastery.mastery.impl.combat.MissileAutoloaderCapacity
 BDeckExtraCharges,4,combat unique,,0.5,shipmastery.mastery.impl.combat.BDeckExtraCharges
 FighterCountDR,3,combat unique doesnt_affect_modules,,0.03,shipmastery.mastery.impl.combat.FighterCountDR
-ShieldEfficiencyHardFlux,3,combat unique,,0.1,shipmastery.mastery.impl.combat.ShieldEfficiencyHardFlux
+ShieldEfficiencyHardFlux,3,combat unique,,0.15,shipmastery.mastery.impl.combat.ShieldEfficiencyHardFlux
 ConvertedHangarNoPenalty,2,combat unique,,1,shipmastery.mastery.impl.combat.ConvertedHangarNoPenalty
 MinimumReplacementRate,4,combat unique,,0.2,shipmastery.mastery.impl.combat.MinimumReplacementRate
-VentSpeedFluxLevel,3,combat unique,,0.2,shipmastery.mastery.impl.combat.VentSpeedFluxLevel
+VentSpeedFluxLevel,3,combat unique,,0.25,shipmastery.mastery.impl.combat.VentSpeedFluxLevel
 MakeshiftShieldBoost,3,combat unique,,1,shipmastery.mastery.impl.combat.MakeshiftShieldBoost
 MinimumCR,4,combat unique,,0.2,shipmastery.mastery.impl.combat.MinimumCR
 NavRelayBoost,3,combat,,1,shipmastery.mastery.impl.combat.NavRelayBoost
 ECMPackageBoost,3,combat,,1,shipmastery.mastery.impl.combat.ECMPackageBoost
 OperationsCenterBoost,3,combat unique prefix_flagship_only,,1,shipmastery.mastery.impl.combat.OperationsCenterBoost
 MaxCRFloor,4,combat unique,,0.4,shipmastery.mastery.impl.combat.MaxCRFloor
-FullHitpointsBoost,3,combat,,0.05,shipmastery.mastery.impl.combat.FullHitpointsBoost
+FullHitpointsBoost,3,combat,,0.06,shipmastery.mastery.impl.combat.FullHitpointsBoost
 WeakerDesignCompromises,4,combat unique,,0.15,shipmastery.mastery.impl.combat.WeakerDesignCompromises
 VambraceBonuses,4,combat doesnt_affect_modules,,0.05,shipmastery.mastery.impl.combat.VambraceBonuses
 StartingRange,2,combat,,1,shipmastery.mastery.impl.combat.StartingRange
@@ -123,35 +123,35 @@ HighFrequencyMotes,4,combat unique doesnt_affect_modules prefix_flagship_only,,1
 EnergyMineConversion,4,combat unique doesnt_affect_modules,,100,shipmastery.mastery.impl.combat.shipsystems.EnergyMineConversion
 RecallDeviceRegeneration,4,combat unique,,0.3,shipmastery.mastery.impl.combat.shipsystems.RecallDeviceRegeneration
 RecallDeviceDestruction,4,combat unique doesnt_affect_modules prefix_flagship_only,,350,shipmastery.mastery.impl.combat.shipsystems.RecallDeviceDestruction
-AAFRangeDamage,4,combat unique,,0.15,shipmastery.mastery.impl.combat.shipsystems.AAFRangeDamage
-ManeuveringJetsBoost,4,combat unique doesnt_affect_modules,,30,shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsBoost
+AAFRangeDamage,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.AAFRangeDamage
+ManeuveringJetsBoost,4,combat unique doesnt_affect_modules,,40,shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsBoost
 ManeuveringJetsDR,4,combat unique,,0.25,shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsDR
 ManeuveringJetsMobility,4,combat unique doesnt_affect_modules,,2.5,shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsMobility
 HEFExplosion,4,combat unique prefix_flagship_only,,0.15,shipmastery.mastery.impl.combat.shipsystems.HEFExplosion
-HEFRangeRoF,4,combat unique,,0.15,shipmastery.mastery.impl.combat.shipsystems.HEFRangeRoF
-HEFMissileBoost,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost
-HEFShieldEfficiency,4,combat unique,,0.15,shipmastery.mastery.impl.combat.shipsystems.HEFShieldEfficiency
-LidarArrayRange,4,combat unique,,0.15,shipmastery.mastery.impl.combat.shipsystems.LidarArrayRange
-LidarArrayFlux,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.LidarArrayFlux
+HEFRangeRoF,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.HEFRangeRoF
+HEFMissileBoost,4,combat unique,,0.25,shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost
+HEFShieldEfficiency,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.HEFShieldEfficiency
+LidarArrayRange,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.LidarArrayRange
+LidarArrayFlux,4,combat unique,,0.25,shipmastery.mastery.impl.combat.shipsystems.LidarArrayFlux
 BurnDriveDR,4,combat unique,,0.3,shipmastery.mastery.impl.combat.shipsystems.BurnDriveDR
 BurnDriveMissileBoost,4,combat unique doesnt_affect_modules,,0.3,shipmastery.mastery.impl.combat.shipsystems.BurnDriveMissileBoost
-BurnDriveImpulse,4,combat unique doesnt_affect_modules,,650,shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse
+BurnDriveImpulse,4,combat unique doesnt_affect_modules,,750,shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse
 BurnDriveCooldown,4,combat unique doesnt_affect_modules,,4,shipmastery.mastery.impl.combat.shipsystems.BurnDriveCooldown
 PlasmaBurnEngineRepair,4,combat unique doesnt_affect_modules,,2,shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEngineRepair
-PlasmaBurnEnergyRoF,4,combat unique doesnt_affect_modules,,0.15,shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEnergyRoF
+PlasmaBurnEnergyRoF,4,combat unique doesnt_affect_modules,,0.2,shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEnergyRoF
 FMRFastReplacement,4,combat unique,,0.4,shipmastery.mastery.impl.combat.shipsystems.FMRFastReplacement
-FMRRegen,4,combat unique,,0.03,shipmastery.mastery.impl.combat.shipsystems.FMRRegen
+FMRRegen,4,combat unique,,0.05,shipmastery.mastery.impl.combat.shipsystems.FMRRegen
 FMRNoFlux,4,combat unique,,0.3,shipmastery.mastery.impl.combat.shipsystems.FMRNoFlux
 OrionDeviceDamage,4,combat unique doesnt_affect_modules,,1200,shipmastery.mastery.impl.combat.shipsystems.OrionDeviceDamage
 NovaBurstDamage,4,combat unique doesnt_affect_modules,,1600,shipmastery.mastery.impl.combat.shipsystems.NovaBurstDamage
 FastSkimmer,4,combat unique doesnt_affect_modules,,1,shipmastery.mastery.impl.combat.shipsystems.FastSkimmer
-SkimmerDR,4,combat unique doesnt_affect_modules,,0.2,shipmastery.mastery.impl.combat.shipsystems.SkimmerDR
+SkimmerDR,4,combat unique doesnt_affect_modules,,0.3,shipmastery.mastery.impl.combat.shipsystems.SkimmerDR
 SkimmerEMP,4,combat unique doesnt_affect_modules,,4,shipmastery.mastery.impl.combat.shipsystems.SkimmerEMP
 DroneStrikeBoost,4,combat unique,,0.3,shipmastery.mastery.impl.combat.shipsystems.DroneStrikeBoost
 DroneStrikeRegen,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.DroneStrikeRegen
 FlareLauncherWhileVenting,4,combat unique,,1,shipmastery.mastery.impl.combat.shipsystems.FlareLauncherWhileVenting
 PlasmaJetsGrazeChance,4,combat unique doesnt_affect_modules,,0.25,shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsGrazeChance
-PlasmaJetsDissipation,4,combat unique doesnt_affect_modules,,0.25,shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsDissipation
+PlasmaJetsDissipation,4,combat unique doesnt_affect_modules,,0.3,shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsDissipation
 MissileAutoforgeExtraCharge,4,combat unique,,1,shipmastery.mastery.impl.combat.shipsystems.MissileAutoforgeExtraCharge
 TargetingFeedBoost,4,combat unique,,0.2,shipmastery.mastery.impl.combat.shipsystems.TargetingFeedBoost
 DamageChargesDamperField,4,combat unique,,0.4,shipmastery.mastery.impl.combat.shipsystems.DamageChargesDamperField
@@ -170,5 +170,5 @@ ReactiveFortressShield,4,combat unique,,0.04,shipmastery.mastery.impl.combat.shi
 EMPEmitterFluxBoost,4,combat unique,,0.01,shipmastery.mastery.impl.combat.shipsystems.EMPEmitterFluxBoost
 EMPEmitterEnergyDamage,4,combat unique,,150,shipmastery.mastery.impl.combat.shipsystems.EMPEmitterEnergyDamage
 EMPEmitterFragDamage,4,combat unique,,300,shipmastery.mastery.impl.combat.shipsystems.EMPEmitterFragDamage
-TemporalShellCRDegradation,4,combat unique doesnt_affect_modules,,0.35,shipmastery.mastery.impl.combat.shipsystems.TemporalShellCRDegradation
+TemporalShellCRDegradation,4,combat unique doesnt_affect_modules,,0.4,shipmastery.mastery.impl.combat.shipsystems.TemporalShellCRDegradation
 CombatBurnRegen,4,combat unique doesnt_affect_modules,,5,shipmastery.mastery.impl.combat.shipsystems.CombatBurnRegen

@@ -58,9 +58,17 @@ public class VariantLookup extends BaseCampaignEventListener {
         if (!variant.hasTag(UID_INDICATOR_TAG)) {
             return generateUID(variant);
         }
-        for (String tag : variant.getTags()) {
+        java.util.Iterator<String> it = variant.getTags().iterator();
+        while (it.hasNext()) {
+            String tag = it.next();
             if (tag.startsWith(UID_TAG)) {
-                return tag;
+                // Literally only applicable to ships with modules that are cloned multiple times
+                VariantInfo existing = variantInfoMap.get(tag);
+                if (existing == null || existing.variant == variant) {
+                    return tag;
+                } else {
+                    it.remove();
+                }
             }
         }
         return generateUID(variant);

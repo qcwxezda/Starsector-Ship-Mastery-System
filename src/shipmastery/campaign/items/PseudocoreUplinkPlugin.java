@@ -16,7 +16,7 @@ import java.awt.Color;
 
 public class PseudocoreUplinkPlugin extends BaseSpecialItemPlugin {
 
-    public static final float PTS_PER_UPLINK = 180f;
+    public static final float PTS_PER_UPLINK = 120f;
     public static final float PTS_PER_UPLINK_MK2 = 480f;
     public static final String IS_UPLINK_TAG = "sms_uplink";
     public static final String IS_MK2_MEM_KEY = "$sms_SelectedUplinkIsMk2";

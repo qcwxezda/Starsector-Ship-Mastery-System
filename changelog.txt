@@ -1,3 +1,15 @@
+2.1.2
+---------
+- SP discount for building in hullmods now applies after the 3 million credit cap.
+- Fixed a potential bug related to ships with multiple cloned, identical modules.
+- Maximum mastery enhance in normal mode 100% -> 50%, survival unchanged.
+    - Enhances now have diminishing returns, starting with 10% per level and ending at 2.5% per level.
+- Many balance changes (mostly buffs) to counteract diminishing effect of enhances.
+- Curator's Consortium fleets now have 75% mastery enhance bonus, down from 100%.
+- Reduced bonus XP granted by enhancing masteries.
+- Increased XP required for earlier enhances, reduced XP required for later enhances.
+- Pseudocore Uplink max points 180 -> 120.
+
 2.1.1
 ---------
 - Updated makeshift shield generator mastery to no longer reference removed speed penalty.
