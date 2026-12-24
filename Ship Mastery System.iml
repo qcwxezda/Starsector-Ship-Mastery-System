@@ -19,5 +19,6 @@
     <orderEntry type="library" name="MagicLib" level="project" />
     <orderEntry type="library" name="SecondInCommand" level="project" />
     <orderEntry type="library" name="PatchLib" level="project" />
+    <orderEntry type="library" name="obf_extraction" level="project" />
   </component>
 </module>

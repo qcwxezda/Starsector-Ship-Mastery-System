@@ -11,7 +11,7 @@ import shipmastery.data.campaign.listeners.CoreTabListener;
 import shipmastery.data.campaign.listeners.CoreTabListenerHandler;
 import shipmastery.data.campaign.listeners.PlayerFleetSyncListener;
 import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 
 import java.util.HashMap;
 import java.util.List;
@@ -46,7 +46,7 @@ public interface PseudocorePlugin extends AICoreOfficerPlugin {
         };
     }
 
-    class Handler implements PlayerFleetSyncListener, CoreTabListener, HasEffectsOnGameLoad {
+    class Handler implements PlayerFleetSyncListener, CoreTabListener, OnGameLoadEffect {
         private final CoreTabListenerHandler coreTabListenerHandler;
 
         public Handler(CoreTabListenerHandler coreTabListenerHandler) {

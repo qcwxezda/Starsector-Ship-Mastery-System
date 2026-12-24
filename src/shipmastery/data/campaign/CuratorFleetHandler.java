@@ -9,12 +9,12 @@ import com.fs.starfarer.api.campaign.listeners.ShipRecoveryListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import shipmastery.util.CampaignUtils;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CuratorFleetHandler implements FleetInflationListener, ShipRecoveryListener, HasEffectsOnGameLoad {
+public class CuratorFleetHandler implements FleetInflationListener, ShipRecoveryListener, OnGameLoadEffect {
     @Override
     public void onGameLoad() {
         Global.getSector().getListenerManager().addListener(this, true);

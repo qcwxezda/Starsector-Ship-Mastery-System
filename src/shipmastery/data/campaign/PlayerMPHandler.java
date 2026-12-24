@@ -1,6 +1,5 @@
 package shipmastery.data.campaign;
 
-import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.BaseCampaignEventListener;
 import com.fs.starfarer.api.campaign.BattleAPI;
@@ -9,27 +8,23 @@ import com.fs.starfarer.api.campaign.EngagementResultForFleetAPI;
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogPlugin;
-import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.impl.campaign.FleetEncounterContext;
-import com.fs.starfarer.api.plugins.LevelupPlugin;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
-import org.apache.log4j.Logger;
 import org.magiclib.achievements.MagicAchievementManager;
+import shipmastery.Settings;
 import shipmastery.ShipMastery;
+import shipmastery.data.campaign.listeners.PlayerGainedMPListener;
+import shipmastery.data.campaign.listeners.PlayerGainedXPListener;
+import shipmastery.data.campaign.listeners.PlayerStatsListenerHandler;
 import shipmastery.integrations.achievements.LotsOfMP;
 import shipmastery.integrations.achievements.UnlockAchievementAction;
-import shipmastery.plugin.HasEffectsOnGameLoad;
-import shipmastery.data.campaign.listeners.PlayerGainedMPListenerHandler;
-import shipmastery.Settings;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.MasteryUtils;
 import shipmastery.util.MathUtils;
-import shipmastery.util.ReflectionUtils;
 import shipmastery.util.Utils;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -40,18 +35,15 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class PlayerMPHandler extends BaseCampaignEventListener implements EveryFrameScript, HasEffectsOnGameLoad {
+public class PlayerMPHandler extends BaseCampaignEventListener implements OnGameLoadEffect, PlayerGainedXPListener {
 
     /** Minimum XP required for a single action to be eligible to give MP to civilian ships. */
     public static final float MIN_XP_CIV = 550f;
     public static final float MAX_DEPLOYMENT_TIME_TO_SCALE_MP = 240f;
     public static final float FULL_DEPLOYMENT_TIME_MULT = 0.2f;
-    private long prevXP;
-    private long prevBonusXP;
-    private int prevSP;
+    private static boolean insideBattle;
     /** Fleet member -> how long they were deployed for in the last battle. */
     private final Map<FleetMemberAPI, Float> deployedTimeInLastBattle = new HashMap<>();
-    private long computedLastBattleXPGain = 0;
     private final Random random = new Random(90706904117206L);
     public static final String DIFFICULTY_PROGRESSION_KEY = "$sms_DifficultyProgression";
     // Attached to player person
@@ -65,9 +57,10 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
     @Override
     public void onGameLoad() {
         Global.getSector().addTransientListener(this);
-        Global.getSector().addTransientScript(this);
-        prevXP = Global.getSector().getPlayerPerson().getStats().getXP();
-        PlayerGainedMPListenerHandler.registerListener(new MasterySharingHandler());
+        insideBattle = false;
+        deployedTimeInLastBattle.clear();
+        PlayerStatsListenerHandler.registerListener(PlayerGainedXPListener.class, this);
+        PlayerStatsListenerHandler.registerListener(PlayerGainedMPListener.class, new MasterySharingHandler());
     }
 
     @Override
@@ -91,51 +84,20 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
     }
 
     @Override
-    public boolean isDone() {
-        return false;
-    }
-
-    @Override
-    public boolean runWhilePaused() {
-        return true;
-    }
-
-    @Override
-    public void advance(float amount) {
-        MutableCharacterStatsAPI playerStats = Global.getSector().getPlayerStats();
-        long curXP = playerStats.getXP();
-        int curSP = playerStats.getStoryPoints();
-        long curBonusXP = playerStats.getBonusXp();
-        long xpGained = getXpGained(curXP, curBonusXP, curSP, playerStats);
-
-        // Battle XP handled in reportPlayerEngagement
-        if (xpGained > MIN_XP_CIV) {
-            gainMPFromOther(xpGained);
+    public void reportPlayerXPGain(float amount) {
+        long xp = (long) amount;
+        if (xp <= 0L) return;
+        if (insideBattle) {
+            if (deployedTimeInLastBattle.isEmpty()) {
+                gainMPFromAutoPursuit(xp);
+            } else {
+                gainMPFromBattle(xp, deployedTimeInLastBattle);
+            }
+            return;
         }
-        prevXP = curXP;
-        prevBonusXP = curBonusXP;
-        prevSP = curSP;
-    }
-
-    private long getXpGained(long curXP, long curBonusXP, int curSP, MutableCharacterStatsAPI playerStats) {
-        long xpGained;
-        // Known issue: if gained an exact multiple of 4,000,000 XP at max level, won't gain any MP.
-        if (curXP == prevXP) return 0;
-        LevelupPlugin plugin = Global.getSettings().getLevelupPlugin();
-        int maxLevel = plugin.getMaxLevel();
-        // Known issue: if >= storyPointsPerLevel SP gain is bundled with the XP gain,
-        // will treat as if player gained enough XP to loop the max level that many times
-        if (playerStats.getLevel() >= maxLevel) {
-            xpGained = curXP - prevXP
-                    + (plugin.getXPForLevel(maxLevel + 1) - plugin.getXPForLevel(maxLevel))
-                    * ((curXP > prevXP ? 0 : 1) + (curSP - prevSP - (curXP > prevXP ? 0 : 1)) / plugin.getStoryPointsPerLevel());
+        if (xp > MIN_XP_CIV) {
+            gainMPFromOther(xp);
         }
-        else {
-            xpGained = curXP - prevXP;
-        }
-        // Don't count bonus XP
-        xpGained -= Math.max(0L, prevBonusXP - curBonusXP);
-        return xpGained;
     }
 
     private WeightedRandomPicker<ShipHullSpecAPI> makePicker(
@@ -181,23 +143,26 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
     }
 
     public void gainMPFromBattle(long xpGained, Map<FleetMemberAPI, Float> deployedTime) {
-        WeightedRandomPicker<ShipHullSpecAPI> picker =
-                makePicker(deployedTime);
-        gainMP(xpGained, picker, false, false);
+        gainMPFromXP(xpGained, deployedTime, false, false);
     }
 
     public void gainMPFromAutoPursuit(long xpGained) {
-        List<FleetMemberAPI> members = Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy();
-        WeightedRandomPicker<ShipHullSpecAPI> picker =
-                makePicker(members, false, true);
-        gainMP(0.5f*xpGained, picker, false, true);
+        gainMPFromXP(xpGained, null, false, true);
     }
 
     public void gainMPFromOther(long xpGained) {
-        List<FleetMemberAPI> members = Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy();
-        WeightedRandomPicker<ShipHullSpecAPI> picker =
-                makePicker(members, true, false);
-        gainMP(xpGained, picker, true, false);
+        gainMPFromXP(xpGained, null, true, false);
+    }
+
+    private void gainMPFromXP(long xpGained, Map<FleetMemberAPI, Float> deployedTime, boolean isCivilian, boolean isPursuit) {
+        WeightedRandomPicker<ShipHullSpecAPI> picker;
+        if (deployedTime != null) {
+            picker = makePicker(deployedTime);
+        } else {
+            List<FleetMemberAPI> members = Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy();
+            picker = makePicker(members, isCivilian, !isCivilian);
+        }
+        gainMP(isPursuit ? 0.5f * xpGained : xpGained, picker, isCivilian, isPursuit);
     }
 
     private void gainMP(float xp, WeightedRandomPicker<ShipHullSpecAPI> picker, boolean isCivilian, boolean isPursuit) {
@@ -283,33 +248,13 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
     public void reportBattleFinished(CampaignFleetAPI primaryWinner, BattleAPI battle) {
         if (battle == null || !battle.isPlayerInvolved()) return;
 
-        Long xpGained;
-        try {
-            var context = Global.getSector().getCampaignUI().getCurrentInteractionDialog().getPlugin().getContext();
-            xpGained = (Long) ReflectionUtils.fleetEncounterContextXPGained.invoke(context);
-        } catch (Throwable e) {
-            Logger.getLogger(PlayerMPHandler.class).warn("Unable to get XP gained from fleet encounter context; falling back to custom computation");
-            xpGained = computedLastBattleXPGain;
-        }
-
-        if (xpGained == null) {
-            xpGained = computedLastBattleXPGain;
-        }
-
-        if (xpGained > 0) {
-            if (deployedTimeInLastBattle.isEmpty()) {
-                gainMPFromAutoPursuit(xpGained);
-            } else {
-                gainMPFromBattle(xpGained, deployedTimeInLastBattle);
-            }
-        }
+        insideBattle = false;
         deployedTimeInLastBattle.clear();
-        computedLastBattleXPGain = 0;
-        updateXPValues();
     }
 
     @Override
     public void reportPlayerEngagement(EngagementResultAPI result) {
+        insideBattle = true;
         EngagementResultForFleetAPI playerResult = result.getLoserResult().isPlayer() ? result.getLoserResult() : result.getWinnerResult();
         EngagementResultForFleetAPI enemyResult = result.getLoserResult().isPlayer() ? result.getWinnerResult() : result.getLoserResult();
         if (enemyResult.getDestroyed().isEmpty() && enemyResult.getDisabled().isEmpty()) return;
@@ -317,15 +262,7 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
         InteractionDialogAPI dialog = Global.getSector().getCampaignUI().getCurrentInteractionDialog();
         if (dialog != null) {
             InteractionDialogPlugin plugin = dialog.getPlugin();
-            if (plugin != null && plugin.getContext() instanceof FleetEncounterContextPlugin context) {
-                float xpGained = 0f;
-                var destroyed = new ArrayList<>(enemyResult.getDestroyed());
-                destroyed.addAll(enemyResult.getDisabled());
-                xpGained += (float) destroyed.stream().mapToDouble(fm -> 250f * fm.getFleetPointCost() * (1f + fm.getCaptain().getStats().getLevel() / 5f)).sum();
-
-                float difficulty = (context instanceof FleetEncounterContext fContext) ? fContext.getDifficulty() : 1f;
-                xpGained *= 2f * Math.max(1f, difficulty) * context.computePlayerContribFraction();
-                computedLastBattleXPGain += (long) xpGained;
+            if (plugin != null && plugin.getContext() instanceof FleetEncounterContextPlugin) {
                 // pursuit, no deployed data
                 if (playerResult.getAllEverDeployedCopy() == null) {
                     return;
@@ -347,17 +284,6 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
                                         ? Math.min(v, MAX_DEPLOYMENT_TIME_TO_SCALE_MP)
                                         : Math.min(v + v2, MAX_DEPLOYMENT_TIME_TO_SCALE_MP)));
             }
-            updateXPValues();
         }
-    }
-
-    private void updateXPValues() {
-        MutableCharacterStatsAPI playerStats = Global.getSector().getPlayerStats();
-        long curXP = playerStats.getXP();
-        int curSP = playerStats.getStoryPoints();
-        long curBonusXP = playerStats.getBonusXp();
-        prevXP = curXP;
-        prevSP = curSP;
-        prevBonusXP = curBonusXP;
     }
 }

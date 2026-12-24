@@ -8,7 +8,7 @@ import com.fs.starfarer.api.util.Misc;
 import shipmastery.data.campaign.items.PseudocoreUplinkPlugin;
 import shipmastery.data.campaign.listeners.PlayerFleetSyncListener;
 import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.CampaignUtils;
 
 import java.util.HashMap;
@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import shipmastery.util.Utils;
 
-public class PseudocoreUplinkHullmod extends BaseHullMod implements PlayerFleetSyncListener, HasEffectsOnGameLoad {
+public class PseudocoreUplinkHullmod extends BaseHullMod implements PlayerFleetSyncListener, OnGameLoadEffect {
 
     public static final String USED_UPLINK_MEM_KEY = "$sms_AssignedFromUplink";
     public static PseudocoreUplinkPlugin.PseudocoreUplinkData penaltyData =

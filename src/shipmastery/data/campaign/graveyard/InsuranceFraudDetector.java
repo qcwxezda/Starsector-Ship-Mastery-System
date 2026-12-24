@@ -24,7 +24,7 @@ import exerelin.campaign.intel.InsuranceIntelV2;
 import exerelin.utilities.StringHelper;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.util.MathUtils;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.Set;
 import shipmastery.util.Utils;
 
-public class InsuranceFraudDetector extends BaseCampaignEventListener implements HasEffectsOnGameLoad {
+public class InsuranceFraudDetector extends BaseCampaignEventListener implements OnGameLoadEffect {
 
     public static final float MIN_FRAUD_AMOUNT = 100000f;
     /**

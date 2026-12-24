@@ -7,7 +7,7 @@ import org.json.JSONException;
 import shipmastery.aicoreinterface.AICoreInterfacePlugin;
 import shipmastery.data.campaign.DeferredActionPlugin;
 import shipmastery.data.campaign.PlayerMPHandler;
-import shipmastery.data.campaign.listeners.PlayerGainedMPListenerHandler;
+import shipmastery.data.campaign.listeners.PlayerStatsListenerHandler;
 import shipmastery.integrations.achievements.LevelUp;
 import shipmastery.integrations.achievements.MasteredMany;
 import shipmastery.integrations.achievements.MaxLevel;
@@ -131,7 +131,7 @@ public abstract class ShipMastery {
             }
         }
 
-        amount = PlayerGainedMPListenerHandler.modifyPlayerMPGain(spec, amount, source);
+        amount = PlayerStatsListenerHandler.modifyPlayerMPGain(spec, amount, source);
 
         if (countsForDifficultyProgression) {
             PlayerMPHandler.addTotalCombatMP(amount);
@@ -148,7 +148,7 @@ public abstract class ShipMastery {
             }
         }
 
-        PlayerGainedMPListenerHandler.reportPlayerMPGain(spec, amount, source);
+        PlayerStatsListenerHandler.reportPlayerMPGain(spec, amount, source);
     }
 
     public static void spendPlayerMasteryPoints(ShipHullSpecAPI spec, float amount) {

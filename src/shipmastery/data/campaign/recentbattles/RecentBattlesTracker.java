@@ -23,7 +23,7 @@ import shipmastery.data.campaign.FleetHandler;
 import shipmastery.data.campaign.PlayerMPHandler;
 import shipmastery.data.combat.CombatListenerManager;
 import shipmastery.Settings;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.SizeLimitedMap;
 
 import java.util.ArrayList;
@@ -32,7 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class RecentBattlesTracker extends BaseCampaignEventListener implements FleetInflationListener, HasEffectsOnGameLoad {
+public class RecentBattlesTracker extends BaseCampaignEventListener implements FleetInflationListener, OnGameLoadEffect {
 
     private final Map<FleetMemberAPI, ShipVariantAPI> originalVariantMap = new HashMap<>();
     private final Map<FleetMemberAPI, PersonAPI> captainMap = new HashMap<>();

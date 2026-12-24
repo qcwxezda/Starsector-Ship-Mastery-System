@@ -4,11 +4,11 @@ import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignUIAPI;
 import com.fs.state.AppDriver;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.ClassRefs;
 import shipmastery.util.ReflectionBridge;
 
-public class Initializer implements EveryFrameScript, HasEffectsOnGameLoad {
+public class Initializer implements EveryFrameScript, OnGameLoadEffect {
     boolean isFirstFrame = true;
 
     @Override

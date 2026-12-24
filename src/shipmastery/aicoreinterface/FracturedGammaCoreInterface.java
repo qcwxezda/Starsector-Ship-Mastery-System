@@ -9,7 +9,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.data.campaign.DeferredActionPlugin;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
@@ -20,7 +20,7 @@ public class FracturedGammaCoreInterface implements AICoreInterfacePlugin {
     public static final float REPAIR_AMT = 0.5f;
     public static final String TAG_ID = "sms_fractured_gamma_core" + AICoreInterfacePlugin.INTEGRATED_SUFFIX;
 
-    public static class IntegrationScript extends BaseCampaignEventListener implements EveryFrameScript, HasEffectsOnGameLoad {
+    public static class IntegrationScript extends BaseCampaignEventListener implements EveryFrameScript, OnGameLoadEffect {
         private final IntervalUtil checkerInterval = new IntervalUtil(1f, 1.5f);
 
         public IntegrationScript() {

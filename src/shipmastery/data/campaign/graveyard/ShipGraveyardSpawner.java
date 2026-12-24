@@ -25,7 +25,7 @@ import com.fs.starfarer.api.util.Pair;
 import com.fs.starfarer.loading.specs.HullVariantSpec;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.Settings;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.MathUtils;
 
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.Map;
 
-public class ShipGraveyardSpawner extends BaseCampaignEventListener implements ShipRecoveryListener, EveryFrameScript, HasEffectsOnGameLoad {
+public class ShipGraveyardSpawner extends BaseCampaignEventListener implements ShipRecoveryListener, EveryFrameScript, OnGameLoadEffect {
 
     protected final Set<FleetMemberAPI> recoveredShips = new HashSet<>();
     protected boolean weaponsRecovered = false;

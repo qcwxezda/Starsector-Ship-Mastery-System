@@ -24,7 +24,7 @@ import org.lwjgl.opengl.GL14;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.ShipMastery;
 import shipmastery.data.campaign.listeners.CoreTabListener;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.Settings;
 import shipmastery.util.deferred.Action;
 import shipmastery.aicoreinterface.AICoreInterfacePlugin;
@@ -38,7 +38,7 @@ import java.util.List;
 
 import shipmastery.util.Utils;
 
-public class FleetPanelHandler implements EveryFrameScript, CoreTabListener, HasEffectsOnGameLoad {
+public class FleetPanelHandler implements EveryFrameScript, CoreTabListener, OnGameLoadEffect {
 
     private boolean insideFleetPanel = false;
 

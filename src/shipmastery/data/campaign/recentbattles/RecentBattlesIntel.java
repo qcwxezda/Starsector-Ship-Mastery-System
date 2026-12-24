@@ -149,7 +149,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             Color color) {
         tooltip.addShipList(numPerRow, (members.size() + numPerRow - 1) / numPerRow, size, color, members, 10f);
         try {
-            FleetMemberTooltipCreator.modifyShipButtons(tooltip, tooltip.getPrev(), (OnShipButtonClicked) (fm, args) -> {
+            FleetMemberTooltipCreator.modifyShipButtons(tooltip, tooltip.getPrev(), (fm, args) -> {
                 RecentBattlesIntel.saveScrollbarLocation(intel, tooltip);
                 intel.selectFleetMember(fm);
                 intelUI.updateUIForItem(intel);
@@ -387,7 +387,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
                 RecentBattlesReplay.replayBattle(
                         RecentBattlesTracker.cloneContextAlwaysAttack(
                                 bccStub, Global.getSector().getPlayerFleet(), battle.getNonPlayerCombined()),
-                        (Action) this::repairFleets);
+                        this::repairFleets);
                 battle.finish(null, false);
             }
             catch (Throwable e) {
@@ -415,7 +415,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             try {
                 RecentBattlesReplay.replayBattle(
                         newContext,
-                        (Action) () -> {
+                        () -> {
                             repairFleets();
                             tempFleet.getFleetData().clear();
                         });

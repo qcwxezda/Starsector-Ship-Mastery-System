@@ -7,13 +7,13 @@ import com.fs.starfarer.api.campaign.listeners.CoreUITabListener;
 import com.fs.starfarer.api.ui.UIPanelAPI;
 import shipmastery.data.campaign.CoreInteractionListenerExt;
 import shipmastery.data.campaign.DeferredActionPlugin;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.util.ReflectionUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CoreTabListenerHandler implements CoreUITabListener, HasEffectsOnGameLoad {
+public class CoreTabListenerHandler implements CoreUITabListener, OnGameLoadEffect {
     private final List<CoreTabListener> listeners = new ArrayList<>();
 
     @Override

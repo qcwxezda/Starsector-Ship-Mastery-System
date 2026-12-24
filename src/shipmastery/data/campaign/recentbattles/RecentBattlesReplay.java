@@ -160,7 +160,7 @@ public abstract class RecentBattlesReplay {
         Global.getSector().setPaused(true);
         Object screenPanel = ReflectionUtils.getField(campaignState, "screenPanel");
         Object newDialog = ReflectionBridge.newInstance(
-                encounterDialogConstructor, new Object[] {null, battlePlugin, screenPanel, campaignState});
+                encounterDialogConstructor, null, battlePlugin, screenPanel, campaignState);
         if (coreUIInEncounterDialogField != null) {
             ReflectionBridge.setFieldValue(
                     coreUIInEncounterDialogField, newDialog, ReflectionUtils.getCoreUI());

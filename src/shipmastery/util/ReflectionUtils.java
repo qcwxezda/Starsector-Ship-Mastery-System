@@ -72,7 +72,7 @@ public abstract class ReflectionUtils {
     }
 
     @SuppressWarnings("unused")
-    public static MethodHandle getUIPanelGetParent() throws IllegalAccessException, NoSuchMethodException {
+    public static MethodHandle getUIPanelGetParent() {
         if (uiPanelGetParent != null) { return uiPanelGetParent; }
         var temp = Global.getSettings().createCustom(0f, 0f, null);
         return ReflectionBridge.unreflect(
@@ -80,7 +80,7 @@ public abstract class ReflectionUtils {
     }
 
     @SuppressWarnings("unused")
-    public static MethodHandle getUIPanelChildrenNonCopy() throws NoSuchMethodException, IllegalAccessException {
+    public static MethodHandle getUIPanelChildrenNonCopy() {
         if (uiPanelGetChildrenNonCopy != null) { return uiPanelGetChildrenNonCopy; }
         var temp = Global.getSettings().createCustom(0f, 0f, null);
         return ReflectionBridge.unreflect(
@@ -104,7 +104,7 @@ public abstract class ReflectionUtils {
         return getFieldWithClass(o.getClass(), o, fieldName);
     }
 
-    public static Object getFieldNoCatch(Object o, String fieldName) throws NoSuchFieldException, IllegalAccessException {
+    public static Object getFieldNoCatch(Object o, String fieldName) {
         return getFieldWithClassNoCatch(o.getClass(), o, fieldName);
     }
 
@@ -117,7 +117,7 @@ public abstract class ReflectionUtils {
         }
     }
 
-    public static Object getFieldWithClassNoCatch(Class<?> cls, Object o, String fieldName) throws NoSuchFieldException, IllegalAccessException {
+    public static Object getFieldWithClassNoCatch(Class<?> cls, Object o, String fieldName) {
         if (o == null) return null;
         return ReflectionBridge.getField(cls, o, fieldName);
     }
@@ -142,7 +142,7 @@ public abstract class ReflectionUtils {
         else {
             core = (CoreUIAPI) ReflectionUtils.invokeMethod(dialog, "getCoreUI");
         }
-        return core == null ? null : (UIPanelAPI) core;
+        return core;
     }
 
     public static Object invokeMethod(Object o, String methodName, Object... args) {
@@ -171,7 +171,7 @@ public abstract class ReflectionUtils {
         return invokeMethodNoCatchExt(o, methodName, false, args);
     }
 
-    public static Object invokeMethodNoCatchExt(Object o, String methodName, boolean isDeclaredAndHidden, Object... args) throws IllegalAccessException, NoSuchMethodException {
+    public static Object invokeMethodNoCatchExt(Object o, String methodName, boolean isDeclaredAndHidden, Object... args) {
         if (o == null) return null;
         if (args == null) args = new Object[0];
         Class<?>[] argClasses = new Class<?>[args.length];
@@ -189,7 +189,7 @@ public abstract class ReflectionUtils {
         return invokeMethodNoCatchExtWithClasses(o, methodName, isDeclaredAndHidden, argClasses, args);
     }
 
-    public static Object invokeMethodNoCatchExtWithClasses(Object o, String methodName, boolean isDeclaredAndHidden, Class<?>[] classes, Object[] args) throws IllegalAccessException, NoSuchMethodException {
+    public static Object invokeMethodNoCatchExtWithClasses(Object o, String methodName, boolean isDeclaredAndHidden, Class<?>[] classes, Object[] args) {
         if (o == null) return null;
         if (isDeclaredAndHidden) {
             return ReflectionBridge.invoke(o, methodName, classes, args);

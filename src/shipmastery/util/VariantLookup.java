@@ -7,12 +7,12 @@ import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class VariantLookup extends BaseCampaignEventListener implements HasEffectsOnGameLoad {
+public class VariantLookup extends BaseCampaignEventListener implements OnGameLoadEffect {
     private final Map<String, VariantInfo> variantInfoMap = new HashMap<>();
     public static final String UID_TAG = "shipmastery_uid_";
     public static final String UID_INDICATOR_TAG = "shipmastery_has_uid";

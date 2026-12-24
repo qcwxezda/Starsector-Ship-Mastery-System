@@ -27,7 +27,7 @@ import shipmastery.Settings;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.mastery.MasteryTags;
 import shipmastery.data.campaign.plugin.SModAutofitCampaignPlugin;
-import shipmastery.plugin.HasEffectsOnGameLoad;
+import shipmastery.plugin.OnGameLoadEffect;
 import shipmastery.ui.triggers.ActionListener;
 import shipmastery.ui.triggers.MasteryButtonPressed;
 import shipmastery.util.ReflectionBridge;
@@ -45,7 +45,7 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
 
-public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListener, RefitScreenListener, HasEffectsOnGameLoad {
+public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListener, RefitScreenListener, OnGameLoadEffect {
     boolean insideRefitPanel = false;
     static final String MASTERY_BUTTON_TAG = "sms_mastery_button_tag";
     static final Logger logger = Logger.getLogger(RefitHandler.class);

@@ -41,7 +41,7 @@ import shipmastery.data.campaign.graveyard.ShipGraveyardSpawner;
 import shipmastery.data.campaign.items.PseudocorePlugin;
 import shipmastery.data.campaign.listeners.CoreTabListenerHandler;
 import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
-import shipmastery.data.campaign.listeners.PlayerGainedMPListenerHandler;
+import shipmastery.data.campaign.listeners.PlayerStatsListenerHandler;
 import shipmastery.data.campaign.recentbattles.RecentBattlesIntel;
 import shipmastery.data.campaign.recentbattles.RecentBattlesTracker;
 import shipmastery.data.combat.CombatListenerManager;
@@ -255,7 +255,7 @@ public class ModPlugin extends BaseModPlugin {
         // Most of these are needed to avoid campaign engine objects from leaking
         CombatListenerManager.clearLastBattleCreationContext();
         new EngineUtils.ClearCacheOnCombatEnd().onCombatEnd();
-        PlayerGainedMPListenerHandler.clearListeners();
+        PlayerStatsListenerHandler.clearListeners();
         FleetSyncListenerHandler.clearListeners();
     }
 
@@ -266,7 +266,7 @@ public class ModPlugin extends BaseModPlugin {
         ShipMastery.loadMasteryTable();
 
         ListenerManagerAPI listeners = Global.getSector().getListenerManager();
-        Set<HasEffectsOnGameLoad> subscribers = new HashSet<>();
+        Set<OnGameLoadEffect> subscribers = new HashSet<>();
         subscribers.add(new Initializer());
 
         if (Global.getSettings().getModManager().isModEnabled("nexerelin") &&
@@ -303,7 +303,7 @@ public class ModPlugin extends BaseModPlugin {
         subscribers.add(new BasePseudocorePlugin.Handler(coreTabListenerHandler));
         subscribers.add(new PseudocoreUplinkHullmod());
 
-        for (HasEffectsOnGameLoad subscriber : subscribers) {
+        for (OnGameLoadEffect subscriber : subscribers) {
             subscriber.onGameLoad();
         }
 
