@@ -1,7 +1,6 @@
 package shipmastery.plugin;
 
 import com.fs.starfarer.api.BaseModPlugin;
-import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.PluginPick;
 import com.fs.starfarer.api.campaign.AICoreOfficerPlugin;
@@ -27,10 +26,12 @@ import com.fs.starfarer.api.impl.codex.CodexDataV2;
 import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
+import shipmastery.data.campaign.plugin.SModAutofitCampaignPluginSP;
 import shipmastery.integrations.achievements.MasteredMany;
 import shipmastery.data.campaign.items.BasePseudocorePlugin;
-import shipmastery.data.campaign.listeners.CoreTabListener;
 import shipmastery.data.campaign.CuratorFleetHandler;
+import shipmastery.data.campaign.FleetPanelHandler;
+import shipmastery.data.campaign.Initializer;
 import shipmastery.data.campaign.FleetHandler;
 import shipmastery.data.campaign.PlayerFleetHandler;
 import shipmastery.data.campaign.PlayerMPHandler;
@@ -38,6 +39,7 @@ import shipmastery.data.campaign.RefitHandler;
 import shipmastery.data.campaign.graveyard.InsuranceFraudDetector;
 import shipmastery.data.campaign.graveyard.ShipGraveyardSpawner;
 import shipmastery.data.campaign.items.PseudocorePlugin;
+import shipmastery.data.campaign.listeners.CoreTabListenerHandler;
 import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
 import shipmastery.data.campaign.listeners.PlayerGainedMPListenerHandler;
 import shipmastery.data.campaign.recentbattles.RecentBattlesIntel;
@@ -53,11 +55,6 @@ import shipmastery.util.EngineUtils;
 import shipmastery.util.Utils;
 import shipmastery.util.VariantLookup;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
-import java.net.URL;
-import java.net.URLClassLoader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -71,12 +68,6 @@ public class ModPlugin extends BaseModPlugin {
     private static String lastSaveId = null;
     public static final String RANDOM_MODE_KEY = "$sms_IsRandomMode";
     public static final String GENERATION_SEED_KEY = "$sms_MasteryGenerationSeed";
-    public static final ReflectionEnabledClassLoader classLoader;
-
-    static {
-        URL url = ModPlugin.class.getProtectionDomain().getCodeSource().getLocation();
-        classLoader = new ReflectionEnabledClassLoader(url, ModPlugin.class.getClassLoader());
-    }
 
     @Override
     public void onApplicationLoad() throws Exception {
@@ -86,12 +77,7 @@ public class ModPlugin extends BaseModPlugin {
         ShipMastery.loadMasteries();
         ShipMastery.loadStats();
         ShipMastery.loadAICoreInterfaces();
-        if (Global.getSettings().getModManager().isModEnabled("lunalib")) {
-            LunaLibSettingsListener.init();
-        }
-        else {
-            Settings.loadSettingsFromJson();
-        }
+        LunaLibSettingsListener.init();
 
         // Load these particular portrait sprites manually as we do not want these to be
         // random officers
@@ -280,121 +266,99 @@ public class ModPlugin extends BaseModPlugin {
         ShipMastery.loadMasteryTable();
 
         ListenerManagerAPI listeners = Global.getSector().getListenerManager();
-        try {
-            EveryFrameScript initializer = (EveryFrameScript) Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.Initializer"));
-            Global.getSector().addTransientScript(initializer);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to add initializer", e);
-        }
+        Set<HasEffectsOnGameLoad> subscribers = new HashSet<>();
+        subscribers.add(new Initializer());
 
         if (Global.getSettings().getModManager().isModEnabled("nexerelin") &&
                 !listeners.hasListenerOfClass(InsuranceFraudDetector.class)) {
-            listeners.addListener(new InsuranceFraudDetector(), false);
+            subscribers.add(new InsuranceFraudDetector());
         }
 
-        Object coreTabListenerHandler;
-        MethodHandle registerCoreTabListener;
-        try {
-            coreTabListenerHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.listeners.CoreTabListenerHandler"));
-            // Can't do normal casting cause different classloaders
-            MethodHandles.Lookup lookup = MethodHandles.lookup();
-            registerCoreTabListener = lookup.findVirtual(coreTabListenerHandler.getClass(), "registerListener", MethodType.methodType(void.class, CoreTabListener.class));
-        } catch (NoSuchMethodException | IllegalAccessException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        CoreTabListenerHandler coreTabListenerHandler = new CoreTabListenerHandler();
 
         if (!Settings.DISABLE_MAIN_FEATURES) {
-            Global.getSettings().getHullModSpec("sms_engineering_override").setHiddenEverywhere(false);
-            // Time to generate masteries is roughly 1 second per 10,000 ship hull specs
-            // (Tradeoff between saving the masteries in file and generating them on the fly from seed)
-            String id = Global.getSector().getPlayerPerson().getId();
-            try {
-                if (!id.equals(lastSaveId)) {
-                    lastSaveId = id;
-                    boolean randomMode = (boolean) Global.getSector().getPersistentData().get(RANDOM_MODE_KEY);
-                    ShipMastery.initMasteries(randomMode);
-                    ShipMastery.activatePlayerMasteries();
-                } else {
-                    ShipMastery.clearRerolledMasteries();
-                }
-            }
-            catch (Exception e) {
-                throw new RuntimeException(e);
-            }
+            initializeMainFeatures();
 
-            Object refitHandler;
-            try {
-                refitHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.RefitHandler"));
-                listeners.addListener(refitHandler, true);
-            } catch (Exception e) {
-                throw new RuntimeException("Failed to add refit tab modifier", e);
-            }
-
-            Object fleetPanelHandler;
-            try {
-                fleetPanelHandler = Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.data.campaign.FleetPanelHandler"));
-                Global.getSector().addTransientScript((EveryFrameScript) fleetPanelHandler);
-            } catch (Exception e) {
-                throw new RuntimeException("Failed to add fleet panel modifier", e);
-            }
-
-            try {
-                registerCoreTabListener.invoke(coreTabListenerHandler, refitHandler);
-                registerCoreTabListener.invoke(coreTabListenerHandler, fleetPanelHandler);
-                listeners.addListener(coreTabListenerHandler, true);
-            } catch (Throwable e) {
-                throw new RuntimeException("Failed to add core UI listener modifier", e);
-            }
-
+            RefitHandler refitHandler = new RefitHandler();
+            FleetPanelHandler fleetPanelHandler = new FleetPanelHandler();
+            coreTabListenerHandler.registerListener(refitHandler);
+            coreTabListenerHandler.registerListener(fleetPanelHandler);
+            subscribers.add(refitHandler);
+            subscribers.add(fleetPanelHandler);
+            subscribers.add(coreTabListenerHandler);
             // May need to be permanent if NPC fleets can stay inflated through game loads
             // But this doesn't seem to be the case
-            new VariantLookup();
-            new PlayerMPHandler();
-            new FleetHandler();
-            new PlayerFleetHandler();
-
-            MasteredMany.refreshPlayerMasteredCount();
-
-            // reportCoreTabOpened triggers after the variant is cloned for the to-be-selected ship in the refit screen
-            // for some reason, which is too late as the UID tags aren't in the clones,
-            // so we need to add the mastery handler when the game loads as well
-            PlayerFleetHandler.addMasteryHandlerToPlayerFleet();
-            Global.getSector().getPlayerFleet().forceSync();
+            subscribers.add(new VariantLookup());
+            subscribers.add(new PlayerMPHandler());
+            subscribers.add(new FleetHandler());
+            subscribers.add(new PlayerFleetHandler());
         } else {
-            Global.getSettings().getHullModSpec("sms_engineering_override").setHiddenEverywhere(true);
-            try {
-                CampaignPlugin autofitPlugin = (CampaignPlugin) Utils.instantiateClassNoParams(classLoader.loadClass("shipmastery.plugin.SModAutofitCampaignPluginSP"));
-                Global.getSector().registerPlugin(autofitPlugin);
-            } catch (Exception e) {
-                throw new RuntimeException("Failed to add refit autofit plugin", e);
-            }
+            disableMainFeatures();
         }
 
-        listeners.addListener(new CuratorFleetHandler(), true);
+        subscribers.add(new CuratorFleetHandler());
+        subscribers.add(new ShipGraveyardSpawner());
+        subscribers.add(new RecentBattlesTracker());
+        subscribers.add(new FracturedGammaCoreInterface.IntegrationScript());
+        subscribers.add(new BasePseudocorePlugin.Handler(coreTabListenerHandler));
+        subscribers.add(new PseudocoreUplinkHullmod());
 
-        new ShipGraveyardSpawner();
-        new RecentBattlesTracker();
-
-        registerCommodityTooltipPlugin(listeners);
-        registerAICorePlugins();
-        new FracturedGammaCoreInterface.IntegrationScript();
-        var pseudocorePluginHandler = new BasePseudocorePlugin.Handler();
-        FleetSyncListenerHandler.registerListener(pseudocorePluginHandler);
-        try {
-            registerCoreTabListener.invoke(coreTabListenerHandler, pseudocorePluginHandler);
-        } catch (Throwable e) {
-            throw new RuntimeException(e);
+        for (HasEffectsOnGameLoad subscriber : subscribers) {
+            subscriber.onGameLoad();
         }
-        FleetSyncListenerHandler.registerListener(new PseudocoreUplinkHullmod());
+
 
         if (!Settings.ENABLE_RECENT_BATTLES) {
-            IntelManagerAPI intelManager = Global.getSector().getIntelManager();
-            for (IntelInfoPlugin intel : new ArrayList<>(intelManager.getIntel(RecentBattlesIntel.class))) {
-                intelManager.removeIntel(intel);
+            clearRecentBattlesHistory();
+        }
+        registerCommodityTooltipPlugin(listeners);
+        registerAICorePlugins();
+        registerCuratorFleetPlugins();
+    }
+
+    private void clearRecentBattlesHistory() {
+        IntelManagerAPI intelManager = Global.getSector().getIntelManager();
+        for (IntelInfoPlugin intel : new ArrayList<>(intelManager.getIntel(RecentBattlesIntel.class))) {
+            intelManager.removeIntel(intel);
+        }
+    }
+
+    private void disableMainFeatures() {
+        Global.getSettings().getHullModSpec("sms_engineering_override").setHiddenEverywhere(true);
+        try {
+            CampaignPlugin autofitPlugin = Utils.instantiateClassNoParams(SModAutofitCampaignPluginSP.class);
+            Global.getSector().registerPlugin(autofitPlugin);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to add refit autofit plugin", e);
+        }
+    }
+
+    private void initializeMainFeatures() {
+        Global.getSettings().getHullModSpec("sms_engineering_override").setHiddenEverywhere(false);
+        // Time to generate masteries is roughly 1 second per 10,000 ship hull specs
+        // (Tradeoff between saving the masteries in file and generating them on the fly from seed)
+        String id = Global.getSector().getPlayerPerson().getId();
+        try {
+            if (!id.equals(lastSaveId)) {
+                lastSaveId = id;
+                boolean randomMode = (boolean) Global.getSector().getPersistentData().get(RANDOM_MODE_KEY);
+                ShipMastery.initMasteries(randomMode);
+                ShipMastery.activatePlayerMasteries();
+            } else {
+                ShipMastery.clearRerolledMasteries();
             }
         }
+        catch (Exception e) {
+            throw new RuntimeException(e);
+        }
 
-        registerCuratorFleetPlugins();
+        MasteredMany.refreshPlayerMasteredCount();
+
+        // reportCoreTabOpened triggers after the variant is cloned for the to-be-selected ship in the refit screen
+        // for some reason, which is too late as the UID tags aren't in the clones,
+        // so we need to add the mastery handler when the game loads as well
+        PlayerFleetHandler.addMasteryHandlerToPlayerFleet();
+        Global.getSector().getPlayerFleet().forceSync();
     }
 
     private static void registerCuratorFleetPlugins() {
@@ -442,51 +406,4 @@ public class ModPlugin extends BaseModPlugin {
         return null;
     }
 
-    private static final String[] reflectionWhitelist = new String[] {
-            "shipmastery.data.campaign.RefitHandler",
-            "shipmastery.data.campaign.listeners.CoreTabListenerHandler",
-            "shipmastery.data.campaign.FleetPanelHandler",
-            "shipmastery.data.campaign.Initializer",
-            "shipmastery.data.campaign.AutofitPluginSModOption",
-            "shipmastery.data.campaign.graveyard.ClaimsHistoryGetter",
-            "shipmastery.data.campaign.recentbattles.RecentBattlesReplay",
-            "shipmastery.data.campaign.recentbattles.TooltipCreator",
-            "shipmastery.plugin.SModAutofitCampaignPlugin",
-            "shipmastery.util.FleetMemberTooltipCreator",
-            "shipmastery.util.ReflectionUtils",
-            "shipmastery.util.ClassRefs",
-            "shipmastery.ui",
-    };
-
-    public static class ReflectionEnabledClassLoader extends URLClassLoader {
-
-        public ReflectionEnabledClassLoader(URL url, ClassLoader parent) {
-            super(new URL[]{url}, parent);
-        }
-
-        @Override
-        public Class<?> loadClass(String name) throws ClassNotFoundException {
-            if (name.startsWith("java.lang.reflect")) {
-                return ClassLoader.getSystemClassLoader().loadClass(name);
-            }
-            return super.loadClass(name);
-        }
-
-        @Override
-        public Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-            Class<?> c = findLoadedClass(name);
-            if (c != null) {
-                return c;
-            }
-            // Be the defining classloader for all classes in the reflection whitelist
-            // For classes defined by this loader, classes in java.lang.reflect will be loaded directly
-            // by the system classloader, without the intermediate delegations.
-            for (String str : reflectionWhitelist) {
-                if (name.startsWith(str)) {
-                    return findClass(name);
-                }
-            }
-            return super.loadClass(name, resolve);
-        }
-    }
 }

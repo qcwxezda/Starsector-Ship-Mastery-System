@@ -21,16 +21,12 @@ import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Pair;
 import org.apache.log4j.Logger;
 import shipmastery.util.deferred.Action;
-import shipmastery.plugin.ModPlugin;
 import shipmastery.util.FleetMemberTooltipCreator;
 import shipmastery.util.OnShipButtonClicked;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.Utils;
 
 import java.awt.Color;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -43,20 +39,6 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
     public static final String SOLO_REPLAY_BUTTON_ID = "sms_SoloReplay";
     public static final String SAVE_BUTTON_ID = "sms_SaveBattle";
     public static final Logger logger = Logger.getLogger(RecentBattlesIntel.class);
-    // Use MethodHandles to essentially cast across classloaders; TooltipCreator is loaded with the reflection-enabled
-    // classloader, so normal casting won't work
-    private static final MethodHandles.Lookup lookup = MethodHandles.lookup();
-    public static MethodHandle saveScrollbarLocationHandle;
-    private static MethodHandle replayBattle;
-    private static MethodHandle findInteractionDialogClassIfNeeded;
-
-    static {
-        try {
-            createMethodHandles();
-        } catch (NoSuchMethodException | IllegalAccessException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     /** Contains all information about the context, except both playerFleet and otherFleet should be null */
     private final BattleCreationContext bccStub;
@@ -156,16 +138,6 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
         }
     }
 
-    private static void createMethodHandles() throws NoSuchMethodException, IllegalAccessException, ClassNotFoundException {
-        saveScrollbarLocationHandle = lookup.findStatic(
-                RecentBattlesIntel.class,
-                "saveScrollbarLocation",
-                MethodType.methodType(void.class, RecentBattlesIntel.class, TooltipMakerAPI.class));
-        Class<?> replayClass =
-                ModPlugin.classLoader.loadClass("shipmastery.data.campaign.recentbattles.RecentBattlesReplay");
-        replayBattle = lookup.findStatic(replayClass, "replayBattle", MethodType.methodType(void.class, BattleCreationContext.class, Action.class));
-        findInteractionDialogClassIfNeeded = lookup.findStatic(replayClass, "findInteractionDialogClassIfNeeded", MethodType.methodType(void.class, IntelUIAPI.class));
-    }
 
     private void addShipsList(
             RecentBattlesIntel intel,
@@ -177,7 +149,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             Color color) {
         tooltip.addShipList(numPerRow, (members.size() + numPerRow - 1) / numPerRow, size, color, members, 10f);
         try {
-            FleetMemberTooltipCreator.modifyShipButtons.invoke(tooltip, tooltip.getPrev(), (OnShipButtonClicked) (fm, args) -> {
+            FleetMemberTooltipCreator.modifyShipButtons(tooltip, tooltip.getPrev(), (OnShipButtonClicked) (fm, args) -> {
                 RecentBattlesIntel.saveScrollbarLocation(intel, tooltip);
                 intel.selectFleetMember(fm);
                 intelUI.updateUIForItem(intel);
@@ -246,7 +218,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
     @Override
     public void createLargeDescription(CustomPanelAPI panel, float width, float height) {
         try {
-            findInteractionDialogClassIfNeeded.invoke(panel.getIntelUI());
+            RecentBattlesReplay.findInteractionDialogClassIfNeeded(panel.getIntelUI());
         } catch (Throwable e) {
             logger.error("Failed to find interaction dialog class", e);
         }
@@ -412,7 +384,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
                 }
                 // Fleet is not alive (location is null), so battle will see it as empty
                 battle.genCombinedDoNotRemoveEmpty();
-                replayBattle.invoke(
+                RecentBattlesReplay.replayBattle(
                         RecentBattlesTracker.cloneContextAlwaysAttack(
                                 bccStub, Global.getSector().getPlayerFleet(), battle.getNonPlayerCombined()),
                         (Action) this::repairFleets);
@@ -441,7 +413,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             newContext.fightToTheLast = true;
             newContext.enemyDeployAll = true;
             try {
-                replayBattle.invoke(
+                RecentBattlesReplay.replayBattle(
                         newContext,
                         (Action) () -> {
                             repairFleets();
@@ -457,7 +429,7 @@ public class RecentBattlesIntel extends BaseIntelPlugin {
             setImportant(!isImportant());
             try {
                 if (membersListTooltip != null) {
-                    saveScrollbarLocationHandle.invoke(this, membersListTooltip);
+                    saveScrollbarLocation(this, membersListTooltip);
                 }
             }
             catch (Throwable e) {

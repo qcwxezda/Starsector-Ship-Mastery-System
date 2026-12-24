@@ -30,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
 import shipmastery.ShipMastery;
 import shipmastery.integrations.backgrounds.BackgroundUtils;
 import shipmastery.integrations.backgrounds.Enlightened;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.Settings;
 import shipmastery.data.hullmods.MasteryHullmod;
 import shipmastery.mastery.MasteryEffect;
@@ -50,7 +51,7 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.TreeMap;
 
-public class FleetHandler extends BaseCampaignEventListener implements FleetInflationListener, CoreAutoresolveListener, EveryFrameScript {
+public class FleetHandler extends BaseCampaignEventListener implements FleetInflationListener, CoreAutoresolveListener, EveryFrameScript, HasEffectsOnGameLoad {
 
     /** Commander id -> hull spec id -> levels. Don't use commander's memory as that gets put into the save file */
     public static final int MAX_CACHED_COMMANDERS = 100;
@@ -69,6 +70,10 @@ public class FleetHandler extends BaseCampaignEventListener implements FleetInfl
 
     public FleetHandler() {
         super(false);
+    }
+
+    @Override
+    public void onGameLoad() {
         Global.getSector().addTransientScript(this);
         Global.getSector().addTransientListener(this);
         Global.getSector().getListenerManager().addListener(this, true);

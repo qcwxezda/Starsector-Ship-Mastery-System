@@ -44,33 +44,6 @@ public class Settings {
     public static Boolean ADD_SMOD_AUTOFIT_OPTION;
     public static Float CR_PENALTY_PER_EXCESS_OP_PERCENT;
 
-
-    public static void loadSettingsFromJson() throws JSONException, IOException {
-        JSONObject json = Global.getSettings().loadJSON("shipmastery_settings.json", "shipmasterysystem");
-        DOUBLE_CLICK_INTERVAL = (float) json.getDouble("doubleClickInterval");
-        NPC_MASTERY_LEVEL_MODIFIER = json.getInt("npcMasteryLevelModifier");
-        NPC_MASTERY_LEVEL_MODIFIER_CAP = json.getInt("npcMasteryLevelModifierCap");
-
-        NPC_PROGRESSION_ENABLED = json.getBoolean("progressionEnabled");
-        NPC_TOTAL_PROGRESSION_MP = json.getInt("npcTotalProgressionMP");
-
-        SHOW_MP_AND_LEVEL_IN_REFIT = json.getBoolean("showMpAndLevelInRefit");
-        ENABLE_PLAYER_SHIP_GRAVEYARDS = json.getBoolean("enablePlayerShipGraveyards");
-        ENABLE_RANDOM_MODE = json.getBoolean("enableRandomMode");
-        ENABLE_RECENT_BATTLES = json.getBoolean("enableRecentBattles");
-        RECENT_BATTLES_PRECISE_MODE = json.getBoolean("recentBattlesPreciseMode");
-        ADD_SMOD_AUTOFIT_OPTION = json.getBoolean("addSModAutofitOption");
-        DISABLE_MAIN_FEATURES = json.getBoolean("disableMainFeatures");
-        COMBAT_MP_GAIN_MULTIPLIER = Math.max(0f, (float) json.getDouble("combatMPGainMultiplier"));
-        CIVILIAN_MP_GAIN_MULTIPLIER = Math.max(0f, (float) json.getDouble("civilianMPGainMultiplier"));
-        BUILD_IN_CREDITS_COST_MULTIPLIER = Math.max(0f, (float) json.getDouble("buildInCreditsCostMultiplier"));
-        RANDOM_GENERATION_SEED = json.getString("randomMasterySeed");
-        ENABLE_COPY_SEED_BUTTON = json.getBoolean("enableCopySeedButton");
-        DISPLAY_LOCKED_MASTERIES = json.getBoolean("displayLockedMasteries");
-
-        CR_PENALTY_PER_EXCESS_OP_PERCENT = Math.max(0f, (float) json.getDouble("crPenaltyPerExcessOPPercent"));
-    }
-
     /** These settings only apply to one ship hull spec at a time
      *  and must be changed when needed via e.g. {@link MasteryEffect#onBeginRefit}. */
     public abstract static class TransientSettings {

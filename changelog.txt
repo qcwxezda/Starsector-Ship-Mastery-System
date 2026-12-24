@@ -4,7 +4,9 @@
 *** NOT SAVE COMPATIBLE WITH PREVIOUS VERSIONS ***
 
 - Refactored data/strings.json into src/util/resources/string.properties for my own sanity (to enable editor inlining, etc.)
-- General code refactoring.
+- General code refactoring. Refactored reflection stuff to delegate to a single class that handles converting to method handles, no more classloader nonsense.
+- Lunalib is now a hard requirement, shipmastery_settings.json has been removed.
+
 
 
 2.1.2

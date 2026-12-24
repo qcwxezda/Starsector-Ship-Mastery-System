@@ -19,7 +19,6 @@ import com.fs.starfarer.ui.impl.StandardTooltipV2Expandable;
 import org.apache.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.input.Keyboard;
-import shipmastery.plugin.ModPlugin;
 import shipmastery.ui.triggers.ActionListener;
 import shipmastery.ui.triggers.DialogDismissedListener;
 
@@ -27,35 +26,27 @@ import java.awt.Color;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public abstract class ReflectionUtils {
 
     private final static MethodHandles.Lookup lookup = MethodHandles.lookup();
     public static MethodHandle fleetEncounterContextXPGained;
-    // MethodHandles for classes that must be loaded by the script classloader, e.g. due to being loaded from rules.csv
     public static MethodHandle uiPanelGetParent;
     public static MethodHandle uiPanelGetChildrenNonCopy;
     public static MethodHandle createSkillTooltip;
-    private static final Class<?> thisClassWithReflectionClassloader;
     public static final Logger logger = Logger.getLogger(ReflectionUtils.class);
 
     static {
         try {
-            thisClassWithReflectionClassloader = ModPlugin.classLoader.loadClass("shipmastery.util.ReflectionUtils");
-
-            // Have to make sure the init method is called from the class with the reflection-enabled classloader
-            uiPanelGetParent = (MethodHandle) lookup.findStatic(thisClassWithReflectionClassloader, "getUIPanelGetParent", MethodType.methodType(MethodHandle.class)).invoke();
-            uiPanelGetChildrenNonCopy = (MethodHandle) lookup.findStatic(thisClassWithReflectionClassloader, "getUIPanelChildrenNonCopy", MethodType.methodType(MethodHandle.class)).invoke();
-            createSkillTooltip = (MethodHandle) lookup.findStatic(thisClassWithReflectionClassloader, "getCreateSkillTooltip", MethodType.methodType(MethodHandle.class)).invoke();
-            fleetEncounterContextXPGained = lookup.findStatic(thisClassWithReflectionClassloader, "getFleetEncounterContextXPGained", MethodType.methodType(Long.class, FleetEncounterContext.class));
-
+            uiPanelGetParent = getUIPanelGetParent();
+            uiPanelGetChildrenNonCopy = getUIPanelChildrenNonCopy();
+            createSkillTooltip = getCreateSkillTooltip();
+            fleetEncounterContextXPGained = lookup.findStatic(
+                    ReflectionUtils.class,
+                    "getFleetEncounterContextXPGained",
+                    MethodType.methodType(Long.class, FleetEncounterContext.class));
         } catch (Throwable e) {
             throw new RuntimeException(e);
         }
@@ -71,11 +62,10 @@ public abstract class ReflectionUtils {
     @SuppressWarnings("unused")
     public static MethodHandle getCreateSkillTooltip() throws IllegalAccessException {
         if (createSkillTooltip != null) { return createSkillTooltip; }
-        for (Method method : StandardTooltipV2Expandable.class.getMethods()) {
-            if ("createSkillTooltip".equals(method.getName())) {
-                if (method.getParameterCount() == 8) {
-                    return lookup.unreflect(method);
-                }
+        for (Object method : ReflectionBridge.getMethods(StandardTooltipV2Expandable.class)) {
+            if ("createSkillTooltip".equals(ReflectionBridge.getMethodName(method))
+                    && ReflectionBridge.getParameterCount(method) == 8) {
+                return ReflectionBridge.unreflect(method);
             }
         }
         return null;
@@ -85,14 +75,16 @@ public abstract class ReflectionUtils {
     public static MethodHandle getUIPanelGetParent() throws IllegalAccessException, NoSuchMethodException {
         if (uiPanelGetParent != null) { return uiPanelGetParent; }
         var temp = Global.getSettings().createCustom(0f, 0f, null);
-        return lookup.unreflect(temp.getClass().getMethod("getParent"));
+        return ReflectionBridge.unreflect(
+                ReflectionBridge.getPublicMethod(temp.getClass(), "getParent"));
     }
 
     @SuppressWarnings("unused")
     public static MethodHandle getUIPanelChildrenNonCopy() throws NoSuchMethodException, IllegalAccessException {
         if (uiPanelGetChildrenNonCopy != null) { return uiPanelGetChildrenNonCopy; }
         var temp = Global.getSettings().createCustom(0f, 0f, null);
-        return lookup.unreflect(temp.getClass().getMethod("getChildrenNonCopy"));
+        return ReflectionBridge.unreflect(
+                ReflectionBridge.getPublicMethod(temp.getClass(), "getChildrenNonCopy"));
     }
 
     public static Pair<ButtonAPI, CustomPanelAPI> makeButton(String text, CustomUIPanelPlugin plugin, ActionListener handler, Color base, Color bg, Alignment align, CutStyle style, float width, float height, int hotkey) {
@@ -127,18 +119,13 @@ public abstract class ReflectionUtils {
 
     public static Object getFieldWithClassNoCatch(Class<?> cls, Object o, String fieldName) throws NoSuchFieldException, IllegalAccessException {
         if (o == null) return null;
-        Field field = cls.getDeclaredField(fieldName);
-        field.setAccessible(true);
-
-        return field.get(o);
+        return ReflectionBridge.getField(cls, o, fieldName);
     }
 
     public static void setField(Object o, String fieldName, Object value) {
         if (o == null) return;
         try {
-            Field field = o.getClass().getDeclaredField(fieldName);
-            field.setAccessible(true);
-            field.set(o, value);
+            ReflectionBridge.setField(o, fieldName, value);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -180,12 +167,13 @@ public abstract class ReflectionUtils {
         }
     }
 
-    public static Object invokeMethodNoCatch(Object o, String methodName, Object... args) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+    public static Object invokeMethodNoCatch(Object o, String methodName, Object... args) throws NoSuchMethodException, IllegalAccessException {
         return invokeMethodNoCatchExt(o, methodName, false, args);
     }
 
-    public static Object invokeMethodNoCatchExt(Object o, String methodName, boolean isDeclaredAndHidden, Object... args) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
+    public static Object invokeMethodNoCatchExt(Object o, String methodName, boolean isDeclaredAndHidden, Object... args) throws IllegalAccessException, NoSuchMethodException {
         if (o == null) return null;
+        if (args == null) args = new Object[0];
         Class<?>[] argClasses = new Class<?>[args.length];
         for (int i = 0; i < args.length; i++) {
             argClasses[i] = args[i].getClass();
@@ -201,12 +189,12 @@ public abstract class ReflectionUtils {
         return invokeMethodNoCatchExtWithClasses(o, methodName, isDeclaredAndHidden, argClasses, args);
     }
 
-    public static Object invokeMethodNoCatchExtWithClasses(Object o, String methodName, boolean isDeclaredAndHidden, Class<?>[] classes, Object[] args) throws InvocationTargetException, IllegalAccessException, NoSuchMethodException {
-        Method method = isDeclaredAndHidden ? o.getClass().getDeclaredMethod(methodName, classes) : o.getClass().getMethod(methodName, classes);
+    public static Object invokeMethodNoCatchExtWithClasses(Object o, String methodName, boolean isDeclaredAndHidden, Class<?>[] classes, Object[] args) throws IllegalAccessException, NoSuchMethodException {
+        if (o == null) return null;
         if (isDeclaredAndHidden) {
-            method.setAccessible(true);
+            return ReflectionBridge.invoke(o, methodName, classes, args);
         }
-        return method.invoke(o, args);
+        return ReflectionBridge.invokePublic(o, methodName, classes, args);
     }
 
     public static void setButtonListener(ButtonAPI button, ActionListener listener) {
@@ -226,15 +214,15 @@ public abstract class ReflectionUtils {
             float height,
             @Nullable DialogDismissedListener listener) {
         try {
-            Constructor<?> cons = ClassRefs.confirmDialogClass
-                    .getConstructor(
+            Object confirmDialog = ReflectionBridge.newInstance(
+                    ClassRefs.confirmDialogClass,
+                    new Class<?>[] {
                             float.class,
                             float.class,
                             ClassRefs.uiPanelClass,
                             ClassRefs.dialogDismissedInterface,
                             String.class,
-                            String[].class);
-            Object confirmDialog = cons.newInstance(
+                            String[].class},
                     width,
                     height,
                     getField(Global.getSector().getCampaignUI(), "screenPanel"),
@@ -242,8 +230,8 @@ public abstract class ReflectionUtils {
                     text,
                     cancelText == null ? new String[]{confirmText} : new String[] {confirmText, cancelText}
             );
-            Method show = confirmDialog.getClass().getMethod("show", float.class, float.class);
-            show.invoke(confirmDialog, 0.25f, 0.25f);
+            ReflectionBridge.invokePublic(
+                    confirmDialog, "show", new Class<?>[] {float.class, float.class}, 0.25f, 0.25f);
             LabelAPI label = (LabelAPI) invokeMethod(confirmDialog, "getLabel");
             ButtonAPI confirmButton = (ButtonAPI) invokeMethod(confirmDialog, "getButton", 0);
             // ButtonAPI cancelButton = (ButtonAPI) invokeMethod(confirmDialog, "getButton", 1);
@@ -287,10 +275,13 @@ public abstract class ReflectionUtils {
         }
     }
 
-    private static List<Method> getRendererButtonMethods(Class<?> rendererClass) {
-        List<Method> methods = new ArrayList<>();
-        for (Method method : rendererClass.getMethods()) {
-            if (method.getParameterCount() == 1 && void.class.equals(method.getReturnType()) && Color.class.equals(method.getParameterTypes()[0])) {
+    private static List<Object> getRendererButtonMethods(Class<?> rendererClass) {
+        List<Object> methods = new ArrayList<>();
+        for (Object method : ReflectionBridge.getMethods(rendererClass)) {
+            Class<?>[] parameterTypes = ReflectionBridge.getParameterTypes(method);
+            if (parameterTypes.length == 1
+                    && void.class.equals(ReflectionBridge.getReturnType(method))
+                    && Color.class.equals(parameterTypes[0])) {
                 methods.add(method);
             }
         }
@@ -306,25 +297,29 @@ public abstract class ReflectionUtils {
             var setColorMethods = getRendererButtonMethods(renderer.getClass());
             // Both methods are indistinguishable, except for the fact that only one modifies a field
             // that has a getter.
-            Arrays.stream(renderer.getClass().getMethods())
-                    .filter(method -> method.getParameterCount() == 0 && Color.class.equals(method.getReturnType()))
-                    .findFirst()
-                    .ifPresent(getMethod -> {
-                        setColorMethods.forEach(setMethod -> {
-                            try {
-                                setMethod.invoke(renderer, Color.WHITE);
-                                Color color = (Color) getMethod.invoke(renderer);
-                                if (Color.WHITE.equals(color)) {
-                                    setButtonTextName = setMethod.getName();
-                                    setMethod.invoke(renderer, Color.BLACK);
-                                } else {
-                                    setButtonColorName = setMethod.getName();
-                                }
-                            } catch (Exception e) {
-                                logger.error("Error when finding button color and text color setters", e);
-                            }
-                        });
-                    });
+            Object getMethod = null;
+            for (Object method : ReflectionBridge.getMethods(renderer.getClass())) {
+                if (ReflectionBridge.getParameterCount(method) == 0
+                        && Color.class.equals(ReflectionBridge.getReturnType(method))) {
+                    getMethod = method;
+                    break;
+                }
+            }
+            if (getMethod == null) return;
+            for (Object setMethod : setColorMethods) {
+                try {
+                    ReflectionBridge.invokeMember(setMethod, renderer, Color.WHITE);
+                    Color color = (Color) ReflectionBridge.invokeMember(getMethod, renderer);
+                    if (Color.WHITE.equals(color)) {
+                        setButtonTextName = ReflectionBridge.getMethodName(setMethod);
+                        ReflectionBridge.invokeMember(setMethod, renderer, Color.BLACK);
+                    } else {
+                        setButtonColorName = ReflectionBridge.getMethodName(setMethod);
+                    }
+                } catch (Exception e) {
+                    logger.error("Error when finding button color and text color setters", e);
+                }
+            }
         } catch (Exception e) {
             logger.error("Failed to find button color and text color setters", e);
         }

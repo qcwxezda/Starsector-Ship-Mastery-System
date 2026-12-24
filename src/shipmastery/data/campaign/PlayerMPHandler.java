@@ -21,6 +21,7 @@ import org.magiclib.achievements.MagicAchievementManager;
 import shipmastery.ShipMastery;
 import shipmastery.integrations.achievements.LotsOfMP;
 import shipmastery.integrations.achievements.UnlockAchievementAction;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.data.campaign.listeners.PlayerGainedMPListenerHandler;
 import shipmastery.Settings;
 import shipmastery.util.MasteryUtils;
@@ -39,7 +40,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class PlayerMPHandler extends BaseCampaignEventListener implements EveryFrameScript {
+public class PlayerMPHandler extends BaseCampaignEventListener implements EveryFrameScript, HasEffectsOnGameLoad {
 
     /** Minimum XP required for a single action to be eligible to give MP to civilian ships. */
     public static final float MIN_XP_CIV = 550f;
@@ -59,6 +60,10 @@ public class PlayerMPHandler extends BaseCampaignEventListener implements EveryF
 
     public PlayerMPHandler() {
         super(false);
+    }
+
+    @Override
+    public void onGameLoad() {
         Global.getSector().addTransientListener(this);
         Global.getSector().addTransientScript(this);
         prevXP = Global.getSector().getPlayerPerson().getStats().getXP();

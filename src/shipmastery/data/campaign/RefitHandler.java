@@ -26,18 +26,17 @@ import shipmastery.data.campaign.listeners.CoreTabListener;
 import shipmastery.Settings;
 import shipmastery.mastery.MasteryEffect;
 import shipmastery.mastery.MasteryTags;
-import shipmastery.plugin.SModAutofitCampaignPlugin;
+import shipmastery.data.campaign.plugin.SModAutofitCampaignPlugin;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.ui.triggers.ActionListener;
 import shipmastery.ui.triggers.MasteryButtonPressed;
+import shipmastery.util.ReflectionBridge;
 import shipmastery.util.MasteryUtils;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.Utils;
 import shipmastery.util.VariantLookup;
 
 import java.lang.ref.WeakReference;
-import java.lang.reflect.Array;
-import java.lang.reflect.Field;
-import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -46,7 +45,7 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
 
-public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListener, RefitScreenListener {
+public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListener, RefitScreenListener, HasEffectsOnGameLoad {
     boolean insideRefitPanel = false;
     static final String MASTERY_BUTTON_TAG = "sms_mastery_button_tag";
     static final Logger logger = Logger.getLogger(RefitHandler.class);
@@ -61,8 +60,10 @@ public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListe
 
     private ShipAPI lastSelectedRealShip;
 
-    public RefitHandler() {
+    @Override
+    public void onGameLoad() {
         Global.getSector().registerPlugin(new SModAutofitCampaignPlugin(this));
+        Global.getSector().getListenerManager().addListener(this, true);
     }
 
     /** (Currently selected module, last selected ship with a fleet member attached)
@@ -107,13 +108,14 @@ public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListe
             if (designDisplay == null) return;
 
             if (restoreButtonFieldName == null) {
-                for (Field field : designDisplay.getClass().getDeclaredFields()) {
-                    if (ButtonAPI.class.isAssignableFrom(field.getType())) {
-                        ButtonAPI button = (ButtonAPI) ReflectionUtils.getFieldNoCatch(designDisplay, field.getName());
+                for (Object field : ReflectionBridge.getDeclaredFields(designDisplay.getClass())) {
+                    String fieldName = ReflectionBridge.getFieldName(field);
+                    if (ButtonAPI.class.isAssignableFrom(ReflectionBridge.getFieldType(field))) {
+                        ButtonAPI button = (ButtonAPI) ReflectionUtils.getFieldNoCatch(designDisplay, fieldName);
                         var shortcut = ReflectionUtils.invokeMethodNoCatch(button, "getShortcut");
                         if (!(shortcut instanceof Enum<?> e)) continue;
                         if ("REFIT_RESTORE".equals(e.name())) {
-                            restoreButtonFieldName = field.getName();
+                            restoreButtonFieldName = fieldName;
                             break;
                         }
                     }
@@ -121,8 +123,8 @@ public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListe
             }
             if (restoreButtonFieldName != null) {
                 var restoreButton = ReflectionUtils.getFieldNoCatch(designDisplay, restoreButtonFieldName);
-                var array = Array.newInstance(restoreButton.getClass(), 1);
-                Array.set(array, 0, restoreButton);
+                Object array = ReflectionBridge.newArray(restoreButton.getClass(), 1);
+                ReflectionBridge.setArrayElement(array, 0, restoreButton);
                 ReflectionUtils.invokeMethodNoCatch(designDisplay, "disable", array);
             }
         } catch (Exception e) {
@@ -225,7 +227,7 @@ public class RefitHandler implements CoreTabListener, CharacterStatsRefreshListe
                 if (child instanceof ButtonAPI button && child != permButton && !MASTERY_BUTTON_TAG.equals(
                         button.getCustomData())) {
                     final Object origListener = ReflectionUtils.getButtonListener(button);
-                    if (!Proxy.isProxyClass(origListener.getClass())) {
+                    if (origListener != null && !ReflectionBridge.isProxyClass(origListener.getClass())) {
                         ReflectionUtils.setButtonListener(button, new ActionListener() {
                             @Override
                             public void trigger(Object... args) {

@@ -18,6 +18,7 @@ import com.fs.starfarer.api.impl.SharedUnlockData;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.integrations.backgrounds.BackgroundUtils;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.data.campaign.items.PseudocorePlugin;
 import shipmastery.util.VariantLookup;
 
@@ -26,9 +27,10 @@ import java.util.List;
 import java.util.Set;
 
 public class PlayerFleetHandler implements ColonyInteractionListener, ShipRecoveryListener, CoreUITabListener,
-                                           EconomyTickListener, CargoScreenListener {
+                                           EconomyTickListener, CargoScreenListener, HasEffectsOnGameLoad {
 
-    public PlayerFleetHandler() {
+    @Override
+    public void onGameLoad() {
         Global.getSector().getListenerManager().addListener(this, true);
     }
 

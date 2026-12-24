@@ -8,10 +8,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import shipmastery.mastery.MasteryDescription;
+import shipmastery.util.ReflectionBridge;
 import shipmastery.util.Utils;
 
 import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
 
 public class FlareRegen extends ShipSystemEffect {
     @Override
@@ -42,7 +42,6 @@ public class FlareRegen extends ShipSystemEffect {
     static class FlareRegenScript implements AdvanceableListener {
         final ShipAPI ship;
         final float chargesPerSecond;
-        final MethodHandles.Lookup lookup = MethodHandles.lookup();
         MethodHandle getAmmoTracker;
         AmmoTrackerAPI ammoTracker;
         final IntervalUtil setRegenInterval = new IntervalUtil(1f, 1f);
@@ -51,7 +50,8 @@ public class FlareRegen extends ShipSystemEffect {
             this.ship = ship;
             this.chargesPerSecond = chargesPerSecond;
             try {
-                getAmmoTracker = lookup.unreflect(ship.getSystem().getClass().getMethod("getAmmoTracker"));
+                getAmmoTracker = ReflectionBridge.unreflect(
+                        ReflectionBridge.getPublicMethod(ship.getSystem().getClass(), "getAmmoTracker"));
                 ammoTracker = (AmmoTrackerAPI) getAmmoTracker.invoke(ship.getSystem());
             }
             catch (Throwable t) {

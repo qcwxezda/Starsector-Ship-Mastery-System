@@ -4,12 +4,18 @@ import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignUIAPI;
 import com.fs.state.AppDriver;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.util.ClassRefs;
+import shipmastery.util.ReflectionBridge;
 
-import java.lang.reflect.Field;
-
-public class Initializer implements EveryFrameScript {
+public class Initializer implements EveryFrameScript, HasEffectsOnGameLoad {
     boolean isFirstFrame = true;
+
+    @Override
+    public void onGameLoad() {
+        Global.getSector().addTransientScript(this);
+    }
+
     @Override
     public boolean isDone() {
         return false;
@@ -30,13 +36,14 @@ public class Initializer implements EveryFrameScript {
             // to call findAllClasses, if it hasn't been initialized already.
             try {
                 CampaignUIAPI campaignUI = Global.getSector().getCampaignUI();
-                Field field = campaignUI.getClass().getDeclaredField("screenPanel");
-                field.setAccessible(true);
-                if (field.get(campaignUI) == null) {
-                    field.set(campaignUI, field.getType().getConstructor(float.class, float.class)
-                                               .newInstance(
-                                                       Global.getSettings().getScreenWidth(),
-                                                       Global.getSettings().getScreenHeight()));
+                Object field = ReflectionBridge.getDeclaredField(campaignUI.getClass(), "screenPanel");
+                if (ReflectionBridge.getFieldValue(field, campaignUI) == null) {
+                    Object screenPanel = ReflectionBridge.newInstance(
+                            ReflectionBridge.getFieldType(field),
+                            new Class<?>[] {float.class, float.class},
+                            Global.getSettings().getScreenWidth(),
+                            Global.getSettings().getScreenHeight());
+                    ReflectionBridge.setFieldValue(field, campaignUI, screenPanel);
                 }
             } catch (Exception e) {
                 e.printStackTrace();

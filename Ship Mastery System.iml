@@ -18,5 +18,6 @@
     <orderEntry type="library" name="starsector-core" level="project" />
     <orderEntry type="library" name="MagicLib" level="project" />
     <orderEntry type="library" name="SecondInCommand" level="project" />
+    <orderEntry type="library" name="PatchLib" level="project" />
   </component>
 </module>

@@ -7,6 +7,8 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.data.campaign.items.PseudocoreUplinkPlugin;
 import shipmastery.data.campaign.listeners.PlayerFleetSyncListener;
+import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.util.CampaignUtils;
 
 import java.util.HashMap;
@@ -15,7 +17,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import shipmastery.util.Utils;
 
-public class PseudocoreUplinkHullmod extends BaseHullMod implements PlayerFleetSyncListener {
+public class PseudocoreUplinkHullmod extends BaseHullMod implements PlayerFleetSyncListener, HasEffectsOnGameLoad {
 
     public static final String USED_UPLINK_MEM_KEY = "$sms_AssignedFromUplink";
     public static PseudocoreUplinkPlugin.PseudocoreUplinkData penaltyData =
@@ -24,6 +26,11 @@ public class PseudocoreUplinkHullmod extends BaseHullMod implements PlayerFleetS
     private static final Map<String, String> prevOfficerData = new HashMap<>();
     private static Map<String, Integer> prevCargoCounts = new HashMap<>();
     private static Map<String, Integer> cargoDiffs = new HashMap<>();
+
+    @Override
+    public void onGameLoad() {
+        FleetSyncListenerHandler.registerListener(this);
+    }
 
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {

@@ -24,6 +24,7 @@ import org.lwjgl.opengl.GL14;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.ShipMastery;
 import shipmastery.data.campaign.listeners.CoreTabListener;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 import shipmastery.Settings;
 import shipmastery.util.deferred.Action;
 import shipmastery.aicoreinterface.AICoreInterfacePlugin;
@@ -37,9 +38,14 @@ import java.util.List;
 
 import shipmastery.util.Utils;
 
-public class FleetPanelHandler implements EveryFrameScript, CoreTabListener {
+public class FleetPanelHandler implements EveryFrameScript, CoreTabListener, HasEffectsOnGameLoad {
 
     private boolean insideFleetPanel = false;
+
+    @Override
+    public void onGameLoad() {
+        Global.getSector().addTransientScript(this);
+    }
 
     @Override
     public boolean isDone() {

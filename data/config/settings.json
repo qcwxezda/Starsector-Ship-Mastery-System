@@ -9,6 +9,9 @@
   "ruleCommandPackages":[
     "shipmastery.data.campaign.rulecmd"
   ],
+  "rules":[
+    "data/campaign/generated_rules.csv"
+  ],
 
   "plugins": {
     "sms_CombatListenerManager": "shipmastery.data.combat.CombatListenerManager",

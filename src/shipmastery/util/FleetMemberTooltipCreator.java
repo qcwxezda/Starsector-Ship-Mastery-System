@@ -5,37 +5,15 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.campaign.fleet.FleetMember;
 import com.fs.starfarer.ui.impl.StandardTooltipV2;
 import org.apache.log4j.Logger;
-import shipmastery.plugin.ModPlugin;
 import shipmastery.ui.triggers.ActionListener;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.List;
 
 
 public class FleetMemberTooltipCreator {
-    public static Method setTooltipMethod;
-    public static Field rendererFleetMemberField;
+    public static Object setTooltipMethod;
+    public static Object rendererFleetMemberField;
     public static final Logger logger = Logger.getLogger(FleetMemberTooltipCreator.class);
-    public static MethodHandle modifyShipButtons;
-    private static final MethodHandles.Lookup lookup = MethodHandles.lookup();
-    static {
-        try {
-            Class<?> tooltipCreatorClass =
-                    ModPlugin.classLoader.loadClass("shipmastery.util.FleetMemberTooltipCreator");
-            modifyShipButtons = lookup.findStatic(
-                    tooltipCreatorClass,
-                    "modifyShipButtons",
-                    MethodType.methodType(void.class, TooltipMakerAPI.class, Object.class, OnShipButtonClicked.class));
-        }
-        catch  (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
 
     @SuppressWarnings("unused")
     public static void modifyShipButtons(
@@ -51,18 +29,16 @@ public class FleetMemberTooltipCreator {
 
                 Object renderer = ReflectionUtils.invokeMethodNoCatch(button, "getRenderer");
                 if (rendererFleetMemberField == null) {
-                    for (Field field : renderer.getClass().getDeclaredFields()) {
-                        if (FleetMember.class.isAssignableFrom(field.getType())) {
+                    for (Object field : ReflectionBridge.getDeclaredFields(renderer.getClass())) {
+                        if (FleetMember.class.isAssignableFrom(ReflectionBridge.getFieldType(field))) {
                             rendererFleetMemberField = field;
-                            field.setAccessible(true);
+                            ReflectionBridge.setAccessible(field, true);
                             break;
                         }
                     }
                 }
 
-                // Treat the possible NPE like any other exception
-                //noinspection DataFlowIssue
-                final FleetMember member = (FleetMember) rendererFleetMemberField.get(renderer);
+                final FleetMember member = (FleetMember) ReflectionBridge.getFieldValue(rendererFleetMemberField, renderer);
                 ReflectionUtils.setButtonListener(button, new ActionListener() {
                     @Override
                     public void trigger(Object... args) {
@@ -71,8 +47,8 @@ public class FleetMemberTooltipCreator {
                 });
 
                 if (setTooltipMethod == null) {
-                    for (Method method : button.getClass().getMethods()) {
-                        if ("setTooltip".equals(method.getName())) {
+                    for (Object method : ReflectionBridge.getMethods(button.getClass())) {
+                        if ("setTooltip".equals(ReflectionBridge.getMethodName(method))) {
                             setTooltipMethod = method;
                             break;
                         }
@@ -80,10 +56,11 @@ public class FleetMemberTooltipCreator {
                 }
 
                 if (setTooltipMethod != null) {
-                    setTooltipMethod.invoke(
-                            button,  0f, StandardTooltipV2.createFleetMemberTooltipPreDeploy(
-                                    member,
-                                    member.getCaptain().getStats()));
+                    ReflectionBridge.invokeMember(
+                            setTooltipMethod,
+                            button,
+                            0f,
+                            StandardTooltipV2.createFleetMemberTooltipPreDeploy(member, member.getCaptain().getStats()));
                 }
             }
         }

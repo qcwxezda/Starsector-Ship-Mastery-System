@@ -13,13 +13,13 @@ import com.fs.starfarer.api.loading.HullModSpecAPI;
 import com.fs.starfarer.api.plugins.impl.CoreAutofitPlugin;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.MutableValue;
+import shipmastery.util.ReflectionBridge;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.HullmodUtils;
 import shipmastery.util.ShipMasterySModRecord;
 import shipmastery.util.Utils;
 import shipmastery.util.VariantLookup;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -173,9 +173,9 @@ public class AutofitPluginSModOption extends CoreAutofitPlugin {
     public void doFit(ShipVariantAPI current, ShipVariantAPI target, int maxSMods, AutofitPluginDelegate delegate) {
         if (delegate.isPlayerCampaignRefit() && isChecked(COPY_S_MODS)) {
             if (isNotConfirmFieldName == null) {
-                for (Field field : delegate.getClass().getDeclaredFields()) {
-                    if (field.getType().equals(boolean.class)) {
-                        isNotConfirmFieldName = field.getName();
+                for (Object field : ReflectionBridge.getDeclaredFields(delegate.getClass())) {
+                    if (ReflectionBridge.getFieldType(field).equals(boolean.class)) {
+                        isNotConfirmFieldName = ReflectionBridge.getFieldName(field);
                     }
                 }
             }

@@ -8,7 +8,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.util.Misc;
 import shipmastery.ShipMastery;
 import shipmastery.data.campaign.listeners.CoreTabListener;
+import shipmastery.data.campaign.listeners.CoreTabListenerHandler;
 import shipmastery.data.campaign.listeners.PlayerFleetSyncListener;
+import shipmastery.data.campaign.listeners.FleetSyncListenerHandler;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 
 import java.util.HashMap;
 import java.util.List;
@@ -43,7 +46,19 @@ public interface PseudocorePlugin extends AICoreOfficerPlugin {
         };
     }
 
-    class Handler implements PlayerFleetSyncListener, CoreTabListener {
+    class Handler implements PlayerFleetSyncListener, CoreTabListener, HasEffectsOnGameLoad {
+        private final CoreTabListenerHandler coreTabListenerHandler;
+
+        public Handler(CoreTabListenerHandler coreTabListenerHandler) {
+            this.coreTabListenerHandler = coreTabListenerHandler;
+        }
+
+        @Override
+        public void onGameLoad() {
+            FleetSyncListenerHandler.registerListener(this);
+            coreTabListenerHandler.registerListener(this);
+        }
+
         @Override
         public void onCoreTabOpened(CoreUITabId id) {}
 

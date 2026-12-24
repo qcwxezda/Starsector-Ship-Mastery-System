@@ -21,11 +21,9 @@ import com.fs.starfarer.combat.CombatEngine;
 import org.apache.log4j.Logger;
 import shipmastery.util.deferred.Action;
 import shipmastery.data.campaign.DeferredActionPlugin;
+import shipmastery.util.ReflectionBridge;
 import shipmastery.util.ReflectionUtils;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -33,8 +31,8 @@ import shipmastery.util.Utils;
 
 public abstract class RecentBattlesReplay {
     public static Class<?> encounterDialogClass;
-    public static Constructor<?> encounterDialogConstructor;
-    public static Field coreUIInEncounterDialogField;
+    public static Object encounterDialogConstructor;
+    public static Object coreUIInEncounterDialogField;
     public static final Logger logger = Logger.getLogger(RecentBattlesReplay.class);
     public static final String isReplayKey = "shipmastery_IsBattleReplay";
 
@@ -49,13 +47,13 @@ public abstract class RecentBattlesReplay {
             for (int i = childrenNonCopy.size() - 1; i >= 0; i--) {
                 Object child = childrenNonCopy.get(i);
                 if (child instanceof InteractionDialogAPI) {
-                    for (Constructor<?> cons : child.getClass().getConstructors()) {
-                        if (cons.getParameterTypes().length == 4) {
+                    for (Object cons : ReflectionBridge.getConstructors(child.getClass())) {
+                        if (ReflectionBridge.getParameterCount(cons) == 4) {
                             encounterDialogClass = child.getClass();
-                            for (Field field : encounterDialogClass.getDeclaredFields()) {
-                                if (CoreUIAPI.class.isAssignableFrom(field.getType())) {
+                            for (Object field : ReflectionBridge.getDeclaredFields(encounterDialogClass)) {
+                                if (CoreUIAPI.class.isAssignableFrom(ReflectionBridge.getFieldType(field))) {
                                     coreUIInEncounterDialogField = field;
-                                    coreUIInEncounterDialogField.setAccessible(true);
+                                    ReflectionBridge.setAccessible(field, true);
                                     break;
                                 }
                             }
@@ -73,23 +71,17 @@ public abstract class RecentBattlesReplay {
     }
 
     private static void makeAndSetTempBattleDialog(final CampaignState campaignState, final Action onBackFromEngagement)
-            throws InvocationTargetException, NoSuchMethodException, IllegalAccessException, InstantiationException {
+            throws NoSuchMethodException, IllegalAccessException {
         final Map<FleetMember, FleetMemberStatus> savedStatuses = new HashMap<>();
         final Map<FleetMember, Float> savedCR = new HashMap<>();
-        final Field fleetMemberStatusField;
-        final Field enemyFleetForBattleField;
+        final Object fleetMemberStatusField;
+        final Object enemyFleetForBattleField;
         final long lastPlayerBattleTimestamp = Global.getSector().getLastPlayerBattleTimestamp();
         final boolean lastPlayerBattleWon = Global.getSector().isLastPlayerBattleWon();
         final Object previousEncounterDialog = campaignState.getCurrentInteractionDialog();
 
-        try {
-            fleetMemberStatusField = FleetMember.class.getDeclaredField("status");
-            fleetMemberStatusField.setAccessible(true);
-            enemyFleetForBattleField = CampaignState.class.getDeclaredField("enemyFleetForBattle");
-            enemyFleetForBattleField.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            throw new RuntimeException(e);
-        }
+        fleetMemberStatusField = ReflectionBridge.getDeclaredField(FleetMember.class, "status");
+        enemyFleetForBattleField = ReflectionBridge.getDeclaredField(CampaignState.class, "enemyFleetForBattle");
 
         final Map<FleetMemberAPI, PersonAPI> origCaptains = new HashMap<>();
         for (FleetMemberAPI member : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy()) {
@@ -98,19 +90,11 @@ public abstract class RecentBattlesReplay {
 
         InteractionDialogPlugin battlePlugin = new InteractionDialogPlugin() {
             private void setFleetMemberStatus(FleetMember fm, FleetMemberStatus status) {
-                try {
-                    fleetMemberStatusField.set(fm, status);
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(e);
-                }
+                ReflectionBridge.setFieldValue(fleetMemberStatusField, fm, status);
             }
 
             private void unsetEnemyFleetForBattle(CampaignState campaignState) {
-                try {
-                    enemyFleetForBattleField.set(campaignState, null);
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(e);
-                }
+                ReflectionBridge.setFieldValue(enemyFleetForBattleField, campaignState, null);
             }
 
             @Override
@@ -175,9 +159,11 @@ public abstract class RecentBattlesReplay {
 
         Global.getSector().setPaused(true);
         Object screenPanel = ReflectionUtils.getField(campaignState, "screenPanel");
-        Object newDialog = encounterDialogConstructor.newInstance(null, battlePlugin, screenPanel, campaignState);
+        Object newDialog = ReflectionBridge.newInstance(
+                encounterDialogConstructor, new Object[] {null, battlePlugin, screenPanel, campaignState});
         if (coreUIInEncounterDialogField != null) {
-            coreUIInEncounterDialogField.set(newDialog, ReflectionUtils.getCoreUI());
+            ReflectionBridge.setFieldValue(
+                    coreUIInEncounterDialogField, newDialog, ReflectionUtils.getCoreUI());
         }
         ReflectionUtils.invokeMethodNoCatch(campaignState, "setEncounterDialog", newDialog);
     }

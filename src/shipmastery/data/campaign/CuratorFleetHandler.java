@@ -9,11 +9,17 @@ import com.fs.starfarer.api.campaign.listeners.ShipRecoveryListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import shipmastery.util.CampaignUtils;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CuratorFleetHandler implements FleetInflationListener, ShipRecoveryListener {
+public class CuratorFleetHandler implements FleetInflationListener, ShipRecoveryListener, HasEffectsOnGameLoad {
+    @Override
+    public void onGameLoad() {
+        Global.getSector().getListenerManager().addListener(this, true);
+    }
+
     @Override
     public void reportFleetInflated(CampaignFleetAPI fleet, FleetInflater inflater) {
         // Curator fleets should not have crew or built-in d-mods

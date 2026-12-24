@@ -24,6 +24,7 @@ import exerelin.campaign.intel.InsuranceIntelV2;
 import exerelin.utilities.StringHelper;
 import org.lwjgl.util.vector.Vector2f;
 import shipmastery.util.MathUtils;
+import shipmastery.plugin.HasEffectsOnGameLoad;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,7 +34,7 @@ import java.util.Map;
 import java.util.Set;
 import shipmastery.util.Utils;
 
-public class InsuranceFraudDetector extends BaseCampaignEventListener {
+public class InsuranceFraudDetector extends BaseCampaignEventListener implements HasEffectsOnGameLoad {
 
     public static final float MIN_FRAUD_AMOUNT = 100000f;
     /**
@@ -67,6 +68,11 @@ public class InsuranceFraudDetector extends BaseCampaignEventListener {
     public InsuranceFraudDetector() {
         super(true);
         claimsHistory = SectorManager.getManager().getInsurance().getClaimsHistory();
+    }
+
+    @Override
+    public void onGameLoad() {
+        Global.getSector().getListenerManager().addListener(this, false);
     }
 
     public List<FleetMemberAPI> getSnapshotMembers() {

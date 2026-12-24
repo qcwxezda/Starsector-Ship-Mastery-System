@@ -4,8 +4,6 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignUIAPI;
 import com.fs.starfarer.campaign.ui.UITable;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.List;
 
 public abstract class ClassRefs {
@@ -36,19 +34,16 @@ public abstract class ClassRefs {
 
     public static void findUIPanelClass() {
         CampaignUIAPI campaignUI = Global.getSector().getCampaignUI();
-        try {
-            Field field = campaignUI.getClass().getDeclaredField("screenPanel");
-            uiPanelClass = field.getType();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Object field = ReflectionBridge.getDeclaredField(campaignUI.getClass(), "screenPanel");
+        uiPanelClass = ReflectionBridge.getFieldType(field);
     }
 
     public static void findUITableDelegateClass() {
         for (Class<?> cls : UITable.class.getDeclaredClasses()) {
-            if (cls.isInterface() && cls.getDeclaredMethods().length == 1) {
+            Object[] methods = ReflectionBridge.getDeclaredMethods(cls);
+            if (cls.isInterface() && methods.length == 1) {
                 uiTableDelegateClass = cls;
-                uiTableDelegateMethodName = cls.getDeclaredMethods()[0].getName();
+                uiTableDelegateMethodName = ReflectionBridge.getMethodName(methods[0]);
                 return;
             }
         }
@@ -66,8 +61,8 @@ public abstract class ClassRefs {
                 Object panel = children.get(children.size() - 1);
                 confirmDialogClass = panel.getClass();
                 // we have the class, dismiss the dialog
-                Method dismiss = confirmDialogClass.getMethod("dismiss", int.class);
-                dismiss.invoke(panel, 0);
+                ReflectionBridge.invokePublic(
+                        panel, "dismiss", new Class<?>[] {int.class}, 0);
                 Global.getSector().setPaused(isPaused);
             }
         } catch (Exception e) {
@@ -100,12 +95,11 @@ public abstract class ClassRefs {
     /** Tries to find an interface among [interfaces] that has [methodName] as its only method. */
     private static Class<?> findInterfaceByMethod(Class<?>[] interfaces, String methodName) {
         for (Class<?> cls : interfaces) {
-            Method[] methods = cls.getDeclaredMethods();
+            Object[] methods = ReflectionBridge.getDeclaredMethods(cls);
             if (methods.length != 1) {
                 continue;
             }
-            Method method = methods[0];
-            if (method.getName().equals(methodName)) {
+            if (ReflectionBridge.getMethodName(methods[0]).equals(methodName)) {
                 return cls;
             }
         }

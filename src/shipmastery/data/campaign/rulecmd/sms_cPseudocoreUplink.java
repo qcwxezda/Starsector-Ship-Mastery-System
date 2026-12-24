@@ -361,7 +361,7 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
 
             fleetMemberPicker.addShipList(fleetMembersPerRow, (fms.size() + fleetMembersPerRow - 1) / fleetMembersPerRow, fleetMemberIconSize, Misc.getBasePlayerColor(), fms, itemPad);
             try {
-                FleetMemberTooltipCreator.modifyShipButtons.invoke(fleetMemberPicker, fleetMemberPicker.getPrev(), (OnShipButtonClicked) (fm, args) -> {
+                FleetMemberTooltipCreator.modifyShipButtons(fleetMemberPicker, fleetMemberPicker.getPrev(), (OnShipButtonClicked) (fm, args) -> {
                     if (plugin.checkedCoreButtonIndex < 0) return;
                     if (plugin.selectedFleetMember == fm) {
                         var keepChecked = plugin.fmButtons.get(fm);
