@@ -1,9 +1,0 @@
-<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Compile Story Rules" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="shipmastery.story.StoryRulesCompiler" />
-    <module name="Ship Mastery System" />
-    <method v="2">
-      <option name="Make" enabled="true" />
-    </method>
-  </configuration>
-</component>

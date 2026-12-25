@@ -10,7 +10,7 @@
     "shipmastery.data.campaign.rulecmd"
   ],
   "rules":[
-    "data/campaign/generated_rules.csv"
+    "data/campaign/rules.csv"
   ],
 
   "plugins": {

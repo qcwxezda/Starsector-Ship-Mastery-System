@@ -88,3 +88,12 @@ A Starsector mod that allows the player to gain mastery in ship hulls to unlock 
 - You can add interfaces for custom AI cores by adding an entry in data/shipmastery/ai_core_interface_list.csv. 
   - The plugin field should point to your custom plugin, which should implement shipmastery.aicoreinterface.AICoreInterfacePlugin.
   - The methods in AICoreInterfacePlugin act the same as hullmods, with the additional feature that they are applied after all other hullmod effects have been applied.
+
+## Building
+
+- The root project is the mod distribution and release-task aggregator. The mod code is the `shipmastery` subproject (`shipmastery/src/main/java` and `shipmastery/src/main/resources`); the independent YAML compiler is the `rulescompiler` subproject (`rulescompiler/src/main/java` and `rulescompiler/src/test/java`).
+- Run `.\gradlew.bat :shipmastery:check` to verify only the mod module, or `check` to verify both subprojects.
+- Run `.\gradlew.bat :rulescompiler:testRules` to run the rules compiler and markup parser tests, or `.\gradlew.bat :rulescompiler:compileRules` to generate the campaign rules without compiling the mod sources.
+- Run `.\gradlew.bat preRelease` to build the mod JAR, generate `data/campaign/rules.csv`, and update the root `mod_info.json` and `shipmastery.version` from the Gradle version.
+- Run `.\gradlew.bat releaseMod` to ZIP the files currently present in the mod root into `build/distributions/Ship Mastery System.zip`. This task does not build or generate files; run `preRelease` first when you need fresh release files.
+- SnakeYAML and the story-rules compiler are build-only; the release contains the generated CSV, not `rules.yaml` or SnakeYAML.

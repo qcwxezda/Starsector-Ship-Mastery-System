@@ -1,0 +1,43 @@
+package rulescompiler;
+
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+public final class MarkupEncoding {
+    private static final char[] HEX = "0123456789abcdef".toCharArray();
+    private static final int FORMAT_VERSION = 1;
+
+    private MarkupEncoding() {}
+
+    public static String encode(MarkupParser.ParsedText parsed) {
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (DataOutputStream output = new DataOutputStream(bytes)) {
+                output.writeInt(FORMAT_VERSION);
+                output.writeInt(parsed.segments().size());
+                for (MarkupParser.Segment segment : parsed.segments()) {
+                    output.writeBoolean(segment.color() != null);
+                    if (segment.color() != null) output.writeInt(segment.color().getRGB());
+                    byte[] text = segment.text().getBytes(StandardCharsets.UTF_8);
+                    output.writeInt(text.length);
+                    output.write(text);
+                }
+            }
+            return toHex(bytes.toByteArray());
+        } catch (IOException e) {
+            throw new IllegalStateException("Unable to encode story markup", e);
+        }
+    }
+
+    private static String toHex(byte[] bytes) {
+        char[] encoded = new char[bytes.length * 2];
+        for (int i = 0; i < bytes.length; i++) {
+            int value = bytes[i] & 0xff;
+            encoded[i * 2] = HEX[value >>> 4];
+            encoded[i * 2 + 1] = HEX[value & 0x0f];
+        }
+        return new String(encoded);
+    }
+}

@@ -2,15 +2,33 @@
     "id": "shipmasterysystem",
     "name": "Ship Mastery System",
     "author": "qcwxezda",
-    "version": {"major":2, "minor":1, "patch":1},
-    "dependencies":[
-        {"id":"particleengine", "name":"Particle Engine"},
-        {"id": "MagicLib", "name": "MagicLib"},
-        {"id": "lunalib", "name": "LunaLib"},
-        {"id": "patchlib", "name": "PatchLib"}
+    "version": {
+        "major": 2,
+        "minor": 1,
+        "patch": 1
+    },
+    "dependencies": [
+        {
+            "id": "particleengine",
+            "name": "Particle Engine"
+        },
+        {
+            "id": "MagicLib",
+            "name": "MagicLib"
+        },
+        {
+            "id": "lunalib",
+            "name": "LunaLib"
+        },
+        {
+            "id": "patchlib",
+            "name": "PatchLib"
+        }
     ],
     "description": "Gain mastery in ship hulls to unlock S-mod slots and additional bonuses.",
-    "gameVersion": "0.98.5a-RC8",
-    "jars": ["jars/ShipMasterySystem.jar"],
+    "gameVersion": "0.98.5a-RC10",
+    "jars": [
+        "jars/ShipMasterySystem.jar"
+    ],
     "modPlugin": "shipmastery.plugin.ModPlugin"
 }

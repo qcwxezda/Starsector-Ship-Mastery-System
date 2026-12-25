@@ -1,9 +1,0 @@
-<component name="libraryTable">
-  <library name="obf_extraction">
-    <CLASSES />
-    <JAVADOC />
-    <SOURCES>
-      <root url="file://$PROJECT_DIR$/../../starsector-core/obf_extraction" />
-    </SOURCES>
-  </library>
-</component>

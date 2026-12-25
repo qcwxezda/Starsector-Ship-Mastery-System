@@ -1,0 +1,83 @@
+plugins {
+    id 'base'
+}
+
+group = 'shipmastery'
+version = '2.1.1'
+
+tasks.register('packageModJar') {
+    group = 'build'
+    description = 'Packages the mod JAR in the mod root jars directory.'
+    dependsOn ':shipmastery:jar'
+}
+
+tasks.named('check') {
+    dependsOn ':shipmastery:check', ':rulescompiler:check'
+}
+
+tasks.named('build') {
+    dependsOn ':shipmastery:build', ':rulescompiler:build'
+}
+
+tasks.register('generateReleaseMetadata') {
+    group = 'build'
+    description = 'Updates the mod-root metadata files using the Gradle project version.'
+    inputs.file('mod_info.json')
+    inputs.file('shipmastery.version')
+    inputs.property('version', project.version.toString())
+    doLast {
+        def versionMatcher = project.version.toString() =~ /^(\d+)\.(\d+)\.(\d+)$/
+        if (!versionMatcher.matches()) {
+            throw new GradleException("Expected a numeric major.minor.patch project version, got '${project.version}'.")
+        }
+
+        def versionParts = [
+                major: Integer.parseInt(versionMatcher[0][1]),
+                minor: Integer.parseInt(versionMatcher[0][2]),
+                patch: Integer.parseInt(versionMatcher[0][3])
+        ]
+
+        [
+                'mod_info.json': 'version',
+                'shipmastery.version': 'modVersion'
+        ].each { fileName, versionField ->
+            def sourceText = file(fileName).getText('UTF-8')
+            def jsonText = sourceText.replaceAll(/,\s*([}\]])/, '$1')
+            def metadata = new groovy.json.JsonSlurper().parseText(jsonText)
+            if (!(metadata[versionField] instanceof Map)) {
+                throw new GradleException("Expected '${versionField}' to be an object in ${fileName}.")
+            }
+            if (metadata[versionField] == versionParts) {
+                return
+            }
+            metadata[versionField] = versionParts
+            def outputText = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(metadata)) + '\n'
+            file(fileName).setText(outputText, 'UTF-8')
+        }
+    }
+}
+
+tasks.register('preRelease') {
+    group = 'build'
+    description = 'Prepares release files directly in the mod root.'
+    dependsOn ':shipmastery:jar', ':rulescompiler:compileRules', tasks.named('generateReleaseMetadata')
+}
+
+tasks.register('releaseMod', Zip) {
+    group = 'build'
+    description = 'Creates a release ZIP from files already present in the mod root.'
+    archiveFileName = 'Ship Mastery System.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(projectDir) {
+        include 'LICENSE'
+        include 'README.md'
+        include 'changelog.txt'
+        include 'mod_info.json'
+        include 'shipmastery.version'
+        include 'data/**'
+        include 'graphics/**'
+        include 'sounds/**'
+        include 'jars/**'
+        exclude 'data/campaign/rules.yaml'
+    }
+}

@@ -1,50 +1,212 @@
 id,trigger,conditions,script,text,options,notes
-sms_InsuranceFleetBegin,BeginFleetEncounter,"$sms_InsuranceFleet score:1000
-!$ignorePlayerCommRequests","AddText ""You're being hailed by the $faction $otherShipOrFleet."" $faction.baseColor
-$hailing = true 0",,,
-sms_InsuranceFleetComms,OpenCommLink,"$entity.sms_InsuranceFleet score:1000
-!$entity.ignorePlayerCommRequests","$entity.ignorePlayerCommRequests = true
-SetShortcut cutCommLinkNoText ""ESCAPE""",,"sms_oNeverRead:""I was never given any contract to read.""
-sms_oSoWhatNow:""So what now?""
-cutCommLinkNoText:Cut the comms link and power up weapons",
-sms_InsuranceFleetNeverRead,DialogOptionSelected,$option == sms_oNeverRead,,"""Well, I guess that's unfortunate,"" $heOrShe responds almost instantly, and in such a manner that you feel that this might not be the first time $heOrShe's used those exact words.",sms_oInsuranceContinue:Continue,
-sms_InsuranceFleetSoWhatNow,DialogOptionSelected,$option == sms_oSoWhatNow,,"""Well, now I've come to collect.""",sms_oInsuranceContinue:Continue,
-sms_InsuranceFleetCollect,DialogOptionSelected,$option == sms_oInsuranceContinue,"SetShortcut cutCommLinkNoText ""ESCAPE""
-sms_cInsuranceFraudListShips","""Here is a list of ships currently in your fleet for which you've claimed an insurance payout under the category 'total loss.'""
+"sms.sms_station_nucleus.open.firstcontact","OpenInteractionDialog","$customType == sms_station_nucleus score:1000
+!$global.sms_NucleusSeen
+!$sms_DefendersTriggered","ShowDefaultVisual
+FireAll sms.sms_station_nucleus.scene.firstcontact",,,
+"sms.sms_station_nucleus.open.return","OpenInteractionDialog","$customType == sms_station_nucleus score:1000
+$global.sms_NucleusSeen
+!$sms_DefendersTriggered","ShowDefaultVisual
+FireAll sms.sms_station_nucleus.scene.return",,,
+"sms.sms_station_nucleus.open.returnafterdefeat","OpenInteractionDialog","$customType == sms_station_nucleus score:1000
+$sms_DefendersTriggered
+$defenderFleetDefeated","ShowDefaultVisual
+FireAll sms.sms_station_nucleus.scene.return",,,
+"sms.sms_station_nucleus.open.defendersactive","OpenInteractionDialog","$customType == sms_station_nucleus score:1000
+$sms_DefendersTriggered
+!$defenderFleetDefeated","ShowDefaultVisual
+FireAll sms.sms_station_nucleus.scene.defendersactive",,,
+"sms.sms_station_nucleus.choice.firstcontact.continue","DialogOptionSelected","$option == sms.sms_station_nucleus.option.firstcontact.continue","FireAll sms.sms_station_nucleus.scene.connectionrequest",,,
+"sms.sms_station_nucleus.scene.firstcontact","sms.sms_station_nucleus.scene.firstcontact",,,"Your fleet approaches a massive structure hovering perfectly in place between a closely-orbiting pair of white dwarves. On either side, a transplutonic proboscis curves toward its respective star, drawing in vast amounts of stellar energy.
 
-An image appears on your comms visual:","sms_oInsuranceForfeit:Forfeit the recovered ships
-sms_oInsuranceRefuse:""No deal.""
-cutCommLinkNoText:Cut the comms link and power up weapons",
-sms_InsuranceForfeit,DialogOptionSelected,$option == sms_oInsuranceForfeit,sms_cInsuranceFraudForfeit,"""Ah, I knew you'd see reason.""
+You settle into a close orbit while scanning the structure for potential points of interest, but find only that the construction is sealed on all sides.
 
-You imagine a faint smile appearing over $hisOrHer lips as $heOrShe closes the comms on $hisOrHer end.",cutCommLinkNoText:Cut the comms link,
-sms_InsuranceRefuse,DialogOptionSelected,$option == sms_oInsuranceRefuse,"SetShortcut cutCommLinkNoText ""ESCAPE""","""Then goodbye, $player.name.""",cutCommLinkNoText:Cut the comms link,
-sms_BlankConstructClicked,sms_tBlankConstructClicked,,sms_cBlankConstruct,,,
-sms_PseudocoreUplinkClicked,sms_tPseudocoreUplinkClicked,,sms_cPseudocoreUplink,,,
-sms_EmitterArrayFirstTime,OpenInteractionDialog,"$customType == sms_emitter_array score:100
-!$global.sms_EmitterArrayAllowed",,"As you approach the distant orbital structure, an automated burst sends a coded transmission to your fleet.
+""$PlayerSirOrMadam, I'm detecting vast quantities of hyperwave signals originating from somewhere inside that thing."" One of your officers motions for you to join him at a nearby holoprojector displaying a formless mass of blips and clouds. ""They're being sent out in all directions -- I don't think there's a specific target in mind.""
+
+He continues, ""It's just a garbled mess of data. Incomprehensible.""","sms.sms_station_nucleus.option.firstcontact.continue:Continue",
+"sms.sms_station_nucleus.choice.connectionrequest.allow_the_connection_request","DialogOptionSelected","$option == sms.sms_station_nucleus.option.connectionrequest.allow_the_connection_request","$global.sms_NucleusSeen = true
+FireAll sms.sms_station_nucleus.scene.connectionaccepted",,,
+"sms.sms_station_nucleus.choice.connectionrequest.leave","DialogOptionSelected","$option == sms.sms_station_nucleus.option.connectionrequest.leave","DismissDialog",,,
+"sms.sms_station_nucleus.scene.connectionrequest","sms.sms_station_nucleus.scene.connectionrequest",,"SetShortcut sms.sms_station_nucleus.option.connectionrequest.leave ""ESCAPE""","""Hold on, I think I've got something...
+
+""Ah, there! It's... some sort of connection request. If I'm reading this correctly, it'd -supposedly- allow you to directly link your ship's computer systems with its central cluster, and then you'd -supposedly- be able to issue directives from here.
+
+""Mind you, I'm not convinced that's all there is to this. Seems like a terrible security solution. But as long as our anti-hijacking systems are up-to-date, couldn't hurt to give it a try... right?""","sms.sms_station_nucleus.option.connectionrequest.allow_the_connection_request:Allow the connection request
+sms.sms_station_nucleus.option.connectionrequest.leave:Leave",
+"sms.sms_station_nucleus.scene.connectionaccepted","sms.sms_station_nucleus.scene.connectionaccepted",,"sms_cNucleusWelcomeBack
+FireAll sms.sms_station_nucleus.scene.mainmenu","Almost as soon as you issue the order to accept the incoming request, your comms display flickers in a burst of static. Then, several instructions appear on-screen, prompting you to select one.
+
+---------------------------------------",,
+"sms.sms_station_nucleus.scene.return","sms.sms_station_nucleus.scene.return",,"sms_cNucleusWelcomeBack
+FireAll sms.sms_station_nucleus.scene.mainmenu","As you approach the megastructure, you receive an automated connection request, which you accept.
+
+---------------------------------------",,
+"sms.sms_station_nucleus.choice.mainmenu.assess_the_structure_for_salvage.branch.1","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.assess_the_structure_for_salvage
+$global.sms_NucleusShutDown
+$global.sms_NucleusUnsealed
+!$sms_NucleusSalvaged
+!$defenderFleetDefeated","FireAll sms.sms_station_nucleus.scene.salvageassessment",,,
+"sms.sms_station_nucleus.choice.mainmenu.assess_the_structure_for_salvage.branch.2","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.assess_the_structure_for_salvage
+$global.sms_NucleusShutDown
+$global.sms_NucleusUnsealed
+!$sms_NucleusSalvaged
+$defenderFleetDefeated","$salvageLeaveText = Leave
+SalvageEntity showCost
+FireAll PopulateSalvageOptions2",,,
+"sms.sms_station_nucleus.choice.mainmenu.check_beacon_status","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.check_beacon_status","FireAll sms.sms_station_nucleus.scene.beaconstatus",,,
+"sms.sms_station_nucleus.choice.mainmenu.shut_down.branch.1","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.shut_down
+!$global.sms_NucleusShutDown
+!$global.sms_NucleusAdminAccess","FireAll sms.sms_station_nucleus.scene.errorelevation",,,
+"sms.sms_station_nucleus.choice.mainmenu.shut_down.branch.2","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.shut_down
+!$global.sms_NucleusShutDown
+$global.sms_NucleusAdminAccess","FireAll sms.sms_station_nucleus.scene.confirmshutdown",,,
+"sms.sms_station_nucleus.choice.mainmenu.power_on.branch.1","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.power_on
+$global.sms_NucleusShutDown
+$global.sms_NucleusUnsealed","FireAll sms.sms_station_nucleus.scene.errorunsealed",,,
+"sms.sms_station_nucleus.choice.mainmenu.power_on.branch.2","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.power_on
+$global.sms_NucleusShutDown
+!$global.sms_NucleusUnsealed","FireAll sms.sms_station_nucleus.scene.confirmpoweron",,,
+"sms.sms_station_nucleus.choice.mainmenu.seal_structure.branch.1","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.seal_structure
+$global.sms_NucleusUnsealed","FireAll sms.sms_station_nucleus.scene.confirmseal",,,
+"sms.sms_station_nucleus.choice.mainmenu.unseal_structure.branch.1","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.unseal_structure
+!$global.sms_NucleusUnsealed
+!$global.sms_NucleusShutDown","FireAll sms.sms_station_nucleus.scene.erroroperational",,,
+"sms.sms_station_nucleus.choice.mainmenu.unseal_structure.branch.2","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.unseal_structure
+!$global.sms_NucleusUnsealed
+$global.sms_NucleusShutDown","FireAll sms.sms_station_nucleus.scene.confirmunseal",,,
+"sms.sms_station_nucleus.choice.mainmenu.elevate.branch.1","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.elevate
+!$global.sms_NucleusAdminAccess","sms_cNucleusRequestAdmin sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.choice.mainmenu.leave","DialogOptionSelected","$option == sms.sms_station_nucleus.option.mainmenu.leave","DismissDialog",,,
+"sms.sms_station_nucleus.scene.mainmenu","sms.sms_station_nucleus.scene.mainmenu",,,,,
+"sms.sms_station_nucleus.scene.mainmenu.options.1","sms.sms_station_nucleus.scene.mainmenu","$global.sms_NucleusShutDown
+$global.sms_NucleusUnsealed
+!$sms_NucleusSalvaged
+!$defenderFleetDefeated",,,"sms.sms_station_nucleus.option.mainmenu.assess_the_structure_for_salvage:Assess the structure for salvage",
+"sms.sms_station_nucleus.scene.mainmenu.options.2","sms.sms_station_nucleus.scene.mainmenu","$global.sms_NucleusShutDown
+$global.sms_NucleusUnsealed
+!$sms_NucleusSalvaged
+$defenderFleetDefeated",,,"sms.sms_station_nucleus.option.mainmenu.assess_the_structure_for_salvage:Assess the structure for salvage",
+"sms.sms_station_nucleus.scene.mainmenu.options.3","sms.sms_station_nucleus.scene.mainmenu",,,,"sms.sms_station_nucleus.option.mainmenu.check_beacon_status:[Check beacon status]",
+"sms.sms_station_nucleus.scene.mainmenu.options.4","sms.sms_station_nucleus.scene.mainmenu","!$global.sms_NucleusShutDown
+!$global.sms_NucleusAdminAccess",,,"sms.sms_station_nucleus.option.mainmenu.shut_down:[Shut down]",
+"sms.sms_station_nucleus.scene.mainmenu.options.5","sms.sms_station_nucleus.scene.mainmenu","!$global.sms_NucleusShutDown
+$global.sms_NucleusAdminAccess",,,"sms.sms_station_nucleus.option.mainmenu.shut_down:[Shut down]",
+"sms.sms_station_nucleus.scene.mainmenu.options.6","sms.sms_station_nucleus.scene.mainmenu","$global.sms_NucleusShutDown
+$global.sms_NucleusUnsealed",,,"sms.sms_station_nucleus.option.mainmenu.power_on:[Power on]",
+"sms.sms_station_nucleus.scene.mainmenu.options.7","sms.sms_station_nucleus.scene.mainmenu","$global.sms_NucleusShutDown
+!$global.sms_NucleusUnsealed",,,"sms.sms_station_nucleus.option.mainmenu.power_on:[Power on]",
+"sms.sms_station_nucleus.scene.mainmenu.options.8","sms.sms_station_nucleus.scene.mainmenu","$global.sms_NucleusUnsealed",,,"sms.sms_station_nucleus.option.mainmenu.seal_structure:[Seal structure]",
+"sms.sms_station_nucleus.scene.mainmenu.options.9","sms.sms_station_nucleus.scene.mainmenu","!$global.sms_NucleusUnsealed
+!$global.sms_NucleusShutDown",,,"sms.sms_station_nucleus.option.mainmenu.unseal_structure:[Unseal structure]",
+"sms.sms_station_nucleus.scene.mainmenu.options.10","sms.sms_station_nucleus.scene.mainmenu","!$global.sms_NucleusUnsealed
+$global.sms_NucleusShutDown",,,"sms.sms_station_nucleus.option.mainmenu.unseal_structure:[Unseal structure]",
+"sms.sms_station_nucleus.scene.mainmenu.options.11","sms.sms_station_nucleus.scene.mainmenu","!$global.sms_NucleusAdminAccess",,,"sms.sms_station_nucleus.option.mainmenu.elevate:[Elevate]",
+"sms.sms_station_nucleus.scene.mainmenu.options.12","sms.sms_station_nucleus.scene.mainmenu",,"SetShortcut sms.sms_station_nucleus.option.mainmenu.leave ""ESCAPE""",,"sms.sms_station_nucleus.option.mainmenu.leave:Leave",
+"sms.sms_station_nucleus.choice.beaconstatus.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.beaconstatus.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.beaconstatus","sms.sms_station_nucleus.scene.beaconstatus",,"sms_cNucleusCheckBeacons",,"sms.sms_station_nucleus.option.beaconstatus.go_back:Go back",
+"sms.sms_station_nucleus.choice.confirmshutdown.confirm","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmshutdown.confirm","$global.sms_NucleusShutDown = true
+sms_cPlaySoundExt ui_downgrade_industry 0.5 1.5
+FireAll sms.sms_station_nucleus.scene.shutdownresult",,,
+"sms.sms_station_nucleus.choice.confirmshutdown.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmshutdown.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.confirmshutdown","sms.sms_station_nucleus.scene.confirmshutdown",,,"Please confirm your instructions.","sms.sms_station_nucleus.option.confirmshutdown.confirm:Confirm
+sms.sms_station_nucleus.option.confirmshutdown.go_back:Go back",
+"sms.sms_station_nucleus.choice.shutdownresult.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.shutdownresult.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.shutdownresult","sms.sms_station_nucleus.scene.shutdownresult",,,"Shutting down ...
+
+...
+
+...
+
+Complete.","sms.sms_station_nucleus.option.shutdownresult.go_back:Go back",
+"sms.sms_station_nucleus.choice.confirmpoweron.confirm","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmpoweron.confirm","$global.sms_NucleusShutDown = false
+sms_cPlaySoundExt ui_upgrade_industry 0.5 1.5
+FireAll sms.sms_station_nucleus.scene.poweronresult",,,
+"sms.sms_station_nucleus.choice.confirmpoweron.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmpoweron.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.confirmpoweron","sms.sms_station_nucleus.scene.confirmpoweron",,,"Please confirm your instructions.","sms.sms_station_nucleus.option.confirmpoweron.confirm:Confirm
+sms.sms_station_nucleus.option.confirmpoweron.go_back:Go back",
+"sms.sms_station_nucleus.choice.poweronresult.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.poweronresult.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.poweronresult","sms.sms_station_nucleus.scene.poweronresult",,,"Powering on ...
+
+...
+
+...
+
+Complete.","sms.sms_station_nucleus.option.poweronresult.go_back:Go back",
+"sms.sms_station_nucleus.choice.confirmunseal.confirm","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmunseal.confirm","$global.sms_NucleusUnsealed = true
+sms_cPlaySoundExt ui_build_industry 0.5 1.5
+FireAll sms.sms_station_nucleus.scene.unsealresult",,,
+"sms.sms_station_nucleus.choice.confirmunseal.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmunseal.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.confirmunseal","sms.sms_station_nucleus.scene.confirmunseal",,,"Please confirm your instructions.","sms.sms_station_nucleus.option.confirmunseal.confirm:Confirm
+sms.sms_station_nucleus.option.confirmunseal.go_back:Go back",
+"sms.sms_station_nucleus.choice.unsealresult.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.unsealresult.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.unsealresult","sms.sms_station_nucleus.scene.unsealresult",,,"Releasing seals...
+
+...
+
+...
+
+Complete.","sms.sms_station_nucleus.option.unsealresult.go_back:Go back",
+"sms.sms_station_nucleus.choice.confirmseal.confirm","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmseal.confirm","FireAll sms.sms_station_nucleus.scene.errorseal",,,
+"sms.sms_station_nucleus.choice.confirmseal.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.confirmseal.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.confirmseal","sms.sms_station_nucleus.scene.confirmseal",,,"Please confirm your instructions.","sms.sms_station_nucleus.option.confirmseal.confirm:Confirm
+sms.sms_station_nucleus.option.confirmseal.go_back:Go back",
+"sms.sms_station_nucleus.choice.erroroperational.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.erroroperational.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.erroroperational","sms.sms_station_nucleus.scene.erroroperational",,"sms_cAddMarkupText 000000010000000201ffff64000000002a4572726f723a205468697320636f6d6d616e6420636f756c64206e6f7420626520636f6d706c65746564000000001e0a526561736f6e3a2053797374656d206973206f7065726174696f6e616c",,"sms.sms_station_nucleus.option.erroroperational.go_back:Go back",
+"sms.sms_station_nucleus.choice.errorelevation.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.errorelevation.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.errorelevation","sms.sms_station_nucleus.scene.errorelevation",,"sms_cAddMarkupText 000000010000000201ffff64000000002a4572726f723a205468697320636f6d6d616e6420636f756c64206e6f7420626520636f6d706c65746564000000001f0a526561736f6e3a20496e73756666696369656e7420656c65766174696f6e",,"sms.sms_station_nucleus.option.errorelevation.go_back:Go back",
+"sms.sms_station_nucleus.choice.errorunsealed.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.errorunsealed.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.errorunsealed","sms.sms_station_nucleus.scene.errorunsealed",,"sms_cAddMarkupText 000000010000000201ffff64000000002a4572726f723a205468697320636f6d6d616e6420636f756c64206e6f7420626520636f6d706c65746564000000001e0a526561736f6e3a2053747275637475726520697320756e7365616c6564",,"sms.sms_station_nucleus.option.errorunsealed.go_back:Go back",
+"sms.sms_station_nucleus.choice.errorseal.go_back","DialogOptionSelected","$option == sms.sms_station_nucleus.option.errorseal.go_back","FireAll sms.sms_station_nucleus.scene.mainmenu",,,
+"sms.sms_station_nucleus.scene.errorseal","sms.sms_station_nucleus.scene.errorseal",,"sms_cAddMarkupText 000000010000000201ffff64000000002a4572726f723a205468697320636f6d6d616e6420636f756c64206e6f7420626520636f6d706c65746564000000004a0a526561736f6e3a20556e737065636966696564206572726f722c20706c6561736520636f6e7461637420616e2061646d696e6973747261746f7220666f7220617373697374616e6365",,"sms.sms_station_nucleus.option.errorseal.go_back:Go back",
+"sms.sms_station_nucleus.choice.salvageassessment.continue","DialogOptionSelected","$option == sms.sms_station_nucleus.option.salvageassessment.continue","FireAll sms.sms_station_nucleus.scene.defendersappear",,,
+"sms.sms_station_nucleus.scene.salvageassessment","sms.sms_station_nucleus.scene.salvageassessment",,,"With the megastructure unsealed, several compartments, evenly spaced along either end, expand outward along their center lines to reveal rows of gaping voids. Each of the newly-opened hatches is spacious enough for several of your ships to enter, though from a distance it's impossible to tell what's on the other side.
+
+You order your fleet to approach the structure, but to hold a formation just outside in case you encounter an unexpected greeting party.","sms.sms_station_nucleus.option.salvageassessment.continue:Continue",
+"sms.sms_station_nucleus.scene.defendersappear","sms.sms_station_nucleus.scene.defendersappear",,"$sms_DefendersTriggered = true
+sms_cGenerateNucleusDefenders
+sms_cNucleusDefenderInteraction","As if on cue, your radar explodes in a frenzy of activity, as unidentified contact after unidentified contact intersects your sensor bubble.
+
+From the depths of hell erupts an unmitigated swarm of sub-capital ships. At once they form a barricade between your fleet and the dormant siphon.
+
+The opposing fleet is defending the megastructure. You'll have to defeat them to proceed, but they won't pursue you should you choose to disengage.",,
+"sms.sms_station_nucleus.scene.defendersactive","sms.sms_station_nucleus.scene.defendersactive",,"sms_cGenerateNucleusDefenders
+sms_cNucleusDefenderInteraction","A massive swarm of automated ships is defending this site. You'll have to deal with it before you can get closer.",,
+"sms.sms_station_nucleus.handler.salvageafterdefenders","BeatDefendersContinue","$customType == sms_station_nucleus score:100","$salvageLeaveText = Leave
+SalvageEntity showCost
+FireAll PopulateSalvageOptions2",,,
+"sms.sms_station_nucleus.handler.postsalvage","PostSalvagePerform","$customType == sms_station_nucleus score:100","$sms_NucleusSalvaged = true",,,
+"sms.sms_emitter_array.open.firstvisit","OpenInteractionDialog","$customType == sms_emitter_array score:100
+!$global.sms_EmitterArrayAllowed","FireAll sms.sms_emitter_array.scene.firstcontact",,,
+"sms.sms_emitter_array.open.connect","OpenInteractionDialog","$customType == sms_emitter_array score:100
+$global.sms_EmitterArrayAllowed
+!$global.sms_EmitterArraySolved","FireAll sms.sms_emitter_array.scene.connect",,,
+"sms.sms_emitter_array.open.solved","OpenInteractionDialog","$customType == sms_emitter_array score:100
+$global.sms_EmitterArraySolved","FireAll sms.sms_emitter_array.scene.solved",,,
+"sms.sms_emitter_array.choice.firstcontact.allow_the_connection","DialogOptionSelected","$option == sms.sms_emitter_array.option.firstcontact.allow_the_connection","sms_cEmitterArray
+$global.sms_EmitterArrayAllowed = true",,,
+"sms.sms_emitter_array.choice.firstcontact.leave","DialogOptionSelected","$option == sms.sms_emitter_array.option.firstcontact.leave","DismissDialog",,,
+"sms.sms_emitter_array.scene.firstcontact","sms.sms_emitter_array.scene.firstcontact",,"SetShortcut sms.sms_emitter_array.option.firstcontact.leave ""ESCAPE""","As you approach the distant orbital structure, an automated burst sends a coded transmission to your fleet.
 
 ""Captain,"" your comms officer addresses you. ""This appears to be a request to link to computer systems onboard your flagship. Supposedly, accepting this connection would allow you to remotely operate--,"" he gestures toward the array, ""-- whatever that is.""
 
 He pauses briefly, before adding, rather emphatically, that this request was preceded by the attempted installation of a backdoor through a vulnerability in Domain-standard comms protocols that was, thankfully, patched over a hundred cycles ago.
 
-""I'd advise against allowing it, but the choice is yours, captain.""","sms_oEmitterArrayAllow:Allow the connection
-defaultLeave:Leave",
-sms_EmitterArray,OpenInteractionDialog,"$customType == sms_emitter_array score:100
-$global.sms_EmitterArrayAllowed
-!$global.sms_EmitterArraySolved",sms_cEmitterArray,You approach the emitter array and accept the automated connection request.,,
-sms_EmitterArrayAllow,DialogOptionSelected,$option == sms_oEmitterArrayAllow,"sms_cEmitterArray
-$global.sms_EmitterArrayAllowed = true",,,
-sms_EmitterArraySolved,OpenInteractionDialog,"$customType == sms_emitter_array score:100
-$global.sms_EmitterArraySolved",,"You approach the emitter array, but do not receive a connection request.
+""I'd advise against allowing it, but the choice is yours, captain.""","sms.sms_emitter_array.option.firstcontact.allow_the_connection:Allow the connection
+sms.sms_emitter_array.option.firstcontact.leave:Leave",
+"sms.sms_emitter_array.scene.connect","sms.sms_emitter_array.scene.connect",,"sms_cEmitterArray","You approach the emitter array and accept the automated connection request.",,
+"sms.sms_emitter_array.choice.solved.leave","DialogOptionSelected","$option == sms.sms_emitter_array.option.solved.leave","DismissDialog",,,
+"sms.sms_emitter_array.scene.solved","sms.sms_emitter_array.scene.solved",,"SetShortcut sms.sms_emitter_array.option.solved.leave ""ESCAPE""","You approach the emitter array, but do not receive a connection request.
 
-There's nothing more to be done here.",defaultLeave:Leave,
-sms_RemoteBeaconShielded,OpenInteractionDialog,"$market.id == sms_remote_beacon score:100
-$market.sms_HasShield
-",,This planet is encased by a massive barrier. Further interaction is impossible while the shield is deployed.,,
-sms_RemoteBeaconNoShieldUnlooted,OpenInteractionDialog,"$market.id == sms_remote_beacon score:100
+There's nothing more to be done here.","sms.sms_emitter_array.option.solved.leave:Leave",
+"sms.sms_remote_beacon.open.shielded","OpenInteractionDialog","$market.id == sms_remote_beacon score:100
+$market.sms_HasShield","FireAll sms.sms_remote_beacon.scene.shielded",,,
+"sms.sms_remote_beacon.open.unlooted","OpenInteractionDialog","$market.id == sms_remote_beacon score:100
 !$market.sms_HasShield
-!$global.sms_LootedRemoteBeacon","AddTextSmall ""A wave of uneasiness washes over you, as if proceeding could launch you into an unpleasant, or even dangerous, situation."" highlight","With the encasing shield gone, your fleet advances toward the planet.
+!$global.sms_LootedRemoteBeacon","FireAll sms.sms_remote_beacon.scene.unlooted",,,
+"sms.sms_remote_beacon.scene.shielded","sms.sms_remote_beacon.scene.shielded",,,"This planet is encased by a massive barrier. Further interaction is impossible while the shield is deployed.",,
+"sms.sms_remote_beacon.choice.unlooted.take_a_shuttle_down_to_the_facility","DialogOptionSelected","$option == sms.sms_remote_beacon.option.unlooted.take_a_shuttle_down_to_the_facility","FireAll sms.sms_remote_beacon.scene.groundapproach",,,
+"sms.sms_remote_beacon.choice.unlooted.leave_for_now","DialogOptionSelected","$option == sms.sms_remote_beacon.option.unlooted.leave_for_now","DismissDialog",,,
+"sms.sms_remote_beacon.scene.unlooted","sms.sms_remote_beacon.scene.unlooted",,"AddTextSmall ""A wave of uneasiness washes over you, as if proceeding could launch you into an unpleasant, or even dangerous, situation."" highlight
+SetShortcut sms.sms_remote_beacon.option.unlooted.leave_for_now ""ESCAPE""","With the encasing shield gone, your fleet advances toward the planet.
 
 It's almost entirely barren, little more than a featureless space rock, with hardly anything to observe outside the stray indent from a smaller rock -- a sure indicator that the barrier, at least on a geological level, was a recent addition.
 
@@ -52,77 +214,50 @@ You're just about to delegate the task of combing through what little there is t
 
 ""What are your orders, chief?"" An impatient voice rings out on comms.
 
-Whatever you're about to find down there could be a monumental discovery. And you couldn't in good conscience risk a technologically-inexperienced team of salvors, known for destroying as much high-tech salvage as they haul back, potentially breaking things. You're determined to personally oversee at least this initial excursion.
-
-","sms_oRemoteBeaconNoShieldUnlooted:Take a shuttle down to the facility
-defaultLeave:Leave, for now",
-sms_RemoteBeaconNoShieldUnlooted2,DialogOptionSelected,$option == sms_oRemoteBeaconNoShieldUnlooted,ShowImageVisual abandoned_station3,"With your personal bodyguards and a small team of your most experienced engineers, you head toward the isolated facility.
+Whatever you're about to find down there could be a monumental discovery. And you couldn't in good conscience risk a technologically-inexperienced team of salvors, known for destroying as much high-tech salvage as they haul back, potentially breaking things. You're determined to personally oversee at least this initial excursion.","sms.sms_remote_beacon.option.unlooted.take_a_shuttle_down_to_the_facility:Take a shuttle down to the facility
+sms.sms_remote_beacon.option.unlooted.leave_for_now:Leave, for now",
+"sms.sms_remote_beacon.choice.groundapproach.continue","DialogOptionSelected","$option == sms.sms_remote_beacon.option.groundapproach.continue","FireAll sms.sms_remote_beacon.scene.containerapproach",,,
+"sms.sms_remote_beacon.scene.groundapproach","sms.sms_remote_beacon.scene.groundapproach",,"ShowImageVisual abandoned_station3","With your personal bodyguards and a small team of your most experienced engineers, you head toward the isolated facility.
 
 On the ground, through a sheathe of darkness penetrated by nothing except the tac-lights on your helmets, you carefully make your way to the structure's only opening, which would have been a door did it not lack the door part thereof.
 
-It's equally as dark inside, and just as abandoned as the calculations predicted. Curiously, there aren't even any light fixtures or emplacements capable of holding light fixtures. As you wander about, you notice a few other peculiarities. Scattered throughout are desks, cabinets, and counter-tops laden with assorted but clearly incongruous equipment, among them ship repair tools married to small-arms weapons, and antimatter fuel in non-Domain-standard containers haphazardly laid about among piles of long-expired computer chips. In another section, you find what appears to be a pitcher of inert liquid resting atop some sort of dining table, but there's no evidence that any food, perishable or otherwise, ever made its way here. And you can't find a single chair anywhere.
-
-
-
-",sms_oRemoteBeaconNoShieldUnlooted2:Continue,
-sms_RemoteBeaconNoShieldUnlooted3,DialogOptionSelected,$option == sms_oRemoteBeaconNoShieldUnlooted2,,"""Captain, over here!""
+It's equally as dark inside, and just as abandoned as the calculations predicted. Curiously, there aren't even any light fixtures or emplacements capable of holding light fixtures. As you wander about, you notice a few other peculiarities. Scattered throughout are desks, cabinets, and counter-tops laden with assorted but clearly incongruous equipment, among them ship repair tools married to small-arms weapons, and antimatter fuel in non-Domain-standard containers haphazardly laid about among piles of long-expired computer chips. In another section, you find what appears to be a pitcher of inert liquid resting atop some sort of dining table, but there's no evidence that any food, perishable or otherwise, ever made its way here. And you can't find a single chair anywhere.","sms.sms_remote_beacon.option.groundapproach.continue:Continue",
+"sms.sms_remote_beacon.choice.containerapproach.loot_the_container","DialogOptionSelected","$option == sms.sms_remote_beacon.option.containerapproach.loot_the_container","AddRemoveAnyItem SPECIAL sms_pseudocore_amplifier 1
+$global.sms_LootedRemoteBeacon = true
+FireAll sms.sms_remote_beacon.scene.containerlooted",,,
+"sms.sms_remote_beacon.scene.containerapproach","sms.sms_remote_beacon.scene.containerapproach",,,"""Captain, over here!""
 
 One of your engineers is hovering over a secure travel-size container resting in the corner of an otherwise empty closet. The words ""PROTOTYPE - NOT WORKING"" -- the only words in the entire facility -- are scrawled diagonally in black ink across the top of the box.
 
-The security lock on the container indicates that it's been tampered with. It's unlocked.
-
-",sms_oRemoteBeaconNoShieldUnlooted3:Loot the container,
-sms_RemoteBeaconNoShieldUnlooted4,DialogOptionSelected,$option == sms_oRemoteBeaconNoShieldUnlooted3,"AddRemoveAnyItem SPECIAL sms_pseudocore_amplifier 1
-$global.sms_LootedRemoteBeacon = true",You find an odd device inside. You'll have to investigate it later.,sms_oRemoteBeaconNoShieldUnlooted4:Loot the rest of the facility,
-sms_RemoteBeaconNoShieldUnlooted5,DialogOptionSelected,$option == sms_oRemoteBeaconNoShieldUnlooted4,sms_cRemoteBeaconAdditionalLoot,,,
-sms_RemoteBeaconNoShieldLootPicked,sms_tRemoteBeaconNoShieldLootPicked,,sms_cRemoteBeaconPostLoot,"Although you thoroughly investigate the remainder of the facility, you don't find anything else of interest, nor does the salvage team sent in after you.",defaultLeave:Leave,
-sms_RemoteBeaconBeginFight,BeginFleetEncounter,"$fleetType == sms_RemoteBeaconDefender score:1000
-!$sms_FleetSeen",$sms_FleetSeen = true,"Not an hour after you give the order to leave the planet behind, your radars begin frantically alerting you to the presence of dozens of unidentified vessels that had previously been lying in wait, scattered across the countless darkened craters on the planet's surface.
-
-Did your arrival at the facility trip an automated beacon within? Or were they alerted to the commotion of your fleet's drive bubble?
-
-It's too late to make amends now. A hostile swarm of ships is rapidly closing in on your location.",,
-sms_ConcealedStationFirstTime,OpenInteractionDialog,"$customType == sms_concealed_station score:100
+The security lock on the container indicates that it's been tampered with. It's unlocked.","sms.sms_remote_beacon.option.containerapproach.loot_the_container:Loot the container",
+"sms.sms_remote_beacon.choice.containerlooted.loot_the_rest_of_the_facility","DialogOptionSelected","$option == sms.sms_remote_beacon.option.containerlooted.loot_the_rest_of_the_facility","sms_cRemoteBeaconAdditionalLoot",,,
+"sms.sms_remote_beacon.scene.containerlooted","sms.sms_remote_beacon.scene.containerlooted",,,"You find an odd device inside. You'll have to investigate it later.","sms.sms_remote_beacon.option.containerlooted.loot_the_rest_of_the_facility:Loot the rest of the facility",
+"sms.sms_concealed_station.open.firstvisit","OpenInteractionDialog","$customType == sms_concealed_station score:100
 !$global.sms_SeenConcealedStation
-!$entity.sms_SeenMessage",ShowDefaultVisual,"Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
+!$entity.sms_SeenMessage","ShowDefaultVisual
+FireAll sms.sms_concealed_station.scene.firstcontact",,,
+"sms.sms_concealed_station.open.unseenmessage","OpenInteractionDialog","$customType == sms_concealed_station score:100
+$global.sms_SeenConcealedStation
+!$entity.sms_SeenMessage","ShowDefaultVisual
+FireAll sms.sms_concealed_station.scene.unseenmessage",,,
+"sms.sms_concealed_station.open.seenmessage","OpenInteractionDialog","$customType == sms_concealed_station score:100
+$entity.sms_SeenMessage","ShowDefaultVisual
+FireAll sms.sms_concealed_station.scene.seenmessage",,,
+"sms.sms_concealed_station.choice.firstcontact.can_you_decode_the_message","DialogOptionSelected","$option == sms.sms_concealed_station.option.firstcontact.can_you_decode_the_message","FireAll sms.sms_concealed_station.scene.decoderequest",,,
+"sms.sms_concealed_station.scene.firstcontact","sms.sms_concealed_station.scene.firstcontact",,,"Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
 
 Before you can delegate a salvage team to a routine expedition, your comms officer addresses you.
 
-""$PlayerSirOrMadam, I'm picking up something on comms. Looks like a hyperwave transmission stuck on repeat. It's coming from the station -- I suspect there may be a relay inside.""","sms_oConcealedStationDecode:""Can you decode the message?""",
-sms_ConcealedStationDecode,DialogOptionSelected,$option == sms_oConcealedStationDecode,,"Your comms officer frowns a bit. ""That's the thing, Captain. It seems to be encrypted. I can try to decrypt it, but it'll take some time and I'll need some assistance.""","sms_oConcealedStationDecode2:""Do that.""",
-sms_ConcealedStationDecode2,DialogOptionSelected,$option == sms_oConcealedStationDecode2,,"On your orders, a small team of scientists and mathematicians pulled from your crew reserves assembles to decode the encrypted message.
+""$PlayerSirOrMadam, I'm picking up something on comms. Looks like a hyperwave transmission stuck on repeat. It's coming from the station -- I suspect there may be a relay inside.""","sms.sms_concealed_station.option.firstcontact.can_you_decode_the_message:Can you decode the message?",
+"sms.sms_concealed_station.choice.decoderequest.do_that","DialogOptionSelected","$option == sms.sms_concealed_station.option.decoderequest.do_that","FireAll sms.sms_concealed_station.scene.decoderesult",,,
+"sms.sms_concealed_station.scene.decoderequest","sms.sms_concealed_station.scene.decoderequest",,,"Your comms officer frowns a bit. ""That's the thing, Captain. It seems to be encrypted. I can try to decrypt it, but it'll take some time and I'll need some assistance.""","sms.sms_concealed_station.option.decoderequest.do_that:Do that.",
+"sms.sms_concealed_station.choice.decoderesult.what_s_the_message","DialogOptionSelected","$option == sms.sms_concealed_station.option.decoderesult.what_s_the_message","FireAll sms.sms_concealed_station.scene.displayfirstmessage",,,
+"sms.sms_concealed_station.scene.decoderesult","sms.sms_concealed_station.scene.decoderesult",,,"On your orders, a small team of scientists and mathematicians pulled from your crew reserves assembles to decode the encrypted message.
 
 After a few brief minutes, you comms officer returns to you.
 
-""Turns out the message wasn't encrypted after all. It was just sent using an outdated protocol, except the streams were being transmitted in reverse order. That explains why our receiver thought it was corrupted.""","sms_oConcealedStationDecode3:""What's the message?""",
-sms_ConcealedStationDecode3,DialogOptionSelected,$option == sms_oConcealedStationDecode3,"sms_cConcealedStationShowMessage
-$global.sms_SeenConcealedStation = true
-$entity.sms_SeenMessage = true
-$global.sms_NumMessagesSeen++
-","One of the members of the impromptu assembly nods. ""Here, take a look. It's some sort of... salvage log. Probably just happened to be the last thing on the station's transmit queue before it stopped working. Could be dozens of cycles old.""","sms_oConcealedStationBeginSalvage:Assess the station for salvage
-defaultLeave:Leave",
-sms_ConcealedStationUnseenMessage,OpenInteractionDialog,"$customType == sms_concealed_station score:100
-$global.sms_SeenConcealedStation
-!$entity.sms_SeenMessage",ShowDefaultVisual,"Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
-
-It's broadcasting a message on repeat. Your comms officer mentions that while it's using the same odd protocol as a similar station you previously visited, the transmission itself is different. ",sms_oConcealedStationShowMessage:Have your comms officer display the message,
-sms_ConcealedStationUnseenMessage2,DialogOptionSelected,$option == sms_oConcealedStationShowMessage,"sms_cConcealedStationShowMessage
-$entity.sms_SeenMessage = true
-$global.sms_NumMessagesSeen++
-",,"sms_oConcealedStationBeginSalvage:Assess the station for salvage
-defaultLeave:Leave",
-sms_ConcealedStationSeenMessage,OpenInteractionDialog,"$customType == sms_concealed_station score:100
-$entity.sms_SeenMessage","ShowDefaultVisual
-","Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
-
-It's broadcasting a message on repeat, one that you've already received.
-","sms_oConcealedStationReplayMessage:Replay the message
-sms_oConcealedStationBeginSalvage:Assess the station for salvage
-defaultLeave:Leave",
-sms_ConcealedStationReplayMessage,DialogOptionSelected,$option == sms_oConcealedStationReplayMessage,"sms_cConcealedStationShowMessage
-",,"sms_oConcealedStationBeginSalvage:Assess the station for salvage
-defaultLeave:Leave",
-sms_ConcealedStationBeginSalvageDef,DialogOptionSelected,"$option == sms_oConcealedStationBeginSalvage
+""Turns out the message wasn't encrypted after all. It was just sent using an outdated protocol, except the streams were being transmitted in reverse order. That explains why our receiver thought it was corrupted.""","sms.sms_concealed_station.option.decoderesult.what_s_the_message:What's the message?",
+"sms.sms_concealed_station.choice.displayfirstmessage.assess_the_station_for_salvage.branch.1","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayfirstmessage.assess_the_station_for_salvage
 !$defenderFleetDefeated
 !HostileFleetNearbyAndAware","$salvageLeaveText = Leave
 SalvageGenFromSeed
@@ -132,158 +267,206 @@ SalvageDefenderInteraction","As you pull in closer for a salvage assessment, sev
 
 The ships emerging from the horizon comprise an incoherent assortment of tech levels and design philosophies. Moreover, most are what you recognize to be conventionally crewed ships. What would an entire fleet of manned vessels be doing out here, if not amidst its own salvage expedition?
 
-The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.",defaultLeave:Leave,
-sms_ConcealedStationBeginSalvageHostileNearby,DialogOptionSelected,"$option == sms_oConcealedStationBeginSalvage
-HostileFleetNearbyAndAware",,"A nearby hostile fleet is tracking your movements, making exploration impossible.",defaultLeave:Leave,
-sms_ConcealedStationBeginSalvage,DialogOptionSelected,"$option == sms_oConcealedStationBeginSalvage
+The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.displayfirstmessage.assess_the_station_for_salvage.branch.2","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayfirstmessage.assess_the_station_for_salvage
+HostileFleetNearbyAndAware",,"A nearby hostile fleet is tracking your movements, making exploration impossible.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.displayfirstmessage.assess_the_station_for_salvage.branch.3","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayfirstmessage.assess_the_station_for_salvage
 !HostileFleetNearbyAndAware
-$defenderFleetDefeated",FireBest BeginSalvage,,,
-sms_ConcealedStationBeginSalvageFromDef,BeginSalvage,"$customType == sms_concealed_station score:100
+$defenderFleetDefeated","FireBest BeginSalvage",,,
+"sms.sms_concealed_station.choice.displayfirstmessage.leave","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayfirstmessage.leave","DismissDialog",,,
+"sms.sms_concealed_station.scene.displayfirstmessage","sms.sms_concealed_station.scene.displayfirstmessage",,"sms_cConcealedStationShowMessage
+$global.sms_SeenConcealedStation = true
+$entity.sms_SeenMessage = true
+$global.sms_NumMessagesSeen++","One of the members of the impromptu assembly nods. ""Here, take a look. It's some sort of... salvage log. Probably just happened to be the last thing on the station's transmit queue before it stopped working. Could be dozens of cycles old.""",,
+"sms.sms_concealed_station.scene.displayfirstmessage.options.1","sms.sms_concealed_station.scene.displayfirstmessage","!$defenderFleetDefeated
+!HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.displayfirstmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.displayfirstmessage.options.2","sms.sms_concealed_station.scene.displayfirstmessage","HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.displayfirstmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.displayfirstmessage.options.3","sms.sms_concealed_station.scene.displayfirstmessage","!HostileFleetNearbyAndAware
+$defenderFleetDefeated",,,"sms.sms_concealed_station.option.displayfirstmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.displayfirstmessage.options.4","sms.sms_concealed_station.scene.displayfirstmessage",,"SetShortcut sms.sms_concealed_station.option.displayfirstmessage.leave ""ESCAPE""",,"sms.sms_concealed_station.option.displayfirstmessage.leave:Leave",
+"sms.sms_concealed_station.choice.unseenmessage.have_your_comms_officer_display_the_message","DialogOptionSelected","$option == sms.sms_concealed_station.option.unseenmessage.have_your_comms_officer_display_the_message","FireAll sms.sms_concealed_station.scene.displayunseenmessage",,,
+"sms.sms_concealed_station.choice.unseenmessage.assess_the_station_for_salvage.branch.1","DialogOptionSelected","$option == sms.sms_concealed_station.option.unseenmessage.assess_the_station_for_salvage
+!$defenderFleetDefeated
+!HostileFleetNearbyAndAware","$salvageLeaveText = Leave
+SalvageGenFromSeed
+SalvageDefenderInteraction","As you pull in closer for a salvage assessment, several unidentified energy signatures appear on your radar to be closing in on your location.
+
+""$PlayerSirOrMadam, looks like automated defenses. They're protecting the site; you'll have to -- hold on --""
+
+The ships emerging from the horizon comprise an incoherent assortment of tech levels and design philosophies. Moreover, most are what you recognize to be conventionally crewed ships. What would an entire fleet of manned vessels be doing out here, if not amidst its own salvage expedition?
+
+The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.unseenmessage.assess_the_station_for_salvage.branch.2","DialogOptionSelected","$option == sms.sms_concealed_station.option.unseenmessage.assess_the_station_for_salvage
+HostileFleetNearbyAndAware",,"A nearby hostile fleet is tracking your movements, making exploration impossible.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.unseenmessage.assess_the_station_for_salvage.branch.3","DialogOptionSelected","$option == sms.sms_concealed_station.option.unseenmessage.assess_the_station_for_salvage
+!HostileFleetNearbyAndAware
+$defenderFleetDefeated","FireBest BeginSalvage",,,
+"sms.sms_concealed_station.choice.unseenmessage.leave","DialogOptionSelected","$option == sms.sms_concealed_station.option.unseenmessage.leave","DismissDialog",,,
+"sms.sms_concealed_station.scene.unseenmessage","sms.sms_concealed_station.scene.unseenmessage",,,"Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
+
+It's broadcasting a message on repeat. Your comms officer mentions that while it's using the same odd protocol as a similar station you previously visited, the transmission itself is different.","sms.sms_concealed_station.option.unseenmessage.have_your_comms_officer_display_the_message:Have your comms officer display the message",
+"sms.sms_concealed_station.scene.unseenmessage.options.1","sms.sms_concealed_station.scene.unseenmessage","!$defenderFleetDefeated
+!HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.unseenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.unseenmessage.options.2","sms.sms_concealed_station.scene.unseenmessage","HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.unseenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.unseenmessage.options.3","sms.sms_concealed_station.scene.unseenmessage","!HostileFleetNearbyAndAware
+$defenderFleetDefeated",,,"sms.sms_concealed_station.option.unseenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.unseenmessage.options.4","sms.sms_concealed_station.scene.unseenmessage",,"SetShortcut sms.sms_concealed_station.option.unseenmessage.leave ""ESCAPE""",,"sms.sms_concealed_station.option.unseenmessage.leave:Leave",
+"sms.sms_concealed_station.choice.displayunseenmessage.assess_the_station_for_salvage.branch.1","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayunseenmessage.assess_the_station_for_salvage
+!$defenderFleetDefeated
+!HostileFleetNearbyAndAware","$salvageLeaveText = Leave
+SalvageGenFromSeed
+SalvageDefenderInteraction","As you pull in closer for a salvage assessment, several unidentified energy signatures appear on your radar to be closing in on your location.
+
+""$PlayerSirOrMadam, looks like automated defenses. They're protecting the site; you'll have to -- hold on --""
+
+The ships emerging from the horizon comprise an incoherent assortment of tech levels and design philosophies. Moreover, most are what you recognize to be conventionally crewed ships. What would an entire fleet of manned vessels be doing out here, if not amidst its own salvage expedition?
+
+The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.displayunseenmessage.assess_the_station_for_salvage.branch.2","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayunseenmessage.assess_the_station_for_salvage
+HostileFleetNearbyAndAware",,"A nearby hostile fleet is tracking your movements, making exploration impossible.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.displayunseenmessage.assess_the_station_for_salvage.branch.3","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayunseenmessage.assess_the_station_for_salvage
+!HostileFleetNearbyAndAware
+$defenderFleetDefeated","FireBest BeginSalvage",,,
+"sms.sms_concealed_station.choice.displayunseenmessage.leave","DialogOptionSelected","$option == sms.sms_concealed_station.option.displayunseenmessage.leave","DismissDialog",,,
+"sms.sms_concealed_station.scene.displayunseenmessage","sms.sms_concealed_station.scene.displayunseenmessage",,"sms_cConcealedStationShowMessage
+$entity.sms_SeenMessage = true
+$global.sms_NumMessagesSeen++",,,
+"sms.sms_concealed_station.scene.displayunseenmessage.options.1","sms.sms_concealed_station.scene.displayunseenmessage","!$defenderFleetDefeated
+!HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.displayunseenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.displayunseenmessage.options.2","sms.sms_concealed_station.scene.displayunseenmessage","HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.displayunseenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.displayunseenmessage.options.3","sms.sms_concealed_station.scene.displayunseenmessage","!HostileFleetNearbyAndAware
+$defenderFleetDefeated",,,"sms.sms_concealed_station.option.displayunseenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.displayunseenmessage.options.4","sms.sms_concealed_station.scene.displayunseenmessage",,"SetShortcut sms.sms_concealed_station.option.displayunseenmessage.leave ""ESCAPE""",,"sms.sms_concealed_station.option.displayunseenmessage.leave:Leave",
+"sms.sms_concealed_station.choice.seenmessage.replay_the_message","DialogOptionSelected","$option == sms.sms_concealed_station.option.seenmessage.replay_the_message","sms_cConcealedStationShowMessage",,,
+"sms.sms_concealed_station.choice.seenmessage.assess_the_station_for_salvage.branch.1","DialogOptionSelected","$option == sms.sms_concealed_station.option.seenmessage.assess_the_station_for_salvage
+!$defenderFleetDefeated
+!HostileFleetNearbyAndAware","$salvageLeaveText = Leave
+SalvageGenFromSeed
+SalvageDefenderInteraction","As you pull in closer for a salvage assessment, several unidentified energy signatures appear on your radar to be closing in on your location.
+
+""$PlayerSirOrMadam, looks like automated defenses. They're protecting the site; you'll have to -- hold on --""
+
+The ships emerging from the horizon comprise an incoherent assortment of tech levels and design philosophies. Moreover, most are what you recognize to be conventionally crewed ships. What would an entire fleet of manned vessels be doing out here, if not amidst its own salvage expedition?
+
+The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.seenmessage.assess_the_station_for_salvage.branch.2","DialogOptionSelected","$option == sms.sms_concealed_station.option.seenmessage.assess_the_station_for_salvage
+HostileFleetNearbyAndAware",,"A nearby hostile fleet is tracking your movements, making exploration impossible.","defaultLeave:Leave",
+"sms.sms_concealed_station.choice.seenmessage.assess_the_station_for_salvage.branch.3","DialogOptionSelected","$option == sms.sms_concealed_station.option.seenmessage.assess_the_station_for_salvage
+!HostileFleetNearbyAndAware
+$defenderFleetDefeated","FireBest BeginSalvage",,,
+"sms.sms_concealed_station.choice.seenmessage.leave","DialogOptionSelected","$option == sms.sms_concealed_station.option.seenmessage.leave","DismissDialog",,,
+"sms.sms_concealed_station.scene.seenmessage","sms.sms_concealed_station.scene.seenmessage",,,"Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
+
+It's broadcasting a message on repeat, one that you've already received.","sms.sms_concealed_station.option.seenmessage.replay_the_message:Replay the message",
+"sms.sms_concealed_station.scene.seenmessage.options.1","sms.sms_concealed_station.scene.seenmessage","!$defenderFleetDefeated
+!HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.seenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.seenmessage.options.2","sms.sms_concealed_station.scene.seenmessage","HostileFleetNearbyAndAware",,,"sms.sms_concealed_station.option.seenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.seenmessage.options.3","sms.sms_concealed_station.scene.seenmessage","!HostileFleetNearbyAndAware
+$defenderFleetDefeated",,,"sms.sms_concealed_station.option.seenmessage.assess_the_station_for_salvage:Assess the station for salvage",
+"sms.sms_concealed_station.scene.seenmessage.options.4","sms.sms_concealed_station.scene.seenmessage",,"SetShortcut sms.sms_concealed_station.option.seenmessage.leave ""ESCAPE""",,"sms.sms_concealed_station.option.seenmessage.leave:Leave",
+"sms.sms_concealed_station.handler.salvaged","PostSalvagePerform","$customType == sms_concealed_station score:100
+!$sms_ProcessedSalvagedStation","$sms_ProcessedSalvagedStation = true
+sms_cNotifyStationSalvaged
+FireBest PostSalvagePerform",,,
+"sms.sms_insurance_fleet.open.comms","OpenCommLink","$entity.sms_InsuranceFleet score:1000
+!$entity.ignorePlayerCommRequests","$entity.ignorePlayerCommRequests = true
+FireAll sms.sms_insurance_fleet.scene.opening",,,
+"sms.sms_insurance_fleet.choice.opening.i_was_never_given_any_contract_to_read","DialogOptionSelected","$option == sms.sms_insurance_fleet.option.opening.i_was_never_given_any_contract_to_read","FireAll sms.sms_insurance_fleet.scene.neverread",,,
+"sms.sms_insurance_fleet.choice.opening.so_what_now","DialogOptionSelected","$option == sms.sms_insurance_fleet.option.opening.so_what_now","FireAll sms.sms_insurance_fleet.scene.sowhatnow",,,
+"sms.sms_insurance_fleet.scene.opening","sms.sms_insurance_fleet.scene.opening",,"SetShortcut cutCommLinkNoText ""ESCAPE""",,"sms.sms_insurance_fleet.option.opening.i_was_never_given_any_contract_to_read:I was never given any contract to read.
+sms.sms_insurance_fleet.option.opening.so_what_now:So what now?
+cutCommLinkNoText:Cut the comms link and power up weapons",
+"sms.sms_insurance_fleet.choice.neverread.continue","DialogOptionSelected","$option == sms.sms_insurance_fleet.option.neverread.continue","FireAll sms.sms_insurance_fleet.scene.collection",,,
+"sms.sms_insurance_fleet.scene.neverread","sms.sms_insurance_fleet.scene.neverread",,,"""Well, I guess that's unfortunate,"" $heOrShe responds almost instantly, and in such a manner that you feel that this might not be the first time $heOrShe's used those exact words.","sms.sms_insurance_fleet.option.neverread.continue:Continue",
+"sms.sms_insurance_fleet.choice.sowhatnow.continue","DialogOptionSelected","$option == sms.sms_insurance_fleet.option.sowhatnow.continue","FireAll sms.sms_insurance_fleet.scene.collection",,,
+"sms.sms_insurance_fleet.scene.sowhatnow","sms.sms_insurance_fleet.scene.sowhatnow",,,"""Well, now I've come to collect.""","sms.sms_insurance_fleet.option.sowhatnow.continue:Continue",
+"sms.sms_insurance_fleet.choice.collection.no_deal","DialogOptionSelected","$option == sms.sms_insurance_fleet.option.collection.no_deal","FireAll sms.sms_insurance_fleet.scene.refusal",,,
+"sms.sms_insurance_fleet.scene.collection","sms.sms_insurance_fleet.scene.collection",,"sms_cInsuranceFraudListShips
+SetShortcut cutCommLinkNoText ""ESCAPE""","""Here is a list of ships currently in your fleet for which you've claimed an insurance payout under the category 'total loss.'""
+
+An image appears on your comms visual:","sms_oInsuranceForfeit:Forfeit the recovered ships
+sms.sms_insurance_fleet.option.collection.no_deal:No deal.
+cutCommLinkNoText:Cut the comms link and power up weapons",
+"sms.sms_insurance_fleet.scene.refusal","sms.sms_insurance_fleet.scene.refusal",,"SetShortcut cutCommLinkNoText ""ESCAPE""","""Then goodbye, $player.name.""","cutCommLinkNoText:Cut the comms link",
+"sms.sms_insurance_fleet.scene.forfeited","sms.sms_insurance_fleet.scene.forfeited",,"SetShortcut cutCommLinkNoText ""ESCAPE""","""Ah, I knew you'd see reason.""
+
+You imagine a faint smile appearing over $hisOrHer lips as $heOrShe closes the comms on $hisOrHer end.","cutCommLinkNoText:Cut the comms link",
+"sms.sms_insurance_fleet.handler.hail","BeginFleetEncounter","$sms_InsuranceFleet score:1000
+!$ignorePlayerCommRequests","AddText ""You're being hailed by the $faction $otherShipOrFleet."" $faction.baseColor
+$hailing = true 0",,,
+"sms.sms_insurance_fleet.handler.forfeit","DialogOptionSelected","$option == sms_oInsuranceForfeit","sms_cInsuranceFraudForfeit
+FireAll sms.sms_insurance_fleet.scene.forfeited",,,
+"sms.sms_blank_construct.open.dispatch","sms_tBlankConstructClicked",,"FireAll sms.sms_blank_construct.scene.dispatch",,,
+"sms.sms_blank_construct.scene.dispatch","sms.sms_blank_construct.scene.dispatch",,"sms_cBlankConstruct",,,
+"sms.sms_pseudocore_uplink.open.dispatch","sms_tPseudocoreUplinkClicked",,"FireAll sms.sms_pseudocore_uplink.scene.dispatch",,,
+"sms.sms_pseudocore_uplink.scene.dispatch","sms.sms_pseudocore_uplink.scene.dispatch",,"sms_cPseudocoreUplink",,,
+"sms.sms_remote_beacon_loot_result.open.completed","sms_tRemoteBeaconNoShieldLootPicked",,"FireAll sms.sms_remote_beacon_loot_result.scene.completed",,,
+"sms.sms_remote_beacon_loot_result.scene.completed","sms.sms_remote_beacon_loot_result.scene.completed",,"sms_cRemoteBeaconPostLoot","Although you thoroughly investigate the remainder of the facility, you don't find anything else of interest, nor does the salvage team sent in after you.","defaultLeave:Leave",
+"sms.sms_remote_beacon_defender_encounter.open.arrival","BeginFleetEncounter","$fleetType == sms_RemoteBeaconDefender score:1000
+!$sms_FleetSeen","FireAll sms.sms_remote_beacon_defender_encounter.scene.arrival",,,
+"sms.sms_remote_beacon_defender_encounter.scene.arrival","sms.sms_remote_beacon_defender_encounter.scene.arrival",,"$sms_FleetSeen = true","Not an hour after you give the order to leave the planet behind, your radars begin frantically alerting you to the presence of dozens of unidentified vessels that had previously been lying in wait, scattered across the countless darkened craters on the planet's surface.
+
+Did your arrival at the facility trip an automated beacon within? Or were they alerted to the commotion of your fleet's drive bubble?
+
+It's too late to make amends now. A hostile swarm of ships is rapidly closing in on your location.",,
+"sms.sms_concealed_station_salvage.open.selecttype","BeginSalvage","$customType == sms_concealed_station score:100
 !HostileFleetNearbyAndAware
 $defenderFleetDefeated
-!$sms_StationUsed",sms_cConcealedStationCheckType,,,
-sms_ConcealedStationHullmodType,sms_tConcealedStationHullmod,,sms_cAddSpecificHullmodClues,"During the initial assessment, you discover a landing area designated ""AUTOMATED SERVICE BAY.""
+!$sms_StationUsed","FireAll sms.sms_concealed_station_salvage.scene.selecttype",,,
+"sms.sms_concealed_station_salvage.scene.selecttype","sms.sms_concealed_station_salvage.scene.selecttype",,"sms_cConcealedStationCheckType",,,
+"sms.sms_concealed_station_hullmod.open.servicebay","sms_tConcealedStationHullmod",,"FireAll sms.sms_concealed_station_hullmod.scene.servicebay",,,
+"sms.sms_concealed_station_hullmod.choice.servicebay.dock_one_of_your_ships_at_the_bay","DialogOptionSelected","$option == sms.sms_concealed_station_hullmod.option.servicebay.dock_one_of_your_ships_at_the_bay","sms_cConcealedStationAddHullmod",,,
+"sms.sms_concealed_station_hullmod.choice.servicebay.ignore_the_bay_for_now","DialogOptionSelected","$option == sms.sms_concealed_station_hullmod.option.servicebay.ignore_the_bay_for_now","SalvageEntity showCost
+FireAll PopulateSalvageOptions2",,,
+"sms.sms_concealed_station_hullmod.scene.servicebay","sms.sms_concealed_station_hullmod.scene.servicebay",,"sms_cAddSpecificHullmodClues","During the initial assessment, you discover a landing area designated ""AUTOMATED SERVICE BAY.""
 
 You remember what you read earlier -- that these bays were supposedly out of service at best and destructive at worst. Still, it's been possibly a hundred cycles since that report -- ample enough time for any pending repairs to have been completed.
 
 You order a small team, selected from among your best repair technicians, down into the landing bay to conduct a more detailed investigation of the area. Their shuttles quickly disappear into the station's vast hull.
 
-When they return, they report that the bay ""seems to be fully functional,"" but that its design is alien to them. One of the surveyors mentions that toward the back of the landing bay was a mountain of eviscerated ship components. Meeting your uneasy gaze, she reassures you: ""I don't think the service bay did that. The damage is too uneven to have been done by a machine -- they were probably salvaged from some shipwreck.""","sms_oConcealedStationAddHullmod:Dock one of your ships at the bay
-sms_oConcealedStationSalvage:Ignore the bay for now",
-sms_ConcealedStationSuperconstructType,sms_tConcealedStationSuperconstruct,,"sms_cConcealedStationAddSuperconstruct
+When they return, they report that the bay ""seems to be fully functional,"" but that its design is alien to them. One of the surveyors mentions that toward the back of the landing bay was a mountain of eviscerated ship components. Meeting your uneasy gaze, she reassures you: ""I don't think the service bay did that. The damage is too uneven to have been done by a machine -- they were probably salvaged from some shipwreck.""","sms.sms_concealed_station_hullmod.option.servicebay.dock_one_of_your_ships_at_the_bay:Dock one of your ships at the bay
+sms.sms_concealed_station_hullmod.option.servicebay.ignore_the_bay_for_now:Ignore the bay for now",
+"sms.sms_concealed_station_superconstruct.open.salvage","sms_tConcealedStationSuperconstruct",,"FireAll sms.sms_concealed_station_superconstruct.scene.salvage",,,
+"sms.sms_concealed_station_superconstruct.scene.salvage","sms.sms_concealed_station_superconstruct.scene.salvage",,"sms_cConcealedStationAddSuperconstruct
 SalvageEntity showCost
 FireAll PopulateSalvageOptions2",,,
-sms_ConcealedStationOfficerType,sms_tConcealedStationOfficer,,sms_cConcealedStationAddOfficer,"During the initial assessment, one of your salvors notices a sleeper pod barely attached to one side of the station. Although its still -- barely -- connected, text on its status display indicates that it's been cut off from the station's main power supply for at least 50 cycles.
-
-Miraculously, the pod's backup power seems to have held steady for this entire time. The officer you find inside, while suffering from standard-issue post-cryosleep memory loss, seems to be otherwise fine and offers to join your fleet.",sms_oConcealedStationContinueToSalvage:Continue,
-sms_ConcealedStationSalvage,DialogOptionSelected,$option == sms_oConcealedStationSalvage,"SalvageEntity showCost
+"sms.sms_concealed_station_officer.open.recoveredofficer","sms_tConcealedStationOfficer",,"FireAll sms.sms_concealed_station_officer.scene.recoveredofficer",,,
+"sms.sms_concealed_station_officer.choice.recoveredofficer.continue","DialogOptionSelected","$option == sms.sms_concealed_station_officer.option.recoveredofficer.continue","SalvageEntity showCost
 FireAll PopulateSalvageOptions2",,,
-sms_ConcealedStationAddHullmod,DialogOptionSelected,$option == sms_oConcealedStationAddHullmod,sms_cConcealedStationAddHullmod,,,
-sms_ConcealedStationAddedHullmod,sms_tConcealedStationAddedHullmod,,"AddTextSmall ""$sms_ShipName lost 100% combat readiness"" bad","Your curiosity overcomes your better senses. Landing your personal shuttle into the bay, you watch as the ship you selected is ferried into the designated ""upgrade"" station, following which one of your technicians presses a nearby button, initiating the procedure.
+"sms.sms_concealed_station_officer.scene.recoveredofficer","sms.sms_concealed_station_officer.scene.recoveredofficer",,"sms_cConcealedStationAddOfficer","During the initial assessment, one of your salvors notices a sleeper pod barely attached to one side of the station. Although its still -- barely -- connected, text on its status display indicates that it's been cut off from the station's main power supply for at least 50 cycles.
+
+Miraculously, the pod's backup power seems to have held steady for this entire time. The officer you find inside, while suffering from standard-issue post-cryosleep memory loss, seems to be otherwise fine and offers to join your fleet.","sms.sms_concealed_station_officer.option.recoveredofficer.continue:Continue",
+"sms.sms_concealed_station_hullmod_result.open.rearrangement","sms_tConcealedStationAddedHullmod",,"FireAll sms.sms_concealed_station_hullmod_result.scene.rearrangement",,,
+"sms.sms_concealed_station_hullmod_result.choice.rearrangement.continue","DialogOptionSelected","$option == sms.sms_concealed_station_hullmod_result.option.rearrangement.continue","SalvageEntity showCost
+FireAll PopulateSalvageOptions2",,,
+"sms.sms_concealed_station_hullmod_result.scene.rearrangement","sms.sms_concealed_station_hullmod_result.scene.rearrangement",,"AddTextSmall ""$sms_ShipName lost 100% combat readiness"" bad","Your curiosity overcomes your better senses. Landing your personal shuttle into the bay, you watch as the ship you selected is ferried into the designated ""upgrade"" station, following which one of your technicians presses a nearby button, initiating the procedure.
 
 The tools and machines overseeing the hangar don't move. Instead, a blinding light from underneath flashes through the small grates in the landing pad, once, twice, and finally one last time, before the entire bay gives out. The entire process couldn't have lasted longer than a few seconds.
 
 ""Damage report,"" you spit, while one of your senior technicians hands you a flashlight.
 
-There doesn't seem to be any external damage to your ship, but internal systems have gone haywire. Its scanners are picking up dozens of hostile ships at a distance of less than 10 meters, weapons are offline, engines are randomly stalling. Your engineers reassure you that they'll be able to get the ship back into working order, but it will take some time. It's unclear if your stunt caused any lasting damage or changes to the ship's operating capacity.",sms_oConcealedStationContinueToSalvage:Continue,
-sms_ConcealedStationContinueToSalvage,DialogOptionSelected,$option == sms_oConcealedStationContinueToSalvage,"SalvageEntity showCost
-FireAll PopulateSalvageOptions2",,,
-sms_ConcealedStationSalvaged,PostSalvagePerform,"$customType == sms_concealed_station score:100
-!$sms_ProcessedSalvagedStation","$sms_ProcessedSalvagedStation = true
-sms_cNotifyStationSalvaged
-FireBest PostSalvagePerform",,,
-sms_ConcealedProbeSalvage,TriggerAutomatedDefenses,$customType == sms_concealed_probe score:100,SalvageDefenderInteraction,"As you pull in closer for a salvage assessment, a small number of unidentified energy signatures appear on your radar to be closing in on your location.
+There doesn't seem to be any external damage to your ship, but internal systems have gone haywire. Its scanners are picking up dozens of hostile ships at a distance of less than 10 meters, weapons are offline, engines are randomly stalling. Your engineers reassure you that they'll be able to get the ship back into working order, but it will take some time. It's unclear if your stunt caused any lasting damage or changes to the ship's operating capacity.","sms.sms_concealed_station_hullmod_result.option.rearrangement.continue:Continue",
+"sms.sms_concealed_probe.open.defenses","TriggerAutomatedDefenses","$customType == sms_concealed_probe score:100","FireAll sms.sms_concealed_probe.scene.defenses",,,
+"sms.sms_concealed_probe.scene.defenses","sms.sms_concealed_probe.scene.defenses",,"SalvageDefenderInteraction","As you pull in closer for a salvage assessment, a small number of unidentified energy signatures appear on your radar to be closing in on your location.
 
 ""$PlayerSirOrMadam, looks like automated defenses. They're protecting the site; you'll have to -- hold on --""
 
 You recognize the vessels before you as conventionally crewed ships. What would a small fleet of crewed ships be doing out here, if not amidst its own salvage expedition?
 
 The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.",,
-sms_ConcealedProbeBreadcrumb,CheckSalvageSpecial,$customType == sms_concealed_probe score:100,"sms_cConcealedProbeAddBreadcrumb
+"sms.sms_concealed_probe.handler.addbreadcrumb","CheckSalvageSpecial","$customType == sms_concealed_probe score:100","sms_cConcealedProbeAddBreadcrumb
 ShowDefaultVisual
 FireBest BeginSalvage",,,
-sms_ConcealedProbeTryAddHullmod,DialogOptionSelected,"$option == salSalvage
+"sms.sms_concealed_probe.handler.tryaddhullmod","DialogOptionSelected","$option == salSalvage
 $customType == sms_concealed_probe score:100
 !$sms_TriedToAddHullmod","sms_cConcealedProbeAddHullmod
 $sms_TriedToAddHullmod = true
-SalvageEntity checkAccidents
-",,,
-sms_CuratorGreeting,OpenCommLink,"$faction.id == sms_curator score:1000
-",$entity.ignorePlayerCommRequests = true 1,There is nothing but the faint crackling of static.,cutCommLink:Cut the comm link,
-sms_NucleusFirstTime,OpenInteractionDialog,"$customType == sms_station_nucleus score:100
-!$global.sms_NucleusSeen",ShowDefaultVisual,"Your fleet approaches a massive structure hovering perfectly in place between a closely-orbiting pair of white dwarves. On either side, a transplutonic proboscis curves toward its respective star, drawing in vast amounts of stellar energy.
-
-You settle into a close orbit while scanning the structure for potential points of interest, but find only that the construction is sealed on all sides.
-
-""$PlayerSirOrMadam, I'm detecting vast quantities of hyperwave signals originating from somewhere inside that thing."" One of your officers motions for you to join him at a nearby holoprojector displaying a formless mass of blips and clouds. ""They're being sent out in all directions -- I don't think there's a specific target in mind.""
-
-He continues, ""It's just a garbled mess of data. Incomprehensible.""",sms_oNucleusFirstTime2:Continue,
-sms_NucleusFirstTime2,DialogOptionSelected,$option == sms_oNucleusFirstTime2,,"""Hold on, I think I've got something...
-
-""Ah, there! It's... some sort of connection request. If I'm reading this correctly, it'd -supposedly- allow you to directly link your ship's computer systems with its central cluster, and then you'd -supposedly- be able to issue directives from here.
-
-""Mind you, I'm not convinced that's all there is to this. Seems like a terrible security solution. But as long as our anti-hijacking systems are up-to-date, couldn't hurt to give it a try... right?""","sms_oNucleusFirstTimeAllow:Allow the connection request
-defaultLeave:Leave",
-sms_NucleusFirstTimeAllow,DialogOptionSelected,$option == sms_oNucleusFirstTimeAllow,"$global.sms_NucleusSeen = true
-FireBest sms_tNucleusSelectOption","Almost as soon as you issue the order to accept the incoming request, your comms display flickers in a burst of static. Then, several instructions appear on-screen, prompting you to select one.",,
-sms_NucleusSelectOption,sms_tNucleusSelectOption,!$global.sms_NucleusAdminAccess,FireBest sms_tNucleusPopulateOptions,"---------------------------------------
-
-Welcome back, Curator.",,
-sms_NucleusSelectOptionAdmin,sms_tNucleusSelectOption,$global.sms_NucleusAdminAccess,FireBest sms_tNucleusPopulateOptions,"---------------------------------------
-
-Welcome back, Admin.",,
-sms_NucleusSelectOptionNoGreeting,sms_tNucleusSelectOptionNoGreeting,,FireBest sms_tNucleusPopulateOptions,,,
-sms_NucleusPopulateOptions,sms_tNucleusPopulateOptions,,sms_cNucleusAddOptions,,,
-sms_NucleusSubsequentVisit,OpenInteractionDialog,"$customType == sms_station_nucleus score:100
-$global.sms_NucleusSeen",FireBest sms_tNucleusSelectOption,"As you approach the megastructure, you receive an automated connection request, which you accept.",,
-sms_NucleusCheckBeacons,DialogOptionSelected,$option == sms_oNucleusCheckBeacons,sms_cNucleusCheckBeacons,,sms_oNucleusGoBack:Go back,
-sms_NucleusGoBack,DialogOptionSelected,$option == sms_oNucleusGoBack,FireBest sms_tNucleusSelectOptionNoGreeting,,,
-sms_NucleusUnsealNotShutDown,DialogOptionSelected,"$option == sms_oNucleusOpenStructure
-!$global.sms_NucleusShutDown","AddText ""Error: This command could not be completed\nReason: System is operational"" bad",,sms_oNucleusGoBack:Go back,
-sms_NucleusShutDownNoAdmin,DialogOptionSelected,"$option == sms_oNucleusShutDown
-!$global.sms_NucleusAdminAccess","AddText ""Error: This command could not be completed\nReason: This command requires elevation"" bad",,sms_oNucleusGoBack:Go back,
-sms_NucleusEnableAdmin,DialogOptionSelected,$option == sms_oNucleusAdmin,sms_cNucleusRequestAdmin,,,
-sms_NucleusShutDownAdmin,DialogOptionSelected,"$option == sms_oNucleusShutDown
-$global.sms_NucleusAdminAccess",,Please confirm your instructions.,"sms_oNucleusShutDownConfirm:Confirm
-sms_oNucleusGoBack:Go back",
-sms_NucleusShutDownAdminConfirm,DialogOptionSelected,$option == sms_oNucleusShutDownConfirm,"$global.sms_NucleusShutDown = true
-sms_cPlaySoundExt ui_downgrade_industry 0.5 1.5","Shutting down ...
-
-...
-
-...
-
-Complete.",sms_oNucleusGoBack:Go back,
-sms_NucleusPowerOn,DialogOptionSelected,$option == sms_oNucleusPowerOn,,Please confirm your instructions.,"sms_oNucleusPowerOnConfirm:Confirm
-sms_oNucleusGoBack:Go back",
-sms_oNucleusPowerOnConfirm,DialogOptionSelected,$option == sms_oNucleusPowerOnConfirm,"$global.sms_NucleusShutDown = false
-sms_cPlaySoundExt ui_upgrade_industry 0.5 1.5","Powering on ...
-
-...
-
-...
-
-Complete.",sms_oNucleusGoBack:Go back,
-sms_NucleusUnsealShutDown,DialogOptionSelected,"$option == sms_oNucleusOpenStructure
-$global.sms_NucleusShutDown",,Please confirm your instructions.,"sms_oNucleusUnsealConfirm:Confirm
-sms_oNucleusGoBack:Go back",
-sms_NucleusUnsealConfirm,DialogOptionSelected,$option == sms_oNucleusUnsealConfirm,"$global.sms_NucleusUnsealed = true
-sms_cPlaySoundExt ui_build_industry 0.5 1.5","Releasing seals...
-
-...
-
-...
-
-Complete.",sms_oNucleusGoBack:Go back,
-sms_NucleusAttemptSeal,DialogOptionSelected,$option == sms_oNucleusCloseStructure,,Please confirm your instructions.,"sms_oNucleusSealConfirm:Confirm
-sms_oNucleusGoBack:Go back",
-sms_NucleusAttemptSealConfirm,DialogOptionSelected,$option == sms_oNucleusSealConfirm,"AddText ""Error: This command could not be completed\nReason: Unspecified error, please contact an administrator for assistance"" bad",,sms_oNucleusGoBack:Go back,
-sms_NucleusPowerOnUnsealed,DialogOptionSelected,"$option == sms_oNucleusPowerOn score:100
-$global.sms_NucleusUnsealed","AddText ""Error: This command could not be completed\nReason: Structure is unsealed"" bad",,sms_oNucleusGoBack:Go back,
-sms_NucleusAssessSalvage,DialogOptionSelected,"$option == sms_oNucleusAssessSalvage
-!$defenderFleetDefeated",,"With the megastructure unsealed, several compartments, evenly spaced along either end, expand outward along their center lines to reveal rows of gaping voids. Each of the newly-opened hatches is spacious enough for several of your ships to enter, though from a distance it's impossible to tell what's on the other side.
-
-You order your fleet to approach the structure, but to hold a formation just outside in case you encounter an unexpected greeting party.",sms_oNucleusDefenderContinue:Continue,
-sms_NucleusDefenderContinue,DialogOptionSelected,$option == sms_oNucleusDefenderContinue,"$sms_DefendersTriggered = true
-sms_cGenerateNucleusDefenders
-sms_cNucleusDefenderInteraction","As if on cue, your radar explodes in a frenzy of activity, as unidentified contact after unidentified contact intersects your sensor bubble.
-
-From the depths of hell erupts an unmitigated swarm of sub-capital ships. At once they form a barricade between your fleet and the dormant siphon.
-
-The opposing fleet is defending the megastructure. You'll have to defeat them to proceed, but they won't pursue you should you choose to disengage.",,
-sms_NucleusHasDefenders,OpenInteractionDialog,"$customType == sms_station_nucleus score:100
-$sms_DefendersTriggered
-!$defenderFleetDefeated","sms_cGenerateNucleusDefenders
-sms_cNucleusDefenderInteraction",A massive swarm of automated ships is defending this site. You'll have to deal with it before you can get closer.,,
-sms_NucleusBeatDefenders,BeatDefendersContinue,$customType == sms_station_nucleus score:100,FireBest sms_tNucleusSalvageNoDefender,,,
-sms_NucleusSalvageNoDefenders,DialogOptionSelected,"$option == sms_oNucleusAssessSalvage
-$defenderFleetDefeated",FireBest sms_tNucleusSalvageNoDefender,,,
-sms_NucleusSalvageNoDefenders2,sms_tNucleusSalvageNoDefender,,"$salvageLeaveText = Leave
-SalvageEntity showCost
-FireAll PopulateSalvageOptions2",,,
-sms_NucleusPostSalvage,PostSalvagePerform,$customType == sms_station_nucleus score:100,$sms_NucleusSalvaged = true,,,
-sms_SalvageWreckWithAICore,DialogOptionSelected,"$option == salPerform
-$sms_RecoverableWreckAICoreID != null score:9999999","sms_cAddAICoreFromWreckToLoot
+SalvageEntity checkAccidents",,,
+"sms.sms_curator_greeting.open.hail","OpenCommLink","$faction.id == sms_curator score:1000","$entity.ignorePlayerCommRequests = true 1
+FireAll sms.sms_curator_greeting.scene.static",,,
+"sms.sms_curator_greeting.scene.static","sms.sms_curator_greeting.scene.static",,,"There is nothing but the faint crackling of static.","cutCommLink:Cut the comm link",
+"sms.sms_recoverable_wreck_ai_core.open.salvage","DialogOptionSelected","$option == salPerform
+$sms_RecoverableWreckAICoreID != null score:9999999","FireAll sms.sms_recoverable_wreck_ai_core.scene.salvage",,,
+"sms.sms_recoverable_wreck_ai_core.scene.salvage","sms.sms_recoverable_wreck_ai_core.scene.salvage",,"sms_cAddAICoreFromWreckToLoot
 SalvageEntity performSalvage
-FireBest PostSalvagePerform
-",,,
+FireBest PostSalvagePerform",,,
