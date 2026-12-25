@@ -9,6 +9,7 @@ import shipmastery.Settings;
 import shipmastery.mastery.MasteryDescription;
 import shipmastery.util.Utils;
 
+@SuppressWarnings("unused")
 public class AAFRangeDamage extends ShipSystemEffect {
     static final float[] FLUX_PER_SECOND = new float[] {50f, 100f, 150f, 200f};
     @Override
@@ -35,6 +36,7 @@ public class AAFRangeDamage extends ShipSystemEffect {
         return "ammofeed";
     }
 
+    @SuppressWarnings("unused")
     static class AAFRangeDamageScript extends BaseShipSystemListener {
         final ShipAPI ship;
         final float mult;

@@ -138,11 +138,11 @@ public class LevelUpDialog {
         DialogDismissed listener = new DialogDismissed();
         ReflectionUtils.GenericDialogData data = ReflectionUtils.showGenericDialog("", Utils.getString("misc.confirm"), Utils.getString("misc.cancel"), width, height, listener);
         if (data == null) return;
-        listener.setConfirmButton(data.confirmButton);
+        listener.setConfirmButton(data.confirmButton());
 
         if (isEnhance) {
-            ReflectionUtils.setButtonTextColor(data.confirmButton, Misc.getStoryOptionColor());
-            ReflectionUtils.setButtonColor(data.confirmButton, Misc.getStoryDarkColor());
+            ReflectionUtils.setButtonTextColor(data.confirmButton(), Misc.getStoryOptionColor());
+            ReflectionUtils.setButtonColor(data.confirmButton(), Misc.getStoryDarkColor());
         }
 
         CustomPanelAPI panel = Global.getSettings().createCustom(width, height, null);
@@ -183,11 +183,11 @@ public class LevelUpDialog {
             panel.addUIElement(spInfo).inBL(30f, 50f);
         }
 
-        data.panel.addComponent(panel);
+        data.panel().addComponent(panel);
         ReflectionUtils.invokeMethod(display.getExternalScroller(), "setMaxShadowHeight", 0f);
 
-        updateSelectedLevel(data.confirmButton, displayItem, currentLevel + 1, isEnhance);
-        displayItem.setOnButtonClick(() -> updateSelectedLevel(data.confirmButton, displayItem, currentLevel + 1, isEnhance));
+        updateSelectedLevel(data.confirmButton(), displayItem, currentLevel + 1, isEnhance);
+        displayItem.setOnButtonClick(() -> updateSelectedLevel(data.confirmButton(), displayItem, currentLevel + 1, isEnhance));
     }
 
     private void updateSelectedLevel(ButtonAPI confirmButton, MasteryDisplay display, int level, boolean isEnhance) {

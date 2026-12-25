@@ -32,10 +32,10 @@ import java.util.List;
 public abstract class ReflectionUtils {
 
     private final static MethodHandles.Lookup lookup = MethodHandles.lookup();
-    public static MethodHandle fleetEncounterContextXPGained;
-    public static MethodHandle uiPanelGetParent;
-    public static MethodHandle uiPanelGetChildrenNonCopy;
-    public static MethodHandle createSkillTooltip;
+    public static final MethodHandle fleetEncounterContextXPGained;
+    public static final MethodHandle uiPanelGetParent;
+    public static final MethodHandle uiPanelGetChildrenNonCopy;
+    public static final MethodHandle createSkillTooltip;
     public static final Logger logger = Logger.getLogger(ReflectionUtils.class);
 
     static {
@@ -60,7 +60,7 @@ public abstract class ReflectionUtils {
     }
 
     @SuppressWarnings("unused")
-    public static MethodHandle getCreateSkillTooltip() throws IllegalAccessException {
+    public static MethodHandle getCreateSkillTooltip() {
         if (createSkillTooltip != null) { return createSkillTooltip; }
         for (Object method : ReflectionBridge.getMethods(StandardTooltipV2Expandable.class)) {
             if ("createSkillTooltip".equals(ReflectionBridge.getMethodName(method))
@@ -167,7 +167,7 @@ public abstract class ReflectionUtils {
         }
     }
 
-    public static Object invokeMethodNoCatch(Object o, String methodName, Object... args) throws NoSuchMethodException, IllegalAccessException {
+    public static Object invokeMethodNoCatch(Object o, String methodName, Object... args) {
         return invokeMethodNoCatchExt(o, methodName, false, args);
     }
 
@@ -247,18 +247,7 @@ public abstract class ReflectionUtils {
         }
     }
 
-    public static class GenericDialogData {
-        public final LabelAPI textLabel;
-        public final UIPanelAPI panel;
-        public final UIPanelAPI dialog;
-        public final ButtonAPI confirmButton;
-
-        public GenericDialogData(LabelAPI label, UIPanelAPI panel, UIPanelAPI dialog, ButtonAPI confirmButton) {
-            textLabel = label;
-            this.panel = panel;
-            this.dialog = dialog;
-            this.confirmButton = confirmButton;
-        }
+    public record GenericDialogData(LabelAPI textLabel, UIPanelAPI panel, UIPanelAPI dialog, ButtonAPI confirmButton) {
     }
 
     /** Mimics the conditions for a ship to be able to be restored */

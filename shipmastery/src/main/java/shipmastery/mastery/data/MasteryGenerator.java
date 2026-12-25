@@ -26,6 +26,19 @@ public class MasteryGenerator {
         defaultStrength = info.defaultStrength;
         if (this.params == null || this.params.length == 0) {
             this.params = new String[] {"" + defaultStrength};
+        } else {
+            this.params = this.params.clone();
+            if (this.params[0].startsWith("x")) {
+                String relativeStrength = this.params[0];
+                try {
+                    float multiplier = Float.parseFloat(relativeStrength.substring(1));
+                    this.params[0] = Float.toString(defaultStrength * multiplier);
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException(
+                            "Invalid relative mastery strength '" + relativeStrength + "'; expected x followed by a number",
+                            e);
+                }
+            }
         }
     }
 
@@ -62,7 +75,7 @@ public class MasteryGenerator {
             String optionId,
             int seedPrefix,
             Set<Class<?>> avoidWhenGeneratingRandom,
-            Set<String> paramsToAvoidWhenGenerating) throws InstantiationException, IllegalAccessException, NoSuchMethodException {
+            Set<String> paramsToAvoidWhenGenerating) throws IllegalAccessException, NoSuchMethodException {
         MasteryEffect effect = generateDontInit(spec, level, index, optionId);
 
         if (effect instanceof RandomMastery) {

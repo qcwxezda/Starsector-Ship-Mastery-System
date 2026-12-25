@@ -47,7 +47,6 @@ import shipmastery.data.hullmods.PseudocoreUplinkHullmod;
 import shipmastery.util.CampaignUtils;
 import shipmastery.util.FleetMemberTooltipCreator;
 import shipmastery.util.IntRef;
-import shipmastery.util.OnShipButtonClicked;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.Utils;
 
@@ -72,7 +71,7 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
     private static MethodHandle setMaxShadowHeight = null;
     private static final MethodHandle addTooltipAbove;
     private static final MethodHandles.Lookup lookup = MethodHandles.lookup();
-    public static Logger logger = Logger.getLogger(sms_cPseudocoreUplink.class);
+    public static final Logger logger = Logger.getLogger(sms_cPseudocoreUplink.class);
 
     static {
         try {
@@ -464,17 +463,17 @@ public class sms_cPseudocoreUplink extends BaseCommandPlugin {
     }
 
     private static class CorePickerPlugin extends BaseCustomUIPanelPlugin {
-        List<AICoreOfficerPlugin> corePlugins = new ArrayList<>();
+        final List<AICoreOfficerPlugin> corePlugins = new ArrayList<>();
         List<ButtonAPI> coreButtons = new ArrayList<>();
-        List<String> coreIds = new ArrayList<>();
+        final List<String> coreIds = new ArrayList<>();
 
         List<ButtonAPI> skillButtons = new ArrayList<>();
-        List<UIComponentAPI> skillImages = new ArrayList<>();
-        List<UIComponentAPI> skillEliteIcons = new ArrayList<>();
+        final List<UIComponentAPI> skillImages = new ArrayList<>();
+        final List<UIComponentAPI> skillEliteIcons = new ArrayList<>();
 
-        Map<String, Integer> skillButtonIndicesById = new LinkedHashMap<>();
+        final Map<String, Integer> skillButtonIndicesById = new LinkedHashMap<>();
 
-        Map<FleetMemberAPI, ButtonAPI> fmButtons = new HashMap<>();
+        final Map<FleetMemberAPI, ButtonAPI> fmButtons = new HashMap<>();
 
         LabelAPI skillsTitle;
         int checkedCoreButtonIndex = -1;

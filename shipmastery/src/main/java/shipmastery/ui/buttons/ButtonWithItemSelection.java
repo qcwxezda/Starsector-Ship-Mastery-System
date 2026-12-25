@@ -86,7 +86,7 @@ public abstract class ButtonWithItemSelection<T> extends ButtonWithCost {
                 });
         if (dialogData == null) return;
 
-        confirmButton = dialogData.confirmButton;
+        confirmButton = dialogData.confirmButton();
         confirmButton.setEnabled(false);
         if (isStoryOption) {
             ReflectionUtils.setButtonColor(confirmButton, Misc.getStoryDarkColor());
@@ -130,7 +130,7 @@ public abstract class ButtonWithItemSelection<T> extends ButtonWithCost {
                 });
         panel.addUIElement(buttonsList).inTMid(0f).setXAlignOffset(5f);
         addCostLabels(panel, buttonListWidth, buttonListHeight + 10f);
-        dialogData.panel.addComponent(panel).inTMid(45f);
+        dialogData.panel().addComponent(panel).inTMid(45f);
     }
 
     protected abstract Collection<Item<T>> getEligibleItems();

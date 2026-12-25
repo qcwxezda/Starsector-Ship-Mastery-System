@@ -14,7 +14,7 @@ import shipmastery.util.Utils;
 
 public class WeakerDesignCompromises extends BaseMasteryEffect {
 
-    public static float ENERGY_FLUX_GENERATION_PENALTY_REDUCTION = 0.75f;
+    public static final float ENERGY_FLUX_GENERATION_PENALTY_REDUCTION = 0.75f;
 
     @Override
     public MasteryDescription getDescription(ShipVariantAPI selectedVariant, FleetMemberAPI selectedFleetMember) {

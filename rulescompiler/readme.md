@@ -13,15 +13,28 @@ Run the compiler from the mod root:
 .\gradlew.bat :rulescompiler:compileRules
 ```
 
+By default, generated compiler-owned identifiers are shortened to deterministic,
+unique `sms.<number>` tokens. Use debug mode to emit the readable long forms,
+including option text in generated option and choice-rule identifiers:
+
+```powershell
+.\gradlew.bat :rulescompiler:compileRules -PdebugRules=true
+```
+
+Debug mode is intended for inspecting generated output. It does not rename
+stock triggers, raw-rule IDs, explicit option IDs, command names, or dialogue
+text. The short-name table is rebuilt deterministically for each compilation;
+all generated references use the same mapping.
+
 Do not edit the generated `rules.csv` by hand. Recompile after changing the YAML.
 Run `.\gradlew.bat :rulescompiler:testRules` for compiler regression checks.
 
 ## File structure
 
 The root document has an `interactions` mapping and an optional `rawRules`
-mapping. Each interaction is keyed by a stable ID and contains its trigger,
-optional rule conditions, an ordered scene list, optional start rules, and
-optional trigger-specific handlers:
+mapping. Each interaction is keyed by a stable ID and contains a named scene
+mapping, trigger-specific handlers, or both. Scene interactions may also define a
+default trigger, shared conditions, and optional start rules:
 
 ```yaml
 interactions:
@@ -29,43 +42,71 @@ interactions:
     trigger: OpenInteractionDialog
     condition: "$customType == example_station score:1000"
     scenes:
-      - introduction:
-          text: "The station answers your hail."
-          options:
-            - Continue: mainMenu
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - mainMenu:
-          text: "What would you like to do?"
-          options: []
+      introduction:
+        text: "The station answers your hail."
+        options:
+          - Continue: mainMenu
+          - Leave:
+              script: DismissDialog
+              shortcut: ESC
+      mainMenu:
+        text: "What would you like to do?"
+        options: []
 ```
 
 Interaction and scene names should be stable identifiers using letters,
-digits, and underscores. The scene list order determines scene compilation
-order; option and start order also follow their YAML mapping/list order. Existing
-map-form `scenes` inputs remain accepted for compatibility, but new stories
-should use the list form.
+digits, and underscores. Define `scenes` and `starts` as mappings so all names
+are visible at a glance. The compiler emits scenes and start rules in
+case-insensitive alphabetical order, using case-sensitive order to break ties.
+This ordering is only a deterministic translation order; it does not alter
+condition expressions, add scores, or determine which matching rule wins.
+Legacy list-form scene/start inputs remain accepted and are normalized to the
+same alphabetical output order.
 
 ### Starts
 
-If `starts` is omitted, the compiler creates one entry rule for the first scene
-in the ordered `scenes` list. Use explicit `starts` when entry behavior depends
+If `starts` is omitted, the compiler creates one entry rule for the
+alphabetically first scene. Use explicit `starts` when entry behavior depends
 on conditions or when different situations should open different scenes. Each
-entry under `starts` creates a rule with the interaction's `trigger` and
-`condition`. `scene` is required. `condition` adds conditions for that start, and
-`script` runs before the compiler-generated `FireAll` call for the scene. An
-explicit but empty `starts` mapping is invalid.
+key in the `starts` mapping names a start rule; its value defines the
+destination and optional behavior:
+
+```yaml
+starts:
+  firstContact:
+    scene: introduction
+    condition: "!$global.visited"
+  returnVisit:
+    scene: mainMenu
+    condition: $global.visited
+```
+
+The compiler emits start rules alphabetically by key but preserves their native
+conditions and scores exactly as authored. Alphabetical order is not a priority
+or `if/else` policy: when multiple starts match, Starsector's rule engine
+selects among them according to its normal matching and scoring behavior.
+Each rule uses the interaction's `trigger` and `condition`; `scene` is
+required, `condition` adds conditions for that start, and `script` runs before
+the compiler-generated `FireAll` call for the scene. An explicitly empty
+`starts` mapping is invalid.
+
+An interaction containing only `handlers` may omit both `scenes` and `starts`;
+the compiler emits only the handler rows, without a synthetic dialog entry or
+empty scene. A handler-only interaction must contain at least one handler.
 
 The default interaction trigger is `OpenInteractionDialog`; set another stock or
-mod-defined trigger for event-driven scenes such as comms, salvage callbacks, or
-fleet encounters. Keep callback-only behavior in an interaction's `handlers`
-when it does not represent a player-facing scene. Reserve root-level `rawRules`
-for rules that cannot be usefully expressed as an interaction or handler.
+mod-defined trigger for event-driven scenes such as comms or fleet encounters.
+Use a scene's `on` field when an external trigger should enter a scene directly.
+Keep action-only callbacks in an interaction's `handlers` and reserve root-level
+`rawRules` for rows that cannot be usefully expressed as a scene or handler.
 
 ### Scenes and text
 
-Each scene can have `text`, `script`, `options`, and `optionsFrom`:
+Each interaction can define `startScript` and named `optionSets`. A `startScript`
+runs before a start's own `script` and the generated `FireAll` scene dispatch.
+This is useful for setup shared by all entry rules, such as a visual command.
+
+Each scene can have `text`, `script`, `on`, `options`, and `optionsFrom`:
 
 - A scalar `text` displays one text passage.
 - A list of `text` strings creates sequential pages. Set `continue` to the
@@ -90,90 +131,128 @@ Each scene can have `text`, `script`, `options`, and `optionsFrom`:
   alternative passages. The compiler joins them with the stock CSV `OR`
   separator so the game selects one alternative. Color markup is not supported
   in variants.
-- `optionsFrom: otherScene` fires that scene's trigger while building this
-  scene's final page. It can be useful for sharing dynamic options, but it also
-  runs the source scene's text and script; use a dedicated options-only scene
-  when that is not desired.
+- `on` binds an external event to this scene. The required `trigger`, optional
+  `condition`, and optional `fire` (`FireAll` by default, or `FireBest`) compile
+  to a native rule that dispatches the scene. The selected fire mode is
+  preserved; this does not change the matching semantics of the stock command.
+- `optionsFrom` names one or more option sets from this interaction. Options
+  written directly on the scene appear first; imported sets are appended in
+  reference order. This copies only option definitions, not another scene's
+  text or script.
 - `script` runs when the scene is entered. For paged scenes it runs only on the
   first page.
 
-Do not specify both `text` and `variants`. Text fields also support the
-compiler's `<color=#RRGGBB>...</color>` markup, which is converted to the
-mod's markup command instead of being emitted as literal CSV markup.
+Do not specify both `text` and `variants`. Text fields support the compiler's
+`<color=#RRGGBB>...</color>` markup, which is converted to the mod's markup
+command instead of being emitted as literal CSV markup. `<font=insignia>`,
+`<font=orbitron>`, `<font=victor>`, and `<font=small_insignia>` select a
+paragraph font; `<i>...</i>` (or `<em>...</em>`) italicizes the paragraph.
+Color markup may still highlight inline portions of that paragraph. Font and
+italic tags must cover the entire text value: the compiler rejects mixed
+font/italic runs because Starsector's text-panel label has one font and one
+italic transform for the whole label, rather than a per-character style API.
+The public `TextPanelAPI` font setters and `LabelAPI.italicize()` implement
+these styles. The reflection bridge can reach internal members, but the
+renderer source confirms that the font and italic transform are label-wide;
+using reflection would not provide safe inline typography. Bold, underline,
+strike-through, and size spans remain unsupported.
+
+Markup rendering commands run before the authored scene script so text is
+added before scene side effects.
 
 ## Options
 
-`options` is an ordered YAML list. Each item is a one-entry mapping: its key is
-the exact option text shown to the player, and its value is either a destination
-scene or a mapping of action fields. This avoids repeating the label in a
-separate `text` field:
+`options` is an ordered YAML list. Each item maps the displayed text to a scene
+ID or action mapping. Use `optionSets` on an interaction to define reusable
+lists of options, then reference one or more names with a scene's
+`optionsFrom`. Local options appear first and imported options are appended in
+the order named. Option sets copy only option definitions; they do not run
+another scene's text or script:
 
 ```yaml
-options:
-  - Continue: nextScene
-  - "[Check status]": statusScene
-  - Leave:
-      script: DismissDialog
-      shortcut: ESC
+interactions:
+  example_station:
+    optionSets:
+      leave:
+        - Leave:
+            script: DismissDialog
+            shortcut: ESC
+    scenes:
+      - introduction:
+          options:
+            - Continue: mainMenu
+          optionsFrom: [leave]
 ```
 
-The option's `id` is optional. When omitted, the compiler derives it from the
-display text (lowercase words joined with underscores), namespaces it by
-interaction and scene, and creates a generated scene-selection rule. Set an
-explicit `id` only when the exact engine or command-defined ID is needed; it is
-emitted unchanged and no scene-selection rule is generated. These options must
-be handled by the game or an interaction `handler`, so they cannot define
-`goto`, `script`, `response`, or `options`. Labels cannot contain `:` or line
+The option's `id` is optional. When omitted, its generated ID is based on the
+display text and namespaced by interaction and scene. Generated choice-rule
+IDs also include that option text. Default compact mode maps these compiler-
+generated names to unique `sms.<number>` tokens; debug mode emits the readable
+long forms. Identical option text within the same scene produces the same
+generated name. Compact aliases are assigned in deterministic compiler
+emission order, so adding or reordering generated symbols can renumber later
+aliases. Use an explicit `id` when an option needs a distinct, stable, or
+externally referenced ID.
+The compiler creates a generated selection rule when an action is defined. An
+explicit `id` is emitted unchanged. An ID with no action is an
+externally handled/native option; an explicit ID may also define `goto`,
+`script`, `response`, or `options`, in which case the generated selection rule
+matches `$option` against that exact ID. Labels cannot contain `:` or line
 breaks because the native CSV option syntax uses `:` as its separator.
 
 Supported action fields are:
 
-- `goto`: a scene ID, or a list of conditional branches (below).
+- `condition`: controls whether the option is contributed to the menu. It is
+  evaluated while the scene's options are built, separately from selection
+  cases.
+- `goto`: a single destination scene; it can be combined with `script` and/or
+  `response`.
+- `cases`: an ordered list of conditional actions for the same visible option.
 - `script`: stock rule-command script to execute when selected.
 - `response`: text to add after selecting the option.
 - `options`: native option lines to add after selection; useful when a stock
   command or callback expects fixed option IDs.
-- `shortcut`: currently only `ESC` is supported.
+- `shortcut`: one ASCII letter or digit, `SPACE`, `ENTER`, or `ESC` (case-
+  insensitive). `ENTER` is emitted as LWJGL's `RETURN` key name.
 - `order`: numeric option ordering value for the stock option panel.
 - `id`: exact native option ID, as described above.
 
-An option can combine a direct `goto` scene with `script` and/or `response`.
-For instance, set a campaign memory value in `script` and then transition with
-`goto`.
-
 ### Conditional choices
 
-Use a list under `goto` when the same visible choice has different effects
-depending on conditions. Branch order is preserved. Each branch requires
-`condition` and must specify at least one of `scene`, `script`, `response`, or
-`options`:
+Use `condition` for the shared visibility rule and `cases` for what happens
+after selection. Each case requires its own `condition` and at least one of
+`goto`, `script`, `response`, or `options`:
 
 ```yaml
 options:
   - Assess the station:
-      goto:
-        - condition:
-            - $global.station_shutdown
-            - $global.station_unsealed
-            - "!$global.station_salvaged"
-          scene: salvageAssessment
-        - condition: "$global.station_shutdown\n$global.station_unsealed\n$global.defenders_defeated"
+      condition:
+        - $global.station_shutdown
+        - $global.station_unsealed
+        - "!$global.station_salvaged"
+      cases:
+        - condition: "!$global.defenders_defeated"
+          goto: salvageAssessment
+        - condition: $global.defenders_defeated
           script: |-
             $salvageLeaveText = Leave
             SalvageEntity showCost
             FireAll PopulateSalvageOptions2
 ```
 
-A conditional branch can set `options` to native option lines when those IDs
-are consumed by an existing stock command or handler. Unlike scene-generated
-choices, those option IDs are emitted exactly as authored and are not given the
-interaction/scene namespace.
+The option is visible only when every option-level condition passes. Once
+selected, each matching case is a separate native `DialogOptionSelected` rule;
+this is not a guaranteed `if/else` chain. Conditions should be mutually
+exclusive when only one action should run. The compiler rejects duplicate
+case-condition expressions but cannot prove arbitrary Starsector expressions
+exclusive. Conditions can have side effects, so the compiler does not reorder
+or factor option-level and case-level conditions. A case's `options` field
+emits native option lines exactly as authored, without generated IDs.
 
-Each string in a `condition` list becomes a separate stock condition line; they are
-ANDed by the rules engine. A multiline scalar can express the same conditions.
-Quote expressions that begin with `!`, since YAML otherwise treats `!` as a
-tag indicator. Conditions should be mutually exclusive where only one branch
-should execute.
+Each string in a `condition` list becomes a separate stock condition line; they
+are ANDed by the rules engine. A multiline scalar can express the same
+conditions. Quote expressions that begin with `!`, since YAML otherwise treats
+`!` as a tag indicator.
 
 For simple boolean memory checks, `condition` can also be a scoped mapping:
 
@@ -211,9 +290,11 @@ ID, scoped to its scene.
 
 ## Raw handlers and stock rules
 
-Use `handlers` for triggers that are not ordinary scene selections, such as a
-battle continuation or post-salvage callback. Each handler becomes one native
-rule row:
+Use a scene-level `on` binding when an external trigger should display or enter
+that scene. Use `handlers` for triggers that only run commands and do not need
+scene text or options. Each handler becomes one native rule row. If an
+interaction has no player-facing scenes, use it as a handler-only group to keep
+related callbacks together:
 
 ```yaml
 handlers:
@@ -227,6 +308,12 @@ Handler fields are `trigger` (required), `condition`, `script`, `text`,
 `options`, and `notes`. These values are emitted as native CSV fields; handler
 conditions and scripts use stock Starsector syntax. `{{scene.sceneId}}` in a
 script expands to that interaction's generated scene trigger.
+
+Event bindings use a different execution path: the generated callback rule
+fires the named scene with `FireAll` by default, or `FireBest` when explicitly
+requested. Put a callback's exact trigger condition on the scene's `on`
+mapping; an interaction's start `condition` does not implicitly apply to event
+bindings.
 
 Use top-level `rawRules` for rows that must retain a fixed rule ID, trigger, or
 option ID—for example, callbacks called directly by Java or options created
@@ -258,8 +345,9 @@ with `FireAll`; options generate `DialogOptionSelected` rules conditioned on
 means generated rules retain the stock rule engine's matching, condition,
 command, scoring, and dialog lifecycle behavior.
 
-The compiler validates scene references, option shape, supported shortcuts,
-duplicate YAML keys, and generated rule IDs. It does not statically validate
-arbitrary stock commands, memory expressions, custom handler triggers, or
-whether branch conditions are logically exclusive. For behavior outside this
-scene/choice model, use a raw handler or an existing/custom stock rule command.
+The compiler validates scene references, event dispatch modes, option-set
+references, option shape, supported shortcuts, duplicate YAML keys, and
+generated rule IDs. It does not statically validate arbitrary stock commands,
+memory expressions, custom handler triggers, or whether case conditions are
+logically exclusive. For behavior outside this scene/choice model, use a
+handler or an existing/custom stock rule command.

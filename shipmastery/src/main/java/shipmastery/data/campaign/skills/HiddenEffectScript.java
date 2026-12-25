@@ -36,7 +36,7 @@ public abstract class HiddenEffectScript extends AdvanceIfAliveListener implemen
         }
     }
 
-    protected Color color;
+    protected final Color color;
     protected final String id;
     private final Provider plugin;
     private final Map<ShipAPI, OverlayEmitter> emitterMap = new HashMap<>();

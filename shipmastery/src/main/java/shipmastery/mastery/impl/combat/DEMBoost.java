@@ -55,7 +55,7 @@ public class DEMBoost extends BaseMasteryEffect {
     class DEMBoostScript implements ProjectileCreatedListener {
 
         final ShipAPI ship;
-        float hpMult;
+        final float hpMult;
         final float speedIncrease;
         final String id;
 

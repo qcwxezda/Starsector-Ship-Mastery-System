@@ -26,7 +26,7 @@ import shipmastery.util.Utils;
 
 public class RerollButton extends ButtonWithItemSelection<RerollButton.RerollItem> {
 
-    protected ShipHullSpecAPI spec;
+    protected final ShipHullSpecAPI spec;
 
     public static final class RerollItem implements Item<RerollItem> {
         private final int level;

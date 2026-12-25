@@ -181,7 +181,7 @@ public class IntegrateButton extends ButtonWithCost {
 
         if (dialogData == null) return;
 
-        confirmButton = dialogData.confirmButton;
+        confirmButton = dialogData.confirmButton();
         confirmButton.setEnabled(false);
         if (isStoryOption) {
             ReflectionUtils.setButtonColor(confirmButton, Misc.getStoryDarkColor());
@@ -210,7 +210,7 @@ public class IntegrateButton extends ButtonWithCost {
         TooltipMakerAPI ttm = addCostLabels(panel, width-75f, height-135f);
         cannotPerformLabel = ttm.addPara("", Settings.NEGATIVE_HIGHLIGHT_COLOR, 10f);
         updateLabels();
-        dialogData.panel.addComponent(panel).inTMid(0f);
+        dialogData.panel().addComponent(panel).inTMid(0f);
     }
 
     public void addSectionForPseudocore(TooltipMakerAPI tooltip, CommoditySpecAPI spec, int numInCargo, float width, float minHeight) {

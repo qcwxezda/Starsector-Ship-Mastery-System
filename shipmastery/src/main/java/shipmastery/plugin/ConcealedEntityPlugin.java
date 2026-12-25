@@ -12,7 +12,7 @@ import particleengine.Utils;
 @SuppressWarnings("unused")
 public class ConcealedEntityPlugin extends BaseCustomEntityPlugin {
 
-    FaderUtil fader = new FaderUtil(Misc.random.nextFloat(), 10f, 10f, true, true);
+    final FaderUtil fader = new FaderUtil(Misc.random.nextFloat(), 10f, 10f, true, true);
     public static final float maxAlpha = 0.25f;
     transient SpriteAPI sprite;
     transient boolean inited = false;

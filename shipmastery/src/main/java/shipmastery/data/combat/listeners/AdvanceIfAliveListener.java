@@ -5,7 +5,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 
 public abstract class AdvanceIfAliveListener implements AdvanceableListener {
-    protected ShipAPI ship;
+    protected final ShipAPI ship;
     public AdvanceIfAliveListener(ShipAPI ship) {
         this.ship = ship;
     }

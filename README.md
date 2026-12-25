@@ -74,6 +74,7 @@ A Starsector mod that allows the player to gain mastery in ship hulls to unlock 
   - The \_DEFAULT\_ preset is a fallback preset that acts as the parent of every ship class without an explicitly defined preset.
     - Modifying this preset will generally affect all ship classes. You can add or remove mastery levels by modifying "maxLevel" and adding or removing the corresponding level JSON objects. See mastery_list.csv for mastery effect initialization syntax.
 - To add specific, fixed mastery effects for a ship class, add an entry for that ship class in mastery_assignments.json. You can use an existing effect, or create an entirely new effect for this.
+  - The first effect argument is strength: a number sets it directly, while `x0.8` multiplies the effect's `default_strength` from mastery_list.csv by 0.8. Additional arguments follow the strength.
   - All mastery effects should extend shipmastery.mastery.BaseMasteryEffect.
   - The interface shipmastery.mastery.MasteryEffect contains additional information in its documentation.
 

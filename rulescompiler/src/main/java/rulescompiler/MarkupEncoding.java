@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class MarkupEncoding {
     private static final char[] HEX = "0123456789abcdef".toCharArray();
-    private static final int FORMAT_VERSION = 1;
+    private static final int FORMAT_VERSION = 2;
 
     private MarkupEncoding() {}
 
@@ -16,6 +16,8 @@ public final class MarkupEncoding {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream output = new DataOutputStream(bytes)) {
                 output.writeInt(FORMAT_VERSION);
+                output.writeByte(fontCode(parsed.font()));
+                output.writeBoolean(parsed.italic());
                 output.writeInt(parsed.segments().size());
                 for (MarkupParser.Segment segment : parsed.segments()) {
                     output.writeBoolean(segment.color() != null);
@@ -39,5 +41,16 @@ public final class MarkupEncoding {
             encoded[i * 2 + 1] = HEX[value & 0x0f];
         }
         return new String(encoded);
+    }
+
+    private static int fontCode(String font) {
+        if (font == null) return 0;
+        return switch (font) {
+            case "insignia" -> 1;
+            case "orbitron" -> 2;
+            case "victor" -> 3;
+            case "small_insignia" -> 4;
+            default -> throw new IllegalArgumentException("Unsupported story font: " + font);
+        };
     }
 }

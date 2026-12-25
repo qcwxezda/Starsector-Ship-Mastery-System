@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 
 public class SelectiveRestoreButton extends ButtonWithHullmodSelection {
 
-    protected FleetMemberAPI member;
+    protected final FleetMemberAPI member;
 
     public SelectiveRestoreButton(boolean useStoryColors, FleetMemberAPI member, ShipAPI selectedShip) {
         super(useStoryColors ? "graphics/icons/ui/sms_restore_icon_green.png": "graphics/icons/ui/sms_restore_icon.png", useStoryColors, selectedShip);

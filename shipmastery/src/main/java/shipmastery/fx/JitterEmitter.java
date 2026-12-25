@@ -22,7 +22,7 @@ public class JitterEmitter extends BaseIEmitter {
     final float maxRadius;
     public float alphaMult = 1f;
     float radius = 0f;
-    public float hueShiftDegrees;
+    public final float hueShiftDegrees;
     public float particleLife;
     public float baseIntensity = 0.45f;
     public float saturationShift = 0f;

@@ -1,9 +1,524 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="EntryPointsManager">
+    <entry_points version="2.0">
+      <entry_point TYPE="method" FQNAME="shipmastery.data.combat.ai.BaseGuidedMissileAI$1 boolean check(com.fs.starfarer.api.combat.CombatEntityAPI entity)" />
+      <entry_point TYPE="field" FQNAME="shipmastery.ui.MasteryPanel currentMastery" />
+      <entry_point TYPE="field" FQNAME="shipmastery.util.CollisionUtils.ClosestCollisionData entity" />
+      <entry_point TYPE="field" FQNAME="shipmastery.util.ReflectionUtils fleetEncounterContextXPGained" />
+      <entry_point TYPE="field" FQNAME="shipmastery.fx.JitterEmitter2 height" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.data.HullMasteryData hullOrPresetName" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeRegen.DroneStrikeRegenScript id" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.shipsystems.EnergyMineConversion.EnergyMineConversionScript id" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.shipsystems.FastSkimmer.FastSkimmerScript id" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.PilumSalamanderBoost.PilumSalamanderBoostScript id" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.MasteryTags LOGISTIC" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.shipsystems.SkimmerEMP.SkimmerEMPScript minRange" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.MasteryTags NEGATIVE_STRENGTH_ALLOWED" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.shipsystems.HEFShieldEfficiency.HEFShieldEfficiencyScript originalColor" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.ShieldEfficiencyHardFlux.ShieldEfficiencyHardFluxScript origShieldColor" />
+      <entry_point TYPE="field" FQNAME="shipmastery.util.CollisionUtils.ClosestCollisionData point" />
+      <entry_point TYPE="field" FQNAME="shipmastery.ui.MasteryDisplay resetScrollbar" />
+      <entry_point TYPE="field" FQNAME="shipmastery.fx.RingBurstEmitter resolution" />
+      <entry_point TYPE="field" FQNAME="shipmastery.data.campaign.AutofitPluginSModOption rootSpec" />
+      <entry_point TYPE="field" FQNAME="shipmastery.util.CollisionUtils.ClosestCollisionData shieldHit" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.TPCChaining.TPCChainingScript ship" />
+      <entry_point TYPE="field" FQNAME="shipmastery.mastery.impl.combat.TPCUpgrade.TPCUpgradeScript ship" />
+      <entry_point TYPE="field" FQNAME="shipmastery.Settings.TransientSettings SMOD_REMOVAL_ENABLED" />
+      <entry_point TYPE="field" FQNAME="shipmastery.fx.GlowEmitter sprite" />
+      <entry_point TYPE="field" FQNAME="shipmastery.fx.ShapedChargeEmitter sprite" />
+      <entry_point TYPE="field" FQNAME="shipmastery.fx.TrailEmitter sprite" />
+      <entry_point TYPE="field" FQNAME="shipmastery.ui.buttons.ButtonWithIcon tooltip" />
+      <entry_point TYPE="field" FQNAME="shipmastery.data.combat.ai.BaseGuidedMissileAI validTargetChecker" />
+      <entry_point TYPE="field" FQNAME="shipmastery.fx.JitterEmitter2 width" />
+    </entry_points>
     <list size="1">
       <item index="0" class="java.lang.String" itemvalue="patchlib.api.patch.After" />
     </list>
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.AAFRangeDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.AAFRangeDamage.AAFRangeDamageScript" />
+    <pattern value="shipmastery.integrations.console.AddMasteryPoints" />
+    <pattern value="shipmastery.integrations.console.AddMasteryPointsAll" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="addPostDescriptionSection" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="addTags" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="addTooltipIfHasTooltipTag" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.AAFRangeDamage.AAFRangeDamageScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveCooldown.BurnDriveCooldownScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse.BurnDriveImpulseScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveMissileBoost.BurnDriveMissileBoostScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.CombatBurnRegen.CombatBurnRegenScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamageChargesDamperField.DamageChargesDamperFieldScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamperFieldDissipation.DamperFieldDissipationScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFExplosion.HEFExplosionScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost.HEFMissileBoostScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFRangeRoF.HEFRangeRoFScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFShieldEfficiency.HEFShieldEfficiencyScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsBoost.ManeuveringJetsBoostScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsMobility.ManeuveringJetsMobilityScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEnergyRoF.PlasmaBurnEnergyRoFScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEngineRepair.PlasmaBurnEngineRepairScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsDissipation.PlasmaJetsDissipationScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsGrazeChance.PlasmaJetsGrazeChanceScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemDR.ShipSystemDRScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.TargetingFeedBoost.TargetingFeedBoostScript" method="advanceWhileOn" />
+    <pattern value="shipmastery.data.campaign.listeners.PlayerStatsListenerHandler" method="afterPlayerAddXP" />
+    <pattern value="shipmastery.mastery.stats.combat.AllWeaponOPCost" />
+    <pattern value="shipmastery.aicoreinterface.AlphaCoreInterface" />
+    <pattern value="shipmastery.aicoreinterface.AlphaPseudocoreInterface" />
+    <pattern value="shipmastery.mastery.impl.hullmods.AmmoHullmodPackage" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge" />
+    <pattern value="shipmastery.aicoreinterface.AmorphousPseudocoreInterface" />
+    <pattern value="shipmastery.integrations.achievements.AmorphousPseudocoreUsed" />
+    <pattern value="shipmastery.data.hullmods.AnalysisPackage" />
+    <pattern value="shipmastery.integrations.achievements.AnalysisPackageBattle" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemEffect" method="applyEffectsBeforeShipCreationIfHasSystem" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge.Hidden.EffectScript" method="applyEffectsToShip" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Hidden.EffectScript" method="applyEffectsToShip" />
+    <pattern value="shipmastery.data.campaign.skills.SharedKnowledge.Hidden.EffectScript" method="applyEffectsToShip" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Hidden.EffectScript" method="applyEffectsToShip" />
+    <pattern value="shipmastery.mastery.impl.combat.ApplyOfficerSkill" />
+    <pattern value="shipmastery.mastery.impl.hullmods.ArmorHullmodPackage" />
+    <pattern value="shipmastery.mastery.stats.combat.ArmorPoints" />
+    <pattern value="shipmastery.data.campaign.AutofitPluginSModOption" />
+    <pattern value="shipmastery.mastery.impl.unused.BackArmorBoost" />
+    <pattern value="shipmastery.mastery.stats.combat.BallisticEnergyAmmo" />
+    <pattern value="shipmastery.mastery.impl.combat.BallisticFireRateFluxLevel" />
+    <pattern value="shipmastery.mastery.impl.combat.BallisticFireRateHullLevel" />
+    <pattern value="shipmastery.mastery.stats.combat.BallisticWeaponsOPCost" />
+    <pattern value="shipmastery.data.combat.ai.BaseGuidedMissileAI" />
+    <pattern value="shipmastery.data.combat.ai.BaseGuidedMissileAI" method="BaseGuidedMissileAI" />
+    <pattern value="shipmastery.mastery.BaseMasteryEffect" />
+    <pattern value="shipmastery.mastery.impl.combat.BDeckExtraCharges" />
+    <pattern value="shipmastery.mastery.impl.combat.BeamPartialHardFlux" />
+    <pattern value="shipmastery.data.campaign.skills.BestOfTheBest" />
+    <pattern value="shipmastery.aicoreinterface.BetaCoreInterface" />
+    <pattern value="shipmastery.aicoreinterface.BetaPseudocoreInterface" />
+    <pattern value="shipmastery.mastery.stats.combat.BomberCost" />
+    <pattern value="shipmastery.mastery.impl.hullmods.BuiltInHSA" />
+    <pattern value="shipmastery.mastery.impl.combat.BuiltInMissileRegen" />
+    <pattern value="shipmastery.mastery.impl.hullmods.BuiltInNeuralIntegrator" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveCooldown" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveCooldown.BurnDriveCooldownScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveDR" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse.BurnDriveImpulseScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveMissileBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveMissileBoost.BurnDriveMissileBoostScript" />
+    <pattern value="shipmastery.ui.buttons.ButtonWithIcon" />
+    <pattern value="shipmastery.util.CampaignUtils" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.CanisterFlakWhileVenting" />
+    <pattern value="shipmastery.mastery.stats.logistics.CargoCapacity" />
+    <pattern value="shipmastery.util.TargetChecker.CommonChecker" method="check" />
+    <pattern value="shipmastery.integrations.console.ClearAllMasteryPoints" />
+    <pattern value="shipmastery.util.CollisionUtils.ClosestCollisionData" />
+    <pattern value="shipmastery.util.CollisionUtils" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.CombatBurnRegen" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.CombatBurnRegen.CombatBurnRegenScript" />
+    <pattern value="shipmastery.util.TargetChecker.CommonChecker" />
+    <pattern value="shipmastery.util.TargetChecker.CommonChecker" method="CommonChecker" />
+    <pattern value="shipmastery.mastery.impl.combat.ConvertedCargoBayNoPenalty" />
+    <pattern value="shipmastery.mastery.impl.combat.ConvertedHangarBays" />
+    <pattern value="shipmastery.mastery.impl.combat.ConvertedHangarNoPenalty" />
+    <pattern value="shipmastery.mastery.stats.combat.CRDecayRate" />
+    <pattern value="shipmastery.ui.CustomUIElement" method="create" />
+    <pattern value="shipmastery.mastery.stats.logistics.CrewCapacity" />
+    <pattern value="shipmastery.mastery.stats.logistics.CrewLoss" />
+    <pattern value="shipmastery.mastery.stats.logistics.CRMax" />
+    <pattern value="shipmastery.mastery.stats.combat.CRPeakDuration" />
+    <pattern value="shipmastery.mastery.stats.logistics.CRPerDeployment" />
+    <pattern value="shipmastery.mastery.stats.logistics.CRRecoveryRate" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge" />
+    <pattern value="shipmastery.aicoreinterface.CrystallinePseudocoreInterface" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse.CustomOrionDevice" />
+    <pattern value="shipmastery.ui.CustomUIElement" />
+    <pattern value="shipmastery.data.campaign.skills.CyberneticAugmentation" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamageChargesDamperField" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamageChargesDamperField.DamageChargesDamperFieldScript" />
+    <pattern value="shipmastery.mastery.impl.combat.DamagePerShipDestroyed" />
+    <pattern value="shipmastery.mastery.impl.combat.DamageTakenNearbyEnemies" />
+    <pattern value="shipmastery.mastery.stats.combat.DamageToFightersMissiles" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamperFieldDissipation" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamperFieldDissipation.DamperFieldDissipationScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamperFieldFighters" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DecoyFlareBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DecoyFlareBoost.DecoyFlareBoostScript" />
+    <pattern value="shipmastery.mastery.impl.combat.DEMBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.DEMBoost.DEMBoostScript" />
+    <pattern value="shipmastery.mastery.stats.combat.DeploymentPoints" />
+    <pattern value="shipmastery.data.campaign.skills.DimensionalTether" />
+    <pattern value="shipmastery.mastery.stats.logistics.DModAcquireProbability" />
+    <pattern value="shipmastery.mastery.impl.combat.DPIfOnlyShip" />
+    <pattern value="shipmastery.mastery.impl.logistics.DriveFieldStabilizerBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeBoost.DroneStrikeBoostScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeRegen" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeRegen.DroneStrikeRegenScript" />
+    <pattern value="shipmastery.mastery.impl.combat.ECMPackageBoost" />
+    <pattern value="shipmastery.mastery.stats.combat.EffectiveArmorBonus" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge.Hidden.EffectScript" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Hidden.EffectScript" />
+    <pattern value="shipmastery.data.campaign.skills.SharedKnowledge.Hidden.EffectScript" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Hidden.EffectScript" />
+    <pattern value="shipmastery.mastery.impl.logistics.EfficiencyOverhaulBoost" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge.Elite" />
+    <pattern value="shipmastery.data.campaign.skills.DimensionalTether.Elite" />
+    <pattern value="shipmastery.mastery.stats.combat.EMPDamageTaken" />
+    <pattern value="shipmastery.data.combat.listeners.EMPEmitterDamageListener" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EMPEmitterEnergyDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EMPEmitterFluxBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EMPEmitterFragDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.EmptyMountsReduceFlux" />
+    <pattern value="shipmastery.mastery.impl.combat.EnergyDamageFluxLevel" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EnergyMineConversion" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EnergyMineConversion.EnergyMineConversionScript" />
+    <pattern value="shipmastery.mastery.impl.combat.EnergyProjectileRange" />
+    <pattern value="shipmastery.mastery.stats.combat.EnergyWeaponsOPCost" />
+    <pattern value="shipmastery.mastery.impl.hullmods.EngineHullmodPackage" />
+    <pattern value="shipmastery.util.EngineUtils" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EntropyAmplifierChaining" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EntropyAmplifierChaining.EntropyAmplifierChainingScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EntropyAmplifierMobility" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EntropyAmplifierMobility.EntropyAmplifierMobilityScript" />
+    <pattern value="shipmastery.mastery.impl.logistics.ExpandedCargoBoost" />
+    <pattern value="shipmastery.mastery.impl.logistics.ExpandedCrewBoost" />
+    <pattern value="shipmastery.mastery.impl.logistics.ExpandedFuelBoost" />
+    <pattern value="shipmastery.mastery.stats.combat.ExplosionRadiusDamage" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangement1" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangement2" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangement3" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangement4" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangement5" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangementD1" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangementD2" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangementD3" />
+    <pattern value="shipmastery.data.hullmods.ExtradimensionalRearrangementD4" />
+    <pattern value="shipmastery.mastery.impl.combat.ExtraFighterPerWing" />
+    <pattern value="shipmastery.mastery.impl.combat.ExtraMiningDrones" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FasterActiveFlares" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FasterActiveFlares.FasterActiveFlaresScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FastSkimmer" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FastSkimmer.FastSkimmerScript" />
+    <pattern value="shipmastery.mastery.stats.combat.FighterCost" />
+    <pattern value="shipmastery.mastery.impl.combat.FighterCountDR" />
+    <pattern value="shipmastery.mastery.stats.combat.FighterCrewLoss" />
+    <pattern value="shipmastery.mastery.impl.hullmods.FighterHullmodPackage" />
+    <pattern value="shipmastery.mastery.stats.combat.FighterRefitTime" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FlareLauncherWhileVenting" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FlareRegen" />
+    <pattern value="shipmastery.mastery.impl.combat.FlatArmorHullDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.FluxByShieldUpkeep" />
+    <pattern value="shipmastery.mastery.stats.combat.FluxCapacity" />
+    <pattern value="shipmastery.mastery.stats.combat.FluxDissipation" />
+    <pattern value="shipmastery.mastery.impl.hullmods.FluxHullmodPackage" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRFastReplacement" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRFastReplacement.FMRFastReplacementScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRNoFlux" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRRegen" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRRegen.FMRRegenScript" />
+    <pattern value="shipmastery.mastery.impl.combat.FrontArmorBoost" />
+    <pattern value="shipmastery.mastery.stats.logistics.FuelCapacity" />
+    <pattern value="shipmastery.mastery.stats.logistics.FuelUsage" />
+    <pattern value="shipmastery.mastery.impl.combat.FullHitpointsBoost" />
+    <pattern value="shipmastery.aicoreinterface.GammaCoreInterface" />
+    <pattern value="shipmastery.aicoreinterface.GammaPseudocoreInterface" />
+    <pattern value="shipmastery.data.campaign.items.PseudocorePlugin" method="getCommodityId" />
+    <pattern value="shipmastery.util.ShipMasterySModRecord" method="getCreditsSpent" />
+    <pattern value="shipmastery.util.ReflectionBridge" method="getDeclaredConstructors" />
+    <pattern value="shipmastery.util.ReflectionBridge" method="getField" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="getId" />
+    <pattern value="shipmastery.data.combat.ai.BaseGuidedMissileAI" method="getInterceptionLoS" />
+    <pattern value="shipmastery.data.campaign.items.PseudocorePlugin" method="getLevel" />
+    <pattern value="shipmastery.util.ShipMasterySModRecord" method="getModuleId" />
+    <pattern value="shipmastery.util.ShipMasterySModRecord" method="getMpSpent" />
+    <pattern value="shipmastery.data.campaign.items.PseudocorePlugin" method="getPortraitSpritePath" />
+    <pattern value="shipmastery.data.campaign.items.PseudocorePlugin" method="getPrioritySkills" />
+    <pattern value="shipmastery.util.ShipMasterySModRecord" method="getRootMember" />
+    <pattern value="shipmastery.util.ShipMasterySModRecord" method="getSMod" />
+    <pattern value="shipmastery.util.ReflectionBridge" method="getStaticField" />
+    <pattern value="shipmastery.mastery.BaseMasteryEffect" method="getStrength" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="getStrength" />
+    <pattern value="shipmastery.fx.GlowEmitter" />
+    <pattern value="shipmastery.fx.GlowEmitter" method="GlowEmitter" />
+    <pattern value="shipmastery.mastery.impl.logistics.GroundSupportBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.HammerLingeringDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFExplosion" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFExplosion.HEFExplosionScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost.HEFMissileBoostScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFRangeRoF" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFRangeRoF.HEFRangeRoFScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFShieldEfficiency" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFShieldEfficiency.HEFShieldEfficiencyScript" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge.Hidden" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Hidden" />
+    <pattern value="shipmastery.data.campaign.skills.SharedKnowledge.Hidden" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Hidden" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HighFrequencyMotes" />
+    <pattern value="shipmastery.mastery.impl.combat.HitAngleDR" />
+    <pattern value="shipmastery.mastery.stats.combat.HitStrength" />
+    <pattern value="shipmastery.mastery.stats.combat.HullArmorDamageTaken" />
+    <pattern value="shipmastery.mastery.impl.hullmods.HullHullmodPackage" />
+    <pattern value="shipmastery.mastery.data.HullMasteryData" />
+    <pattern value="shipmastery.mastery.stats.combat.HullPoints" />
+    <pattern value="shipmastery.mastery.impl.combat.HullThresholdDR" />
+    <pattern value="shipmastery.mastery.impl.logistics.IgnoreNoBuildIn" />
+    <pattern value="shipmastery.util.ReflectionBridge" method="invokeStatic" />
+    <pattern value="shipmastery.util.EngineUtils" method="isEntityNearby" />
+    <pattern value="shipmastery.fx.JitterEmitter2" />
+    <pattern value="shipmastery.mastery.impl.combat.LargeBallisticFragDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.LatentDR" />
+    <pattern value="shipmastery.data.campaign.skills.BestOfTheBest.Level0" />
+    <pattern value="shipmastery.data.campaign.skills.CyberneticAugmentation.Level0" />
+    <pattern value="shipmastery.data.campaign.skills.BestOfTheBest.Level1" />
+    <pattern value="shipmastery.data.campaign.skills.BestOfTheBest.Level3" />
+    <pattern value="shipmastery.data.campaign.skills.CyberneticAugmentation.Level3" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.LidarArrayFlux" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.LidarArrayRange" />
+    <pattern value="shipmastery.mastery.impl.combat.LimitedArmorRegen" />
+    <pattern value="shipmastery.data.combat.ai.LOSMissileAI" />
+    <pattern value="shipmastery.data.combat.ai.LOSMissileAI" method="LOSMissileAI" />
+    <pattern value="shipmastery.mastery.impl.combat.MakeshiftShieldBoost" />
+    <pattern value="shipmastery.mastery.stats.combat.MalfunctionChance" />
+    <pattern value="shipmastery.mastery.stats.combat.Maneuverability" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsBoost.ManeuveringJetsBoostScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsDR" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsMobility" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsMobility.ManeuveringJetsMobilityScript" />
+    <pattern value="shipmastery.mastery.MasteryDescription" />
+    <pattern value="shipmastery.mastery.MasteryDescription" method="MasteryDescription" />
+    <pattern value="shipmastery.ui.MasteryDisplay" />
+    <pattern value="shipmastery.mastery.MasteryEffect" />
+    <pattern value="shipmastery.ui.MasteryPanel" />
+    <pattern value="shipmastery.mastery.MasteryTags" />
+    <pattern value="shipmastery.mastery.stats.logistics.MaxBurnLevel" />
+    <pattern value="shipmastery.mastery.impl.combat.MaxCRFloor" />
+    <pattern value="shipmastery.mastery.impl.unused.MaxOPForHull" />
+    <pattern value="shipmastery.mastery.stats.combat.MaxSpeed" />
+    <pattern value="shipmastery.mastery.stats.combat.MinArmorFraction" />
+    <pattern value="shipmastery.mastery.impl.combat.MinimumCR" />
+    <pattern value="shipmastery.mastery.impl.combat.MinimumReplacementRate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.MissileAutoforgeExtraCharge" />
+    <pattern value="shipmastery.mastery.impl.combat.MissileAutoloaderCapacity" />
+    <pattern value="shipmastery.mastery.stats.combat.MissileHealth" />
+    <pattern value="shipmastery.mastery.impl.combat.MissileRegenOnKill" />
+    <pattern value="shipmastery.mastery.impl.combat.MissileRoFFluxLevel" />
+    <pattern value="shipmastery.mastery.stats.combat.MissileSpeed" />
+    <pattern value="shipmastery.mastery.stats.combat.MissileWeaponsOPCost" />
+    <pattern value="shipmastery.mastery.impl.stats.ModifyStatsFlat" />
+    <pattern value="shipmastery.mastery.impl.stats.ModifyStatsMult" />
+    <pattern value="shipmastery.mastery.impl.combat.NavRelayBoost" />
+    <pattern value="shipmastery.data.hullmods.NoCrew" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.NovaBurstDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.NovaBurstDamage.NovaBurstDamageScript" />
+    <pattern value="shipmastery.mastery.stats.combat.NumFighterBays" />
+    <pattern value="shipmastery.aicoreinterface.OmegaCoreInterface" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveCooldown.BurnDriveCooldownScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveMissileBoost.BurnDriveMissileBoostScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.CombatBurnRegen.CombatBurnRegenScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeRegen.DroneStrikeRegenScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRFastReplacement.FMRFastReplacementScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRRegen.FMRRegenScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost.HEFMissileBoostScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceDestruction.RecallDeviceDestructionScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ReserveDeploymentBoost.ReserveDeploymentBoostScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemDR.ShipSystemDRScript" method="onActivate" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="onBeginRefit" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveCooldown.BurnDriveCooldownScript" method="onDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveImpulse.BurnDriveImpulseScript" method="onDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEnergyRoF.PlasmaBurnEnergyRoFScript" method="onDeactivate" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="onEndRefit" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemEffect" method="onFlagshipStatusGainedIfHasSystem" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFExplosion" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HighFrequencyMotes" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.LargeBallisticFragDamage" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.MasteryEffect" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.OperationsCenterBoost" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PhaseTeleporterTimeFlow" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.RandomBeamIntensity" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceDestruction" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.ShieldDeflection" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.TPCChaining" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.TPCUpgrade" method="onFlagshipStatusLost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EntropyAmplifierChaining.EntropyAmplifierChainingScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EntropyAmplifierMobility.EntropyAmplifierMobilityScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FastSkimmer.FastSkimmerScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PhaseTeleporterTimeFlow.PhaseTeleporterTimeFlowScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.QuantumDisruptorDuration.QuantumDisruptorDurationScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceRegeneration.RecallDeviceRegenerationScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.SkimmerDR.SkimmerDRScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.SkimmerEMP.SkimmerEMPScript" method="onFullyActivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.AAFRangeDamage.AAFRangeDamageScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.BurnDriveMissileBoost.BurnDriveMissileBoostScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamageChargesDamperField.DamageChargesDamperFieldScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DamperFieldDissipation.DamperFieldDissipationScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFMissileBoost.HEFMissileBoostScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFRangeRoF.HEFRangeRoFScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsBoost.ManeuveringJetsBoostScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ManeuveringJetsMobility.ManeuveringJetsMobilityScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEngineRepair.PlasmaBurnEngineRepairScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsDissipation.PlasmaJetsDissipationScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsGrazeChance.PlasmaJetsGrazeChanceScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemDR.ShipSystemDRScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.TargetingFeedBoost.TargetingFeedBoostScript" method="onFullyDeactivate" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FMRRegen.FMRRegenScript" method="onGainedAmmo" />
+    <pattern value="shipmastery.mastery.impl.combat.OperationsCenterBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.OrionDeviceDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.OrionDeviceDamage.OrionDeviceDamageScript" />
+    <pattern value="shipmastery.mastery.stats.combat.OverloadTime" />
+    <pattern value="shipmastery.mastery.impl.combat.PeakCRMultipleShips" />
+    <pattern value="shipmastery.mastery.stats.combat.PhaseCloakCooldown" />
+    <pattern value="shipmastery.mastery.stats.combat.PhaseCloakCost" />
+    <pattern value="shipmastery.mastery.impl.combat.PhaseCloakResidue" />
+    <pattern value="shipmastery.mastery.impl.combat.PhasedArmorRepair" />
+    <pattern value="shipmastery.mastery.impl.combat.PhasedCRDegradation" />
+    <pattern value="shipmastery.mastery.stats.combat.PhaseSpeedAcceleration" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PhaseTeleporterTimeFlow" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PhaseTeleporterTimeFlow.PhaseTeleporterTimeFlowScript" />
+    <pattern value="shipmastery.mastery.stats.combat.PhaseTimeMult" />
+    <pattern value="shipmastery.mastery.impl.combat.PilumSalamanderBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.PilumSalamanderBoost.PilumSalamanderBoostScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEnergyRoF" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEnergyRoF.PlasmaBurnEnergyRoFScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEngineRepair" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaBurnEngineRepair.PlasmaBurnEngineRepairScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsDissipation" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsDissipation.PlasmaJetsDissipationScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsGrazeChance" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.PlasmaJetsGrazeChance.PlasmaJetsGrazeChanceScript" />
+    <pattern value="shipmastery.data.campaign.listeners.PlayerStatsListenerHandler" />
+    <pattern value="shipmastery.mastery.stats.combat.ProjectileSpeed" />
+    <pattern value="shipmastery.integrations.achievements.PseudocoreAmplifierIntegrated" />
+    <pattern value="shipmastery.data.campaign.items.PseudocoreAmplifierPlugin" />
+    <pattern value="shipmastery.integrations.achievements.PseudocoreCrewedShip" />
+    <pattern value="shipmastery.data.campaign.items.PseudocorePlugin" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.QuantumDisruptorDuration" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.QuantumDisruptorDuration.QuantumDisruptorDurationScript" />
+    <pattern value="shipmastery.mastery.impl.combat.RandomBeamIntensity" />
+    <pattern value="shipmastery.util.CollisionUtils" method="randomPointsOnBounds" />
+    <pattern value="shipmastery.mastery.impl.combat.RangeIfNoBonuses" />
+    <pattern value="shipmastery.mastery.impl.combat.RangeNoNearbyEnemies" />
+    <pattern value="shipmastery.mastery.impl.unused.RangeNotMoving" />
+    <pattern value="shipmastery.util.CollisionUtils" method="rayCollisionCheck" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ReactiveFortressShield" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceDestruction" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceDestruction.RecallDeviceDestructionScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceRegeneration" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.RecallDeviceRegeneration.RecallDeviceRegenerationScript" />
+    <pattern value="shipmastery.mastery.impl.logistics.ReducedDModEffect" />
+    <pattern value="shipmastery.util.ReflectionBridge" />
+    <pattern value="shipmastery.util.ReflectionUtils" />
+    <pattern value="shipmastery.mastery.impl.combat.RegroupReplacement" />
+    <pattern value="shipmastery.util.CampaignUtils" method="removePermaModFromCustomVariant" />
+    <pattern value="shipmastery.data.campaign.skills.DimensionalTether.RepairScript" />
+    <pattern value="shipmastery.data.campaign.skills.DimensionalTether.RepairScript" method="RepairScript" />
+    <pattern value="shipmastery.mastery.stats.combat.RepairTime" />
+    <pattern value="shipmastery.mastery.stats.combat.ReplacementRateDecay" />
+    <pattern value="shipmastery.mastery.stats.combat.ReplacementRateRegen" />
+    <pattern value="shipmastery.data.combat.listeners.EMPEmitterDamageListener" method="reportEMPEmitterHit" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DecoyFlareBoost.DecoyFlareBoostScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.DEMBoost.DEMBoostScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.DroneStrikeBoost.DroneStrikeBoostScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.EnergyMineConversion.EnergyMineConversionScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.FasterActiveFlares.FasterActiveFlaresScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.HEFExplosion.HEFExplosionScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.NovaBurstDamage.NovaBurstDamageScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.OrionDeviceDamage.OrionDeviceDamageScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.PilumSalamanderBoost.PilumSalamanderBoostScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.TorpedoTracking.TorpedoTrackingScript" method="reportProjectileCreated" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ReserveDeploymentBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ReserveDeploymentBoost.ReserveDeploymentBoostScript" />
+    <pattern value="shipmastery.mastery.impl.logistics.RestorationCost" />
+    <pattern value="shipmastery.fx.RingBurstEmitter" />
+    <pattern value="shipmastery.mastery.impl.combat.SafetyOverridesBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.SafetyOverridesPPT" />
+    <pattern value="shipmastery.integrations.achievements.SalvagedAllStations" />
+    <pattern value="shipmastery.integrations.achievements.SalvagedStation" />
+    <pattern value="shipmastery.mastery.impl.logistics.ScaleOtherMasteries" />
+    <pattern value="shipmastery.mastery.stats.logistics.SensorProfile" />
+    <pattern value="shipmastery.mastery.stats.logistics.SensorStrength" />
+    <pattern value="shipmastery.util.ReflectionUtils" method="setField" />
+    <pattern value="shipmastery.util.TargetChecker.CommonChecker" method="setSide" />
+    <pattern value="shipmastery.util.ReflectionBridge" method="setStaticField" />
+    <pattern value="shipmastery.Settings" />
+    <pattern value="shipmastery.fx.ShapedChargeEmitter" />
+    <pattern value="shipmastery.fx.ShapedChargeEmitter" method="ShapedChargeEmitter" />
+    <pattern value="shipmastery.data.campaign.skills.SharedKnowledge" />
+    <pattern value="shipmastery.mastery.stats.combat.ShieldArc" />
+    <pattern value="shipmastery.mastery.stats.combat.ShieldDamage" />
+    <pattern value="shipmastery.mastery.impl.combat.ShieldDeflection" />
+    <pattern value="shipmastery.mastery.impl.combat.ShieldEfficiencyHardFlux" />
+    <pattern value="shipmastery.mastery.impl.combat.ShieldEfficiencyHardFlux.ShieldEfficiencyHardFluxScript" />
+    <pattern value="shipmastery.mastery.impl.combat.ShieldEfficiencyNearbyEnemies" />
+    <pattern value="shipmastery.mastery.impl.hullmods.ShieldHullmodPackage" />
+    <pattern value="shipmastery.mastery.stats.combat.ShieldSpeed" />
+    <pattern value="shipmastery.mastery.stats.combat.ShieldUpkeep" />
+    <pattern value="shipmastery.util.ShipMasterySModRecord" />
+    <pattern value="shipmastery.mastery.stats.combat.ShipSystemCooldown" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemDR" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemDR.ShipSystemDRScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.ShipSystemEffect" />
+    <pattern value="shipmastery.mastery.stats.combat.ShipSystemRecharge" />
+    <pattern value="shipmastery.data.campaign.skills.SkillEffectDescriptionWIthNegativeHighlight" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.SkimmerDR" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.SkimmerDR.SkimmerDRScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.SkimmerEMP" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.SkimmerEMP.SkimmerEMPScript" />
+    <pattern value="shipmastery.mastery.impl.logistics.SModCapacity" />
+    <pattern value="shipmastery.mastery.impl.logistics.SModCapacityAsFractionOfMax" />
+    <pattern value="shipmastery.mastery.impl.logistics.SModCreditsCost" />
+    <pattern value="shipmastery.mastery.impl.logistics.SModMPCost" />
+    <pattern value="shipmastery.mastery.impl.unused.SModRemoval" />
+    <pattern value="shipmastery.mastery.impl.unused.SModsOverCapacity" />
+    <pattern value="shipmastery.data.combat.ai.BaseGuidedMissileAI" method="smoothTurn" />
+    <pattern value="shipmastery.data.campaign.rulecmd.sms_cCheckForFleet" />
+    <pattern value="shipmastery.mastery.impl.combat.SpeedHullLevel" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge.Standard" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Standard" />
+    <pattern value="shipmastery.data.campaign.skills.DimensionalTether.Standard" />
+    <pattern value="shipmastery.data.campaign.skills.SharedKnowledge.Standard" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Standard" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Standard.StandardEffectScript" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Standard.StandardEffectScript" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Standard.StandardEffectScript" method="StandardEffectScript" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Standard.StandardEffectScript" method="StandardEffectScript" />
+    <pattern value="shipmastery.mastery.impl.combat.StartingRange" />
+    <pattern value="shipmastery.integrations.console.SuicideAll" />
+    <pattern value="shipmastery.data.hullmods.SuperconstructHullmod" />
+    <pattern value="shipmastery.mastery.stats.logistics.SupplyUsage" />
+    <pattern value="shipmastery.mastery.impl.combat.SystemRegenOnKill" />
+    <pattern value="shipmastery.util.TargetChecker" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.TargetingFeedBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.TargetingFeedBoost.TargetingFeedBoostScript" />
+    <pattern value="shipmastery.mastery.impl.combat.shipsystems.TemporalShellCRDegradation" />
+    <pattern value="shipmastery.mastery.impl.combat.TimeFlowNearbyEnemies" />
+    <pattern value="shipmastery.mastery.impl.combat.TorpedoTracking" />
+    <pattern value="shipmastery.mastery.impl.combat.TorpedoTracking.TorpedoTrackingScript" />
+    <pattern value="shipmastery.mastery.impl.combat.TPCChaining" />
+    <pattern value="shipmastery.mastery.impl.combat.TPCChaining.TPCChainingScript" />
+    <pattern value="shipmastery.mastery.impl.combat.TPCUpgrade" />
+    <pattern value="shipmastery.mastery.impl.combat.TPCUpgrade.TPCUpgradeScript" />
+    <pattern value="shipmastery.fx.TrailEmitter" />
+    <pattern value="shipmastery.fx.TrailEmitter" method="TrailEmitter" />
+    <pattern value="shipmastery.Settings.TransientSettings" />
+    <pattern value="shipmastery.ui.triggers.Triggerable" method="trigger" />
+    <pattern value="shipmastery.ui.triggers.Triggerable" />
+    <pattern value="shipmastery.data.campaign.skills.AmorphousKnowledge.Hidden.EffectScript" method="unapplyEffectsToShip" />
+    <pattern value="shipmastery.data.campaign.skills.CrystallineKnowledge.Hidden.EffectScript" method="unapplyEffectsToShip" />
+    <pattern value="shipmastery.data.campaign.skills.SharedKnowledge.Hidden.EffectScript" method="unapplyEffectsToShip" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge.Hidden.EffectScript" method="unapplyEffectsToShip" />
+    <pattern value="shipmastery.mastery.impl.combat.VambraceBonuses" />
+    <pattern value="shipmastery.mastery.impl.combat.VentingRepairs" />
+    <pattern value="shipmastery.mastery.impl.combat.VentingSpeedBoost" />
+    <pattern value="shipmastery.mastery.impl.combat.VentSpeedFluxLevel" />
+    <pattern value="shipmastery.data.campaign.skills.WarpedKnowledge" />
+    <pattern value="shipmastery.aicoreinterface.WarpedPseudocoreInterface" />
+    <pattern value="shipmastery.mastery.impl.combat.WeakerDesignCompromises" />
+    <pattern value="shipmastery.mastery.stats.combat.WeaponFluxCost" />
+    <pattern value="shipmastery.mastery.stats.combat.WeaponTurnRate" />
+    <pattern value="shipmastery.integrations.achievements.WinBattleHighMastery" />
+    <pattern value="shipmastery.mastery.impl.combat.ZeroFluxResidue" />
+    <pattern value="shipmastery.mastery.stats.combat.ZeroFluxSpeedBoost" />
   </component>
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="FrameworkDetectionExcludesConfiguration">

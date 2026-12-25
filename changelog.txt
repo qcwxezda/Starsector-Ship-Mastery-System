@@ -14,6 +14,7 @@
 - Reduced bonus XP granted by enhancing masteries.
 - Increased XP required for earlier enhances, reduced XP required for later enhances.
 - Pseudocore Uplink max points 180 -> 120.
+- Mastery effect strengths can use x<multiplier> to scale the effect's default strength.
 
 2.1.1
 ---------

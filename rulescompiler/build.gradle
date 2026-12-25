@@ -25,20 +25,22 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.register('compileRules', JavaExec) {
     group = 'story rules'
-    description = 'Compiles rules.yaml into rules.csv.'
+    description = 'Compiles rules.yaml into rules.csv; use -PdebugRules=true for readable generated tokens.'
     dependsOn tasks.named('classes')
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'rulescompiler.Compiler'
     args rootProject.file('data/campaign/rules.yaml').absolutePath,
-            rootProject.file('data/campaign/rules.csv').absolutePath
+            rootProject.file('data/campaign/rules.csv').absolutePath,
+            "--debug=${providers.gradleProperty('debugRules').getOrElse('false')}"
     inputs.file(rootProject.file('data/campaign/rules.yaml'))
+    inputs.property('debugRules', providers.gradleProperty('debugRules').getOrElse('false'))
     outputs.file(rootProject.file('data/campaign/rules.csv'))
 }
 
 tasks.register('testRules', JavaExec) {
     group = 'verification'
     description = 'Runs the rules compiler regression checks.'
-    dependsOn tasks.named('testClasses')
+    dependsOn tasks.named('compileRules'), tasks.named('testClasses')
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'rulescompiler.CompilerTest'
     workingDir rootProject.projectDir

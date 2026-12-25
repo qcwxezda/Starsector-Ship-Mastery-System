@@ -11,9 +11,10 @@ import java.awt.Color;
 public class StaticRingEmitter extends BaseIEmitter {
 
     final Vector2f location;
-    public float startRadius = 0f, endRadius = 100f;
+    public final float startRadius = 0f;
+    public float endRadius = 100f;
     public Color color = Color.WHITE;
-    public float sizeJitterFrac = 0f;
+    public final float sizeJitterFrac = 0f;
     public float life = 1f;
     final SpriteAPI sprite = particleengine.Utils.getLoadedSprite("graphics/fx/sms_tex_ring_highres.png");
 

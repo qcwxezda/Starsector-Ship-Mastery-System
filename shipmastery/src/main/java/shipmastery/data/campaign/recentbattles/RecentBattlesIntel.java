@@ -20,9 +20,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Pair;
 import org.apache.log4j.Logger;
-import shipmastery.util.deferred.Action;
 import shipmastery.util.FleetMemberTooltipCreator;
-import shipmastery.util.OnShipButtonClicked;
 import shipmastery.util.ReflectionUtils;
 import shipmastery.util.Utils;
 

@@ -43,7 +43,7 @@ public class SModTableRowPressed extends TriggerableProxy {
 
         ShipVariantAPI variant = module.getVariant();
         ShipVariantAPI rootVariant = root.getVariant();
-        HullModSpecAPI spec = Global.getSettings().getHullModSpec(rowData.hullModSpecId);
+        HullModSpecAPI spec = Global.getSettings().getHullModSpec(rowData.hullModSpecId());
 
 //        final int cur = variant.getSMods().size();
 //        int limit = masteryPanel.getSModLimit(module).one;
@@ -56,7 +56,7 @@ public class SModTableRowPressed extends TriggerableProxy {
         //if (hasLogisticsBonus && hasLogistics) limit++;
 
         final ButtonAPI button = (ButtonAPI) ReflectionUtils.invokeMethod(row, "getButton");
-        if (rowData.cantBuildInReason == null) {
+        if (rowData.cantBuildInReason() == null) {
             long newTime = System.currentTimeMillis();
             if (!button.isHighlighted()) {
                 exclusiveHighlight(args[0], row);
@@ -92,16 +92,16 @@ public class SModTableRowPressed extends TriggerableProxy {
                     }
                     if (module.getFleetMember() != null) {
                         ShipMasterySModRecord record = new ShipMasterySModRecord(module.getFleetMember());
-                        record.getSMods().add(rowData.hullModSpecId);
+                        record.getSMods().add(rowData.hullModSpecId());
                         record.setSPSpent(masteryPanel.isUsingSP() ? 1 : 0);
                         record.setMPSpent(0);
                         record.setBonusXPFractionGained(bonusXPFraction);
-                        record.setCreditsSpent(rowData.creditsCost);
+                        record.setCreditsSpent(rowData.creditsCost());
                         PlaythroughLog.getInstance().getSModsInstalled().add(record);
                     }
 
                     if (isEnhance) {
-                        variant.getSModdedBuiltIns().add(rowData.hullModSpecId);
+                        variant.getSModdedBuiltIns().add(rowData.hullModSpecId());
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
                                 Utils.getString("masteryPanel.enhanceConfirm") + " " + name, Settings.MASTERY_COLOR);
                     }
@@ -109,7 +109,7 @@ public class SModTableRowPressed extends TriggerableProxy {
 //                        if (module.getFleetMember() != null && cur >= limit && !logisticDontTrack) {
 //                            DeferredActionPlugin.performLater(() -> SModsOverCapacity.trackOverCapacityMod(module.getFleetMember(), cur - limit), 0f);
 //                        }
-                        variant.addPermaMod(rowData.hullModSpecId, true);
+                        variant.addPermaMod(rowData.hullModSpecId(), true);
                         Global.getSector().getCampaignUI().getMessageDisplay().addMessage(
                                 Utils.getString("masteryPanel.builtInConfirm") + " " + name, masteryPanel.isUsingSP() ? Misc.getStoryBrightColor() : Settings.MASTERY_COLOR);
                     }
@@ -125,7 +125,7 @@ public class SModTableRowPressed extends TriggerableProxy {
                         variant.addPermaMod("sms_engineering_override", false);
                     }
 
-                    Utils.getPlayerCredits().subtract(rowData.creditsCost);
+                    Utils.getPlayerCredits().subtract(rowData.creditsCost());
                     masteryPanel.forceRefresh(true, true, true, false);
                 }
                 button.unhighlight();
@@ -134,7 +134,7 @@ public class SModTableRowPressed extends TriggerableProxy {
         }
         else {
             exclusiveHighlight(args[0], null);
-            Global.getSector().getCampaignUI().getMessageDisplay().addMessage(rowData.cantBuildInReason, Misc.getNegativeHighlightColor());
+            Global.getSector().getCampaignUI().getMessageDisplay().addMessage(rowData.cantBuildInReason(), Misc.getNegativeHighlightColor());
             Global.getSoundPlayer().playUISound("ui_button_disabled_pressed", 1f, 1f);
         }
     }

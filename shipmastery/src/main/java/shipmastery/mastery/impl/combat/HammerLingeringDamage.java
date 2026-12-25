@@ -133,16 +133,7 @@ public class HammerLingeringDamage extends BaseMasteryEffect {
         float maxDpsInGrid = 0f;
         final FireEmitter emitter;
 
-        static class LingeringDamageData {
-            final int i;
-            final int j;
-            final float damage;
-
-            LingeringDamageData(int i, int j, float damage) {
-                this.i = i;
-                this.j = j;
-                this.damage = damage;
-            }
+        record LingeringDamageData(int i, int j, float damage) {
         }
 
         HammerLingeringDamageDealer(ShipAPI source, ShipAPI target, List<LingeringDamageData> toDamage) {

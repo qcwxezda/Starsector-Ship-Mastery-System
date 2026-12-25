@@ -25,31 +25,24 @@ public class LidarArrayFlux extends ShipSystemEffect {
         return "lidararray";
     }
 
-    static class LidarArrayFluxScript implements AdvanceableListener {
-        final ShipAPI ship;
-        final String id;
-        final float reduction;
-
-        LidarArrayFluxScript(ShipAPI ship, float reduction, String id) {
-            this.ship = ship;
-            this.id = id;
-            this.reduction = reduction;
-        }
-
-        @Override
-        public void advance(float amount) {
-            if (ship.getSystem().isActive()) {
-                Utils.maintainStatusForPlayerShip(ship,
-                        id,
-                        "graphics/icons/hullsys/lidar_barrage.png",
-                        Utils.getString("descriptions.LidarArrayFluxTitle"),
-                        String.format(Utils.getString("descriptions.LidarArrayFluxDesc1"), Utils.asPercent(reduction)),
-                        false);
-                ship.getMutableStats().getBallisticWeaponFluxCostMod().modifyMult(id, 1f - reduction);
+    record LidarArrayFluxScript(ShipAPI ship, String id, float reduction) implements AdvanceableListener {
+            LidarArrayFluxScript(ShipAPI ship, float reduction, String id) {
+                this(ship, id, reduction);
             }
-            else {
-                ship.getMutableStats().getBallisticWeaponFluxCostMod().unmodify(id);
+
+            @Override
+            public void advance(float amount) {
+                if (ship.getSystem().isActive()) {
+                    Utils.maintainStatusForPlayerShip(ship,
+                            id,
+                            "graphics/icons/hullsys/lidar_barrage.png",
+                            Utils.getString("descriptions.LidarArrayFluxTitle"),
+                            String.format(Utils.getString("descriptions.LidarArrayFluxDesc1"), Utils.asPercent(reduction)),
+                            false);
+                    ship.getMutableStats().getBallisticWeaponFluxCostMod().modifyMult(id, 1f - reduction);
+                } else {
+                    ship.getMutableStats().getBallisticWeaponFluxCostMod().unmodify(id);
+                }
             }
         }
-    }
 }

@@ -3,29 +3,26 @@ package shipmastery;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.MutableStat;
 import com.fs.starfarer.api.util.Misc;
-import org.json.JSONException;
-import org.json.JSONObject;
 import shipmastery.mastery.MasteryEffect;
 
 import java.awt.Color;
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
 public class Settings {
     public static Color MASTERY_COLOR = new Color(96, 225, 255);
-    public static Color POSITIVE_HIGHLIGHT_COLOR = Misc.getHighlightColor();
-    public static Color NEGATIVE_HIGHLIGHT_COLOR = Misc.getNegativeHighlightColor();
-    public static Float CLEAR_SMODS_REFUND_FRACTION = 0f;
+    public static final Color POSITIVE_HIGHLIGHT_COLOR = Misc.getHighlightColor();
+    public static final Color NEGATIVE_HIGHLIGHT_COLOR = Misc.getNegativeHighlightColor();
+    public static final Float CLEAR_SMODS_REFUND_FRACTION = 0f;
     public static String RANDOM_GENERATION_SEED;
     public static Boolean DISPLAY_LOCKED_MASTERIES;
     public static Float COMBAT_MP_GAIN_MULTIPLIER;
     public static Float CIVILIAN_MP_GAIN_MULTIPLIER;
     public static Float BUILD_IN_CREDITS_COST_MULTIPLIER;
     public static Float DOUBLE_CLICK_INTERVAL;
-    public static Float CYBER_AUG_MAX_BONUS = 0.1f;
-    public static Float CYBER_AUG_BONUS_PER_GROUP = 0.02f;
-    public static Float CYBER_AUG_BASE_BONUS = 0.02f;
+    public static final Float CYBER_AUG_MAX_BONUS = 0.1f;
+    public static final Float CYBER_AUG_BONUS_PER_GROUP = 0.02f;
+    public static final Float CYBER_AUG_BASE_BONUS = 0.02f;
     public static Boolean ENABLE_COPY_SEED_BUTTON;
     /** By default, the average mastery level any ship hull will have for an NPC fleet is (1/3 commander level + modifier in difficulty csv) */
     public static Integer NPC_MASTERY_LEVEL_MODIFIER;

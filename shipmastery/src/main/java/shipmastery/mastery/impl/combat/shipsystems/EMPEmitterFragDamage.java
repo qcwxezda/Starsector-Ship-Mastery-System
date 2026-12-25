@@ -29,27 +29,21 @@ public class EMPEmitterFragDamage extends ShipSystemEffect {
         return "emp";
     }
 
-    static class EMPEmitterFragDamageScript implements EMPEmitterDamageListener {
-        final ShipAPI ship;
-        final float strength;
-        EMPEmitterFragDamageScript(ShipAPI ship, float strength) {
-            this.ship = ship;
-            this.strength = strength;
-        }
+    record EMPEmitterFragDamageScript(ShipAPI ship, float strength) implements EMPEmitterDamageListener {
 
         @Override
-        public void reportEMPEmitterHit(ShipAPI target, DamageAPI damage, Vector2f point, boolean shieldHit) {
-            Global.getCombatEngine().applyDamage(
-                    "EMP_SHIP_SYSTEM_PARAM",
-                    target,
-                    point,
-                    strength,
-                    DamageType.FRAGMENTATION,
-                    0f,
-                    false,
-                    false,
-                    ship,
-                    true);
+            public void reportEMPEmitterHit(ShipAPI target, DamageAPI damage, Vector2f point, boolean shieldHit) {
+                Global.getCombatEngine().applyDamage(
+                        "EMP_SHIP_SYSTEM_PARAM",
+                        target,
+                        point,
+                        strength,
+                        DamageType.FRAGMENTATION,
+                        0f,
+                        false,
+                        false,
+                        ship,
+                        true);
+            }
         }
-    }
 }

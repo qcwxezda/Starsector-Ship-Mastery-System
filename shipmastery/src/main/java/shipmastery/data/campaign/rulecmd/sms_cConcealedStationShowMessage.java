@@ -38,7 +38,7 @@ public class sms_cConcealedStationShowMessage extends BaseCommandPlugin {
     public static final Color HIGHLIGHT_COLOR = Utils.mixColor(Misc.getHighlightColor(), Color.WHITE, 0.75f);
 
     public static class ConcealedStationMessageIntel extends FleetLogIntel {
-        int messageIndex;
+        final int messageIndex;
 
         public ConcealedStationMessageIntel(int messageIndex) {
             this.messageIndex = messageIndex;
@@ -125,8 +125,8 @@ public class sms_cConcealedStationShowMessage extends BaseCommandPlugin {
     }
 
     public static class FormattedMessage {
-        String fmt;
-        String[] highlights;
+        final String fmt;
+        final String[] highlights;
 
         public FormattedMessage(String fmt, String[] highlights) {
             this.fmt = fmt;

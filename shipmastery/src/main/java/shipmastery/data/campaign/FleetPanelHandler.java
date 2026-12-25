@@ -90,13 +90,13 @@ public class FleetPanelHandler implements EveryFrameScript, CoreTabListener, OnG
         public float progress = 0f;
         public float extraYOffset = 0f;
         public float extraXOffset = 0f;
-        public float extraAlphaMult = 0.75f;
+        public final float extraAlphaMult = 0.75f;
         private final PositionAPI position;
         public static final Color grayColor = new Color(0.2f, 0.2f, 0.2f);
         public Color brightMasteryColor = Utils.mixColor(Settings.MASTERY_COLOR, Color.WHITE, 0.3f);
-        public Color brighterMasteryColor = Utils.mixColor(Settings.MASTERY_COLOR, Color.WHITE, 0.7f);
+        public final Color brighterMasteryColor = Utils.mixColor(Settings.MASTERY_COLOR, Color.WHITE, 0.7f);
         public Color brightHighlightColor = Utils.mixColor(Settings.POSITIVE_HIGHLIGHT_COLOR, Color.WHITE, 0.4f);
-        public Color brightEnhanceColor = Utils.mixColor(Misc.getStoryOptionColor(), Color.WHITE, 0.3f);
+        public final Color brightEnhanceColor = Utils.mixColor(Misc.getStoryOptionColor(), Color.WHITE, 0.3f);
         private boolean hasEngineeringOverride = false;
         public boolean showIcons = true;
 

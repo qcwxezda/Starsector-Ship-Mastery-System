@@ -1,6 +1,7 @@
 id,tier,tags,priority,default_strength,script
 ### Minimum (and default) tier is 1 ###
 ### Priority affects activation order. Higher priority ==> activates later ###
+### Mastery assignment strength may be absolute or relative: x0.8 multiplies default_strength ###
 ### RandomMastery <strength> [tier: default=1]
 RandomMastery,,,,1,shipmastery.mastery.impl.random.RandomMastery
 ### LOGISTICS ###

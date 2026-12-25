@@ -2,35 +2,37 @@ interactions:
   sms_station_nucleus:
     trigger: OpenInteractionDialog
     condition: "$customType == sms_station_nucleus score:1000"
+    startScript: ShowDefaultVisual
+    optionSets:
+      leave: &leaveOptionSet
+        - Leave:
+            script: DismissDialog
+            shortcut: ESC
     starts:
       firstContact:
-        scene: firstContact
-        condition: |-
-          !$global.sms_NucleusSeen
-          !$sms_DefendersTriggered
-        script: ShowDefaultVisual
+          scene: firstContact
+          condition: |-
+            !$global.sms_NucleusSeen
+            !$sms_DefendersTriggered
       return:
-        scene: return
-        condition: |-
-          $global.sms_NucleusSeen
-          !$sms_DefendersTriggered
-        script: ShowDefaultVisual
+          scene: return
+          condition: |-
+            $global.sms_NucleusSeen
+            !$sms_DefendersTriggered
       returnAfterDefeat:
-        scene: return
-        condition: |-
-          $sms_DefendersTriggered
-          $defenderFleetDefeated
-        script: ShowDefaultVisual
+          scene: return
+          condition: |-
+            $sms_DefendersTriggered
+            $defenderFleetDefeated
       defendersActive:
-        scene: defendersActive
-        condition: |-
-          $sms_DefendersTriggered
-          !$defenderFleetDefeated
-        script: ShowDefaultVisual
+          scene: defendersActive
+          condition: |-
+            $sms_DefendersTriggered
+            !$defenderFleetDefeated
     scenes:
-      - firstContact:
+      firstContact:
           text: |-
-            Your fleet approaches a massive structure hovering perfectly in place between a closely-orbiting pair of white dwarves. On either side, a transplutonic proboscis curves toward its respective star, drawing in vast amounts of stellar energy.
+            Your fleet approaches a massive structure hovering perfectly place between a closely-orbiting <color=#00FF00>pair</color> of white dwarves. On either side, a transplutonic proboscis curves toward its respective star, drawing in vast amounts of stellar energy.
 
             You settle into a close orbit while scanning the structure for potential points of interest, but find only that the construction is sealed on all sides.
 
@@ -39,7 +41,7 @@ interactions:
             He continues, "It's just a garbled mess of data. Incomprehensible."
           options:
             - Continue: connectionRequest
-      - connectionRequest:
+      connectionRequest:
           text: |-
             "Hold on, I think I've got something...
 
@@ -50,10 +52,8 @@ interactions:
             - Allow the connection request:
                 script: $global.sms_NucleusSeen = true
                 goto: connectionAccepted
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - connectionAccepted:
+          optionsFrom: [leave]
+      connectionAccepted:
           text: |-
             Almost as soon as you issue the order to accept the incoming request, your comms display flickers in a burst of static. Then, several instructions appear on-screen, prompting you to select one.
 
@@ -61,7 +61,7 @@ interactions:
           script: |-
             sms_cNucleusWelcomeBack
             FireAll {{scene.mainMenu}}
-      - return:
+      return:
           text: |-
             As you approach the megastructure, you receive an automated connection request, which you accept.
 
@@ -69,72 +69,55 @@ interactions:
           script: |-
             sms_cNucleusWelcomeBack
             FireAll {{scene.mainMenu}}
-      - mainMenu:
+      mainMenu:
+          optionsFrom: [leave]
           options:
             - Assess the structure for salvage:
-                goto:
-                  - condition:
-                      - $global.sms_NucleusShutDown
-                      - $global.sms_NucleusUnsealed
-                      - "!$sms_NucleusSalvaged"
-                      - "!$defenderFleetDefeated"
-                    scene: salvageAssessment
-                  - condition:
-                      - $global.sms_NucleusShutDown
-                      - $global.sms_NucleusUnsealed
-                      - "!$sms_NucleusSalvaged"
-                      - $defenderFleetDefeated
+                condition: |-
+                  $global.sms_NucleusShutDown
+                  $global.sms_NucleusUnsealed
+                  !$sms_NucleusSalvaged
+                cases:
+                  - condition: "!$defenderFleetDefeated"
+                    goto: salvageAssessment
+                  - condition: $defenderFleetDefeated
                     script: |-
                       $salvageLeaveText = Leave
                       SalvageEntity showCost
                       FireAll PopulateSalvageOptions2
             - "[Check beacon status]": beaconStatus
             - "[Shut down]":
-                goto:
-                  - condition:
-                      - "!$global.sms_NucleusShutDown"
-                      - "!$global.sms_NucleusAdminAccess"
-                    scene: errorElevation
-                  - condition:
-                      - "!$global.sms_NucleusShutDown"
-                      - $global.sms_NucleusAdminAccess
-                    scene: confirmShutdown
-            - "[Power on]":
-                goto:
-                  - condition:
-                      - $global.sms_NucleusShutDown
-                      - $global.sms_NucleusUnsealed
-                    scene: errorUnsealed
-                  - condition:
-                      - $global.sms_NucleusShutDown
-                      - "!$global.sms_NucleusUnsealed"
-                    scene: confirmPowerOn
-            - "[Seal structure]":
-                goto:
-                  - condition: $global.sms_NucleusUnsealed
-                    scene: confirmSeal
-            - "[Unseal structure]":
-                goto:
-                  - condition:
-                      - "!$global.sms_NucleusUnsealed"
-                      - "!$global.sms_NucleusShutDown"
-                    scene: errorOperational
-                  - condition:
-                      - "!$global.sms_NucleusUnsealed"
-                      - $global.sms_NucleusShutDown
-                    scene: confirmUnseal
-            - "[Elevate]":
-                goto:
+                condition: "!$global.sms_NucleusShutDown"
+                cases:
                   - condition: "!$global.sms_NucleusAdminAccess"
-                    script: sms_cNucleusRequestAdmin {{scene.mainMenu}}
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - beaconStatus:
+                    goto: errorElevation
+                  - condition: $global.sms_NucleusAdminAccess
+                    goto: confirmShutdown
+            - "[Power on]":
+                condition: $global.sms_NucleusShutDown
+                cases:
+                  - condition: $global.sms_NucleusUnsealed
+                    goto: errorUnsealed
+                  - condition: "!$global.sms_NucleusUnsealed"
+                    goto: confirmPowerOn
+            - "[Seal structure]":
+                condition: $global.sms_NucleusUnsealed
+                goto: confirmSeal
+            - "[Unseal structure]":
+                condition: "!$global.sms_NucleusUnsealed"
+                cases:
+                  - condition: "!$global.sms_NucleusShutDown"
+                    goto: errorOperational
+                  - condition: $global.sms_NucleusShutDown
+                    goto: confirmUnseal
+            - "[Elevate]":
+                condition: "!$global.sms_NucleusAdminAccess"
+                script: sms_cNucleusRequestAdmin {{scene.mainMenu}}
+      beaconStatus:
           script: sms_cNucleusCheckBeacons
           options:
             - Go back: &backToMenu mainMenu
-      - confirmShutdown:
+      confirmShutdown:
           text: Please confirm your instructions.
           options:
             - Confirm:
@@ -143,7 +126,7 @@ interactions:
                   sms_cPlaySoundExt ui_downgrade_industry 0.5 1.5
                 goto: shutdownResult
             - Go back: *backToMenu
-      - shutdownResult:
+      shutdownResult:
           text: |-
             Shutting down ...
 
@@ -154,7 +137,7 @@ interactions:
             Complete.
           options:
             - Go back: *backToMenu
-      - confirmPowerOn:
+      confirmPowerOn:
           text: Please confirm your instructions.
           options:
             - Confirm:
@@ -163,7 +146,7 @@ interactions:
                   sms_cPlaySoundExt ui_upgrade_industry 0.5 1.5
                 goto: powerOnResult
             - Go back: *backToMenu
-      - powerOnResult:
+      powerOnResult:
           text: |-
             Powering on ...
 
@@ -174,7 +157,7 @@ interactions:
             Complete.
           options:
             - Go back: *backToMenu
-      - confirmUnseal:
+      confirmUnseal:
           text: Please confirm your instructions.
           options:
             - Confirm:
@@ -183,7 +166,7 @@ interactions:
                   sms_cPlaySoundExt ui_build_industry 0.5 1.5
                 goto: unsealResult
             - Go back: *backToMenu
-      - unsealResult:
+      unsealResult:
           text: |-
             Releasing seals...
 
@@ -194,43 +177,43 @@ interactions:
             Complete.
           options:
             - Go back: *backToMenu
-      - confirmSeal:
+      confirmSeal:
           text: Please confirm your instructions.
           options:
             - Confirm: errorSeal
             - Go back: *backToMenu
-      - errorOperational:
+      errorOperational:
           text: |-
             <color=#FF6400>Error: This command could not be completed</color>
             Reason: System is operational
           options:
             - Go back: *backToMenu
-      - errorElevation:
+      errorElevation:
           text: |-
             <color=#FF6400>Error: This command could not be completed</color>
             Reason: Insufficient elevation
           options:
             - Go back: *backToMenu
-      - errorUnsealed:
+      errorUnsealed:
           text: |-
             <color=#FF6400>Error: This command could not be completed</color>
             Reason: Structure is unsealed
           options:
             - Go back: *backToMenu
-      - errorSeal:
+      errorSeal:
           text: |-
             <color=#FF6400>Error: This command could not be completed</color>
             Reason: Unspecified error, please contact an administrator for assistance
           options:
             - Go back: *backToMenu
-      - salvageAssessment:
+      salvageAssessment:
           text: |-
             With the megastructure unsealed, several compartments, evenly spaced along either end, expand outward along their center lines to reveal rows of gaping voids. Each of the newly-opened hatches is spacious enough for several of your ships to enter, though from a distance it's impossible to tell what's on the other side.
 
             You order your fleet to approach the structure, but to hold a formation just outside in case you encounter an unexpected greeting party.
           options:
             - Continue: defendersAppear
-      - defendersAppear:
+      defendersAppear:
           text: |-
             As if on cue, your radar explodes in a frenzy of activity, as unidentified contact after unidentified contact intersects your sensor bubble.
 
@@ -241,20 +224,21 @@ interactions:
             $sms_DefendersTriggered = true
             sms_cGenerateNucleusDefenders
             sms_cNucleusDefenderInteraction
-      - defendersActive:
+      defendersActive:
           text: A massive swarm of automated ships is defending this site. You'll have to deal with it before you can get closer.
           script: |-
             sms_cGenerateNucleusDefenders
             sms_cNucleusDefenderInteraction
-
-    handlers:
       salvageAfterDefenders:
-        trigger: BeatDefendersContinue
-        condition: "$customType == sms_station_nucleus score:100"
-        script: |-
-          $salvageLeaveText = Leave
-          SalvageEntity showCost
-          FireAll PopulateSalvageOptions2
+          on:
+            trigger: BeatDefendersContinue
+            condition: "$customType == sms_station_nucleus score:100"
+            fire: FireBest
+          script: |-
+            $salvageLeaveText = Leave
+            SalvageEntity showCost
+            FireAll PopulateSalvageOptions2
+    handlers:
       postSalvage:
         trigger: PostSalvagePerform
         condition: "$customType == sms_station_nucleus score:100"
@@ -263,20 +247,22 @@ interactions:
   sms_emitter_array:
     trigger: OpenInteractionDialog
     condition: "$customType == sms_emitter_array score:100"
+    optionSets:
+      leave: *leaveOptionSet
     starts:
       firstVisit:
-        scene: firstContact
-        condition: "!$global.sms_EmitterArrayAllowed"
+          scene: firstContact
+          condition: "!$global.sms_EmitterArrayAllowed"
       connect:
-        scene: connect
-        condition: |-
-          $global.sms_EmitterArrayAllowed
-          !$global.sms_EmitterArraySolved
+          scene: connect
+          condition: |-
+            $global.sms_EmitterArrayAllowed
+            !$global.sms_EmitterArraySolved
       solved:
-        scene: solved
-        condition: $global.sms_EmitterArraySolved
+          scene: solved
+          condition: $global.sms_EmitterArraySolved
     scenes:
-      - firstContact:
+      firstContact:
           text: |-
             As you approach the distant orbital structure, an automated burst sends a coded transmission to your fleet.
 
@@ -290,38 +276,38 @@ interactions:
                 script: |-
                   sms_cEmitterArray
                   $global.sms_EmitterArrayAllowed = true
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - connect:
+          optionsFrom: [leave]
+      connect:
           text: You approach the emitter array and accept the automated connection request.
           script: sms_cEmitterArray
-      - solved:
+      solved:
           text: |-
             You approach the emitter array, but do not receive a connection request.
 
             There's nothing more to be done here.
-          options:
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
+          optionsFrom: [leave]
 
   sms_remote_beacon:
     trigger: OpenInteractionDialog
     condition: "$market.id == sms_remote_beacon score:100"
+    optionSets:
+      leaveForNow:
+        - "Leave, for now":
+            script: DismissDialog
+            shortcut: ESC
     starts:
       shielded:
-        scene: shielded
-        condition: $market.sms_HasShield
+          scene: shielded
+          condition: $market.sms_HasShield
       unlooted:
-        scene: unlooted
-        condition: |-
-          !$market.sms_HasShield
-          !$global.sms_LootedRemoteBeacon
+          scene: unlooted
+          condition: |-
+            !$market.sms_HasShield
+            !$global.sms_LootedRemoteBeacon
     scenes:
-      - shielded:
+      shielded:
           text: This planet is encased by a massive barrier. Further interaction is impossible while the shield is deployed.
-      - unlooted:
+      unlooted:
           script: 'AddTextSmall "A wave of uneasiness washes over you, as if proceeding could launch you into an unpleasant, or even dangerous, situation." highlight'
           text: |-
             With the encasing shield gone, your fleet advances toward the planet.
@@ -335,10 +321,8 @@ interactions:
             Whatever you're about to find down there could be a monumental discovery. And you couldn't in good conscience risk a technologically-inexperienced team of salvors, known for destroying as much high-tech salvage as they haul back, potentially breaking things. You're determined to personally oversee at least this initial excursion.
           options:
             - Take a shuttle down to the facility: groundApproach
-            - "Leave, for now":
-                script: DismissDialog
-                shortcut: ESC
-      - groundApproach:
+          optionsFrom: [leaveForNow]
+      groundApproach:
           script: ShowImageVisual abandoned_station3
           text: |-
             With your personal bodyguards and a small team of your most experienced engineers, you head toward the isolated facility.
@@ -348,7 +332,7 @@ interactions:
             It's equally as dark inside, and just as abandoned as the calculations predicted. Curiously, there aren't even any light fixtures or emplacements capable of holding light fixtures. As you wander about, you notice a few other peculiarities. Scattered throughout are desks, cabinets, and counter-tops laden with assorted but clearly incongruous equipment, among them ship repair tools married to small-arms weapons, and antimatter fuel in non-Domain-standard containers haphazardly laid about among piles of long-expired computer chips. In another section, you find what appears to be a pitcher of inert liquid resting atop some sort of dining table, but there's no evidence that any food, perishable or otherwise, ever made its way here. And you can't find a single chair anywhere.
           options:
             - Continue: containerApproach
-      - containerApproach:
+      containerApproach:
           text: |-
             "Captain, over here!"
 
@@ -361,34 +345,56 @@ interactions:
                   AddRemoveAnyItem SPECIAL sms_pseudocore_amplifier 1
                   $global.sms_LootedRemoteBeacon = true
                 goto: containerLooted
-      - containerLooted:
+      containerLooted:
           text: You find an odd device inside. You'll have to investigate it later.
           options:
             - Loot the rest of the facility:
                 script: sms_cRemoteBeaconAdditionalLoot
+      lootResult:
+          on:
+            trigger: sms_tRemoteBeaconNoShieldLootPicked
+          script: sms_cRemoteBeaconPostLoot
+          text: |-
+            Although you thoroughly investigate the remainder of the facility, you don't find anything else of interest, nor does the salvage team sent in after you.
+          options:
+            - Leave:
+                id: defaultLeave
+      defenderArrival:
+          on:
+            trigger: BeginFleetEncounter
+            condition: |-
+              $fleetType == sms_RemoteBeaconDefender score:1000
+              !$sms_FleetSeen
+          script: $sms_FleetSeen = true
+          text: |-
+            Not an hour after you give the order to leave the planet behind, your radars begin frantically alerting you to the presence of dozens of unidentified vessels that had previously been lying in wait, scattered across the countless darkened craters on the planet's surface.
+
+            Did your arrival at the facility trip an automated beacon within? Or were they alerted to the commotion of your fleet's drive bubble?
+
+            It's too late to make amends now. A hostile swarm of ships is rapidly closing in on your location.
 
   sms_concealed_station:
     trigger: OpenInteractionDialog
     condition: "$customType == sms_concealed_station score:100"
+    startScript: ShowDefaultVisual
+    optionSets:
+      leave: *leaveOptionSet
     starts:
       firstVisit:
-        scene: firstContact
-        condition: |-
-          !$global.sms_SeenConcealedStation
-          !$entity.sms_SeenMessage
-        script: ShowDefaultVisual
+          scene: firstContact
+          condition: |-
+            !$global.sms_SeenConcealedStation
+            !$entity.sms_SeenMessage
       unseenMessage:
-        scene: unseenMessage
-        condition: |-
-          $global.sms_SeenConcealedStation
-          !$entity.sms_SeenMessage
-        script: ShowDefaultVisual
+          scene: unseenMessage
+          condition: |-
+            $global.sms_SeenConcealedStation
+            !$entity.sms_SeenMessage
       seenMessage:
-        scene: seenMessage
-        condition: $entity.sms_SeenMessage
-        script: ShowDefaultVisual
+          scene: seenMessage
+          condition: $entity.sms_SeenMessage
     scenes:
-      - firstContact:
+      firstContact:
           text: |-
             Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
 
@@ -397,11 +403,11 @@ interactions:
             "$PlayerSirOrMadam, I'm picking up something on comms. Looks like a hyperwave transmission stuck on repeat. It's coming from the station -- I suspect there may be a relay inside."
           options:
             - "Can you decode the message?": decodeRequest
-      - decodeRequest:
+      decodeRequest:
           text: Your comms officer frowns a bit. "That's the thing, Captain. It seems to be encrypted. I can try to decrypt it, but it'll take some time and I'll need some assistance."
           options:
             - "Do that.": decodeResult
-      - decodeResult:
+      decodeResult:
           text: |-
             On your orders, a small team of scientists and mathematicians pulled from your crew reserves assembles to decode the encrypted message.
 
@@ -410,19 +416,20 @@ interactions:
             "Turns out the message wasn't encrypted after all. It was just sent using an outdated protocol, except the streams were being transmitted in reverse order. That explains why our receiver thought it was corrupted."
           options:
             - "What's the message?": displayFirstMessage
-      - displayFirstMessage:
+      displayFirstMessage:
           script: |-
             sms_cConcealedStationShowMessage
             $global.sms_SeenConcealedStation = true
             $entity.sms_SeenMessage = true
             $global.sms_NumMessagesSeen++
           text: One of the members of the impromptu assembly nods. "Here, take a look. It's some sort of... salvage log. Probably just happened to be the last thing on the station's transmit queue before it stopped working. Could be dozens of cycles old."
+          optionsFrom: [leave]
           options:
             - Assess the station for salvage: &assessConcealedStation
-                goto:
-                  - condition:
-                      - '!$defenderFleetDefeated'
-                      - '!HostileFleetNearbyAndAware'
+                cases:
+                  - condition: |-
+                      !$defenderFleetDefeated
+                      !HostileFleetNearbyAndAware
                     script: |-
                       $salvageLeaveText = Leave
                       SalvageGenFromSeed
@@ -436,17 +443,14 @@ interactions:
 
                       The answer comes just a few moments later. The officers onboard these ships are not human, but AI. These vessels have been automated.
                     options: defaultLeave:Leave
-                  - condition: HostileFleetNearbyAndAware
+                  - condition: "HostileFleetNearbyAndAware"
                     response: A nearby hostile fleet is tracking your movements, making exploration impossible.
                     options: defaultLeave:Leave
-                  - condition:
-                      - '!HostileFleetNearbyAndAware'
-                      - $defenderFleetDefeated
+                  - condition: |-
+                      !HostileFleetNearbyAndAware
+                      $defenderFleetDefeated
                     script: FireBest BeginSalvage
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - unseenMessage:
+      unseenMessage:
           text: |-
             Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
 
@@ -454,20 +458,16 @@ interactions:
           options:
             - Have your comms officer display the message: displayUnseenMessage
             - Assess the station for salvage: *assessConcealedStation
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - displayUnseenMessage:
+          optionsFrom: [leave]
+      displayUnseenMessage:
           script: |-
             sms_cConcealedStationShowMessage
             $entity.sms_SeenMessage = true
             $global.sms_NumMessagesSeen++
           options:
             - Assess the station for salvage: *assessConcealedStation
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
-      - seenMessage:
+          optionsFrom: [leave]
+      seenMessage:
           text: |-
             Your fleet approaches an abandoned station tucked away in a remote location, inside a system far removed from the inhabited Core. Some sort of jammer inside or nearby is sending intermittent bursts, preventing your sensors from acquiring a consistent lock on the structure.
 
@@ -476,10 +476,72 @@ interactions:
             - Replay the message:
                 script: sms_cConcealedStationShowMessage
             - Assess the station for salvage: *assessConcealedStation
-            - Leave:
-                script: DismissDialog
-                shortcut: ESC
+          optionsFrom: [leave]
+      salvageType:
+          on:
+            trigger: BeginSalvage
+            condition: |-
+              $customType == sms_concealed_station score:100
+              !HostileFleetNearbyAndAware
+              $defenderFleetDefeated
+              !$sms_StationUsed
+          script: sms_cConcealedStationCheckType
+      serviceBay:
+          on:
+            trigger: sms_tConcealedStationHullmod
+          script: sms_cAddSpecificHullmodClues
+          text: |-
+            During the initial assessment, you discover a landing area designated "AUTOMATED SERVICE BAY."
+
+            You remember what you read earlier -- that these bays were supposedly out of service at best and destructive at worst. Still, it's been possibly a hundred cycles since that report -- ample enough time for any pending repairs to have been completed.
+
+            You order a small team, selected from among your best repair technicians, down into the landing bay to conduct a more detailed investigation of the area. Their shuttles quickly disappear into the station's vast hull.
+
+            When they return, they report that the bay "seems to be fully functional," but that its design is alien to them. One of the surveyors mentions that toward the back of the landing bay was a mountain of eviscerated ship components. Meeting your uneasy gaze, she reassures you: "I don't think the service bay did that. The damage is too uneven to have been done by a machine -- they were probably salvaged from some shipwreck."
+          options:
+            - Dock one of your ships at the bay:
+                script: sms_cConcealedStationAddHullmod
+            - Ignore the bay for now:
+                script: |-
+                  SalvageEntity showCost
+                  FireAll PopulateSalvageOptions2
+      recoveredOfficer:
+          on:
+            trigger: sms_tConcealedStationOfficer
+          script: sms_cConcealedStationAddOfficer
+          text: |-
+            During the initial assessment, one of your salvors notices a sleeper pod barely attached to one side of the station. Although its still -- barely -- connected, text on its status display indicates that it's been cut off from the station's main power supply for at least 50 cycles.
+
+            Miraculously, the pod's backup power seems to have held steady for this entire time. The officer you find inside, while suffering from standard-issue post-cryosleep memory loss, seems to be otherwise fine and offers to join your fleet.
+          options:
+            - Continue:
+                script: |-
+                  SalvageEntity showCost
+                  FireAll PopulateSalvageOptions2
+      hullmodResult:
+          on:
+            trigger: sms_tConcealedStationAddedHullmod
+          script: 'AddTextSmall "$sms_ShipName lost 100% combat readiness" bad'
+          text: |-
+            Your curiosity overcomes your better senses. Landing your personal shuttle into the bay, you watch as the ship you selected is ferried into the designated "upgrade" station, following which one of your technicians presses a nearby button, initiating the procedure.
+
+            The tools and machines overseeing the hangar don't move. Instead, a blinding light from underneath flashes through the small grates in the landing pad, once, twice, and finally one last time, before the entire bay gives out. The entire process couldn't have lasted longer than a few seconds.
+
+            "Damage report," you spit, while one of your senior technicians hands you a flashlight.
+
+            There doesn't seem to be any external damage to your ship, but internal systems have gone haywire. Its scanners are picking up dozens of hostile ships at a distance of less than 10 meters, weapons are offline, engines are randomly stalling. Your engineers reassure you that they'll be able to get the ship back into working order, but it will take some time. It's unclear if your stunt caused any lasting damage or changes to the ship's operating capacity.
+          options:
+            - Continue:
+                script: |-
+                  SalvageEntity showCost
+                  FireAll PopulateSalvageOptions2
     handlers:
+      addSuperconstruct:
+        trigger: sms_tConcealedStationSuperconstruct
+        script: |-
+          sms_cConcealedStationAddSuperconstruct
+          SalvageEntity showCost
+          FireAll PopulateSalvageOptions2
       salvaged:
         trigger: PostSalvagePerform
         condition: |-
@@ -490,33 +552,34 @@ interactions:
           sms_cNotifyStationSalvaged
           FireBest PostSalvagePerform
 
+
   sms_insurance_fleet:
     trigger: OpenCommLink
     condition: |-
       $entity.sms_InsuranceFleet score:1000
       !$entity.ignorePlayerCommRequests
     starts:
-      comms:
-        scene: opening
-        script: $entity.ignorePlayerCommRequests = true
+      opening:
+          scene: opening
     scenes:
-      - opening:
+      opening:
+          script: $entity.ignorePlayerCommRequests = true
           options:
             - "I was never given any contract to read.": neverRead
             - "So what now?": soWhatNow
             - "Cut the comms link and power up weapons":
                 id: cutCommLinkNoText
                 shortcut: ESC
-      - neverRead:
+      neverRead:
           text: |-
             "Well, I guess that's unfortunate," $heOrShe responds almost instantly, and in such a manner that you feel that this might not be the first time $heOrShe's used those exact words.
           options:
             - Continue: collection
-      - soWhatNow:
+      soWhatNow:
           text: '"Well, now I''ve come to collect."'
           options:
             - Continue: collection
-      - collection:
+      collection:
           script: sms_cInsuranceFraudListShips
           text: |-
             "Here is a list of ships currently in your fleet for which you've claimed an insurance payout under the category 'total loss.'"
@@ -525,17 +588,19 @@ interactions:
           options:
             - Forfeit the recovered ships:
                 id: sms_oInsuranceForfeit
+                script: sms_cInsuranceFraudForfeit
+                goto: forfeited
             - "No deal.": refusal
             - "Cut the comms link and power up weapons":
                 id: cutCommLinkNoText
                 shortcut: ESC
-      - refusal:
+      refusal:
           text: '"Then goodbye, $player.name."'
           options:
             - "Cut the comms link":
                 id: cutCommLinkNoText
                 shortcut: ESC
-      - forfeited:
+      forfeited:
           text: |-
             "Ah, I knew you'd see reason."
 
@@ -553,131 +618,21 @@ interactions:
         script: |-
           AddText "You're being hailed by the $faction $otherShipOrFleet." $faction.baseColor
           $hailing = true 0
-      forfeit:
-        trigger: DialogOptionSelected
-        condition: $option == sms_oInsuranceForfeit
-        script: |-
-          sms_cInsuranceFraudForfeit
-          FireAll {{scene.forfeited}}
 
-  sms_blank_construct:
-    trigger: sms_tBlankConstructClicked
-    scenes:
-      - dispatch:
-          script: sms_cBlankConstruct
-
-  sms_pseudocore_uplink:
-    trigger: sms_tPseudocoreUplinkClicked
-    scenes:
-      - dispatch:
-          script: sms_cPseudocoreUplink
-
-  sms_remote_beacon_loot_result:
-    trigger: sms_tRemoteBeaconNoShieldLootPicked
-    scenes:
-      - completed:
-          script: sms_cRemoteBeaconPostLoot
-          text: |-
-            Although you thoroughly investigate the remainder of the facility, you don't find anything else of interest, nor does the salvage team sent in after you.
-          options:
-            - Leave:
-                id: defaultLeave
-
-  sms_remote_beacon_defender_encounter:
-    trigger: BeginFleetEncounter
-    condition: |-
-      $fleetType == sms_RemoteBeaconDefender score:1000
-      !$sms_FleetSeen
-    scenes:
-      - arrival:
-          script: $sms_FleetSeen = true
-          text: |-
-            Not an hour after you give the order to leave the planet behind, your radars begin frantically alerting you to the presence of dozens of unidentified vessels that had previously been lying in wait, scattered across the countless darkened craters on the planet's surface.
-
-            Did your arrival at the facility trip an automated beacon within? Or were they alerted to the commotion of your fleet's drive bubble?
-
-            It's too late to make amends now. A hostile swarm of ships is rapidly closing in on your location.
-
-  sms_concealed_station_salvage:
-    trigger: BeginSalvage
-    condition: |-
-      $customType == sms_concealed_station score:100
-      !HostileFleetNearbyAndAware
-      $defenderFleetDefeated
-      !$sms_StationUsed
-    scenes:
-      - selectType:
-          script: sms_cConcealedStationCheckType
-
-  sms_concealed_station_hullmod:
-    trigger: sms_tConcealedStationHullmod
-    scenes:
-      - serviceBay:
-          script: sms_cAddSpecificHullmodClues
-          text: |-
-            During the initial assessment, you discover a landing area designated "AUTOMATED SERVICE BAY."
-
-            You remember what you read earlier -- that these bays were supposedly out of service at best and destructive at worst. Still, it's been possibly a hundred cycles since that report -- ample enough time for any pending repairs to have been completed.
-
-            You order a small team, selected from among your best repair technicians, down into the landing bay to conduct a more detailed investigation of the area. Their shuttles quickly disappear into the station's vast hull.
-
-            When they return, they report that the bay "seems to be fully functional," but that its design is alien to them. One of the surveyors mentions that toward the back of the landing bay was a mountain of eviscerated ship components. Meeting your uneasy gaze, she reassures you: "I don't think the service bay did that. The damage is too uneven to have been done by a machine -- they were probably salvaged from some shipwreck."
-          options:
-            - Dock one of your ships at the bay:
-                script: sms_cConcealedStationAddHullmod
-            - Ignore the bay for now:
-                script: |-
-                  SalvageEntity showCost
-                  FireAll PopulateSalvageOptions2
-
-  sms_concealed_station_superconstruct:
-    trigger: sms_tConcealedStationSuperconstruct
-    scenes:
-      - salvage:
-          script: |-
-            sms_cConcealedStationAddSuperconstruct
-            SalvageEntity showCost
-            FireAll PopulateSalvageOptions2
-
-  sms_concealed_station_officer:
-    trigger: sms_tConcealedStationOfficer
-    scenes:
-      - recoveredOfficer:
-          script: sms_cConcealedStationAddOfficer
-          text: |-
-            During the initial assessment, one of your salvors notices a sleeper pod barely attached to one side of the station. Although its still -- barely -- connected, text on its status display indicates that it's been cut off from the station's main power supply for at least 50 cycles.
-
-            Miraculously, the pod's backup power seems to have held steady for this entire time. The officer you find inside, while suffering from standard-issue post-cryosleep memory loss, seems to be otherwise fine and offers to join your fleet.
-          options:
-            - Continue:
-                script: |-
-                  SalvageEntity showCost
-                  FireAll PopulateSalvageOptions2
-
-  sms_concealed_station_hullmod_result:
-    trigger: sms_tConcealedStationAddedHullmod
-    scenes:
-      - rearrangement:
-          script: 'AddTextSmall "$sms_ShipName lost 100% combat readiness" bad'
-          text: |-
-            Your curiosity overcomes your better senses. Landing your personal shuttle into the bay, you watch as the ship you selected is ferried into the designated "upgrade" station, following which one of your technicians presses a nearby button, initiating the procedure.
-
-            The tools and machines overseeing the hangar don't move. Instead, a blinding light from underneath flashes through the small grates in the landing pad, once, twice, and finally one last time, before the entire bay gives out. The entire process couldn't have lasted longer than a few seconds.
-
-            "Damage report," you spit, while one of your senior technicians hands you a flashlight.
-
-            There doesn't seem to be any external damage to your ship, but internal systems have gone haywire. Its scanners are picking up dozens of hostile ships at a distance of less than 10 meters, weapons are offline, engines are randomly stalling. Your engineers reassure you that they'll be able to get the ship back into working order, but it will take some time. It's unclear if your stunt caused any lasting damage or changes to the ship's operating capacity.
-          options:
-            - Continue:
-                script: |-
-                  SalvageEntity showCost
-                  FireAll PopulateSalvageOptions2
+  sms_campaign_item_callbacks:
+    handlers:
+      blankConstruct:
+        trigger: sms_tBlankConstructClicked
+        script: sms_cBlankConstruct
+      pseudocoreUplink:
+        trigger: sms_tPseudocoreUplinkClicked
+        script: sms_cPseudocoreUplink
 
   sms_concealed_probe:
     trigger: TriggerAutomatedDefenses
     condition: $customType == sms_concealed_probe score:100
     scenes:
-      - defenses:
+      defenses:
           script: SalvageDefenderInteraction
           text: |-
             As you pull in closer for a salvage assessment, a small number of unidentified energy signatures appear on your radar to be closing in on your location.
@@ -706,15 +661,13 @@ interactions:
           $sms_TriedToAddHullmod = true
           SalvageEntity checkAccidents
 
+
   sms_curator_greeting:
     trigger: OpenCommLink
     condition: $faction.id == sms_curator score:1000
-    starts:
-      hail:
-        scene: static
-        script: $entity.ignorePlayerCommRequests = true 1
     scenes:
-      - static:
+      static:
+          script: $entity.ignorePlayerCommRequests = true 1
           text: There is nothing but the faint crackling of static.
           options:
             - Cut the comm link:
@@ -726,7 +679,7 @@ interactions:
       $option == salPerform
       $sms_RecoverableWreckAICoreID != null score:9999999
     scenes:
-      - salvage:
+      salvage:
           script: |-
             sms_cAddAICoreFromWreckToLoot
             SalvageEntity performSalvage

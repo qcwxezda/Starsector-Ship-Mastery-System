@@ -95,7 +95,7 @@ public class MasteryPanel {
             return;
         }
 
-        rootPanel = dialogData.panel;
+        rootPanel = dialogData.panel();
         this.handler = handler;
         generateDialog(rootPanel, false, false, false);
     }
@@ -669,20 +669,15 @@ public class MasteryPanel {
         return null;
     }
 
-    public static class TableRowData {
-        public final String hullModSpecId;
-        public final int creditsCost;
-        public final String cantBuildInReason;
-        public final boolean isModular;
-
-        // Can be built in <==> cantBuildInReason == null
-        public TableRowData(String id, int credits, @Nullable String cantBuildInReason, boolean isModular) {
-            hullModSpecId = id;
-            creditsCost = credits;
-            this.cantBuildInReason = cantBuildInReason;
-            this.isModular = isModular;
+    public record TableRowData(String hullModSpecId, int creditsCost, String cantBuildInReason, boolean isModular) {
+            // Can be built in <==> cantBuildInReason == null
+            public TableRowData(String hullModSpecId, int creditsCost, @Nullable String cantBuildInReason, boolean isModular) {
+                this.hullModSpecId = hullModSpecId;
+                this.creditsCost = creditsCost;
+                this.cantBuildInReason = cantBuildInReason;
+                this.isModular = isModular;
+            }
         }
-    }
 
     Object extractHullmodData(HullModSpecAPI spec, String columnName) {
 

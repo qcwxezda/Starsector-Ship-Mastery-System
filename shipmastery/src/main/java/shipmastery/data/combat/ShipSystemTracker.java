@@ -59,16 +59,6 @@ public class ShipSystemTracker {
         }
     }
 
-    private static class StateData {
-        final boolean isOn;
-        final boolean isActive;
-        final boolean isChargeUp;
-        final int ammo;
-        private StateData(boolean isOn, boolean isActive, boolean isChargeUp, int ammo) {
-            this.isOn = isOn;
-            this.isActive = isActive;
-            this.isChargeUp = isChargeUp;
-            this.ammo = ammo;
-        }
+    private record StateData(boolean isOn, boolean isActive, boolean isChargeUp, int ammo) {
     }
 }

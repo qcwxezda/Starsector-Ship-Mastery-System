@@ -66,11 +66,11 @@ public class Generator {
     public static final int NUM_PROBES_PER_STATION = 5;
     public static final Vector2f NUCLEUS_LOCATION = new Vector2f(60000f, 40000f);
 
-    Random random = new Random(Global.getSector().getSeedString().hashCode());
+    final Random random = new Random(Global.getSector().getSeedString().hashCode());
 
     static class CustomSystemGenerator extends StarSystemGenerator {
 
-        String ageGenId;
+        final String ageGenId;
 
         public CustomSystemGenerator(CustomConstellationParams params, String ageGenId) {
             super(params);

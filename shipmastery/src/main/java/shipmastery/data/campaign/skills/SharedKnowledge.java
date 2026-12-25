@@ -82,9 +82,9 @@ public class SharedKnowledge {
         public static final String FIRE_RATE_CAP_MOD = "$sms_SharedKnowledgeCapModifier";
 
         public static class SharedKnowledgeEliteScript implements AdvanceableListener {
-            IntervalUtil checkerInterval = new IntervalUtil(1f, 1.5f);
-            ShipAPI ship;
-            String id;
+            final IntervalUtil checkerInterval = new IntervalUtil(1f, 1.5f);
+            final ShipAPI ship;
+            final String id;
 
             public SharedKnowledgeEliteScript(ShipAPI ship, String id) {
                 this.ship = ship;

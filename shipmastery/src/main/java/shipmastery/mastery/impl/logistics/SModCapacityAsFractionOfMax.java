@@ -40,7 +40,7 @@ public class SModCapacityAsFractionOfMax extends BaseMasteryEffect {
             MasteryGenerator generator = new MasteryGenerator(ShipMastery.getMasteryInfo("EmptyMastery"), new String[] {"1"});
             try {
                 return generator.generate(getHullSpec(), getLevel(), getIndex(), getOptionId(), 0, new HashSet<>(), new HashSet<>());
-            } catch (InstantiationException | IllegalAccessException | NoSuchMethodException e) {
+            } catch (IllegalAccessException | NoSuchMethodException e) {
                 throw new RuntimeException("Failed to generate mastery", e);
             }
         } else {

@@ -2,7 +2,9 @@ package shipmastery.data.campaign.rulecmd;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
+import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.ui.LabelAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 
@@ -21,11 +23,11 @@ public class sms_cAddMarkupText extends BaseCommandPlugin {
         if (dialog == null || params.isEmpty()) return false;
 
         String encoded = params.get(0).getString(memoryMap);
-        List<Segment> segments = decode(encoded);
+        Markup markup = decode(encoded);
         StringBuilder text = new StringBuilder();
         List<Color> highlightColors = new ArrayList<>();
         List<String> highlightedText = new ArrayList<>();
-        for (Segment segment : segments) {
+        for (Segment segment : markup.segments()) {
             String value = Global.getSector().getRules().performTokenReplacement(
                     ruleId, segment.text(), dialog.getInteractionTarget(), memoryMap);
             if (value == null) value = "";
@@ -36,27 +38,59 @@ public class sms_cAddMarkupText extends BaseCommandPlugin {
             }
         }
 
-        dialog.getTextPanel().addPara(text.toString());
+        TextPanelAPI textPanel = dialog.getTextPanel();
+        if ("insignia".equals(markup.font())) {
+            textPanel.setFontInsignia();
+        } else if ("orbitron".equals(markup.font())) {
+            textPanel.setFontOrbitron();
+        } else if ("victor".equals(markup.font())) {
+            textPanel.setFontVictor();
+        } else if ("small_insignia".equals(markup.font())) {
+            textPanel.setFontSmallInsignia();
+        } else if (markup.font() != null) {
+            throw invalidPayload();
+        }
+
+        LabelAPI label = textPanel.addPara(text.toString());
+        if (markup.italic()) label.italicize();
         if (!highlightColors.isEmpty()) {
             Color[] colors = highlightColors.toArray(new Color[0]);
-            dialog.getTextPanel().highlightInLastPara(colors[colors.length - 1], highlightedText.toArray(new String[0]));
-            dialog.getTextPanel().setHighlightColorsInLastPara(colors);
+            textPanel.highlightInLastPara(colors[colors.length - 1], highlightedText.toArray(new String[0]));
+            textPanel.setHighlightColorsInLastPara(colors);
         }
         return true;
     }
 
-    private static List<Segment> decode(String encoded) {
+    private static Markup decode(String encoded) {
         byte[] bytes = decodeHex(encoded);
         try {
             ByteBuffer input = ByteBuffer.wrap(bytes).order(ByteOrder.BIG_ENDIAN);
-            if (input.remaining() < 8 || input.getInt() != 1) throw invalidPayload();
-            int count = input.getInt();
+            if (input.remaining() < 4) throw invalidPayload();
+            int version = input.getInt();
+            String font = null;
+            boolean italic = false;
+            int count;
+            if (version == 1) {
+                if (input.remaining() < 4) throw invalidPayload();
+                count = input.getInt();
+            } else if (version == 2) {
+                if (input.remaining() < 6) throw invalidPayload();
+                font = fontFromCode(input.get() & 0xff);
+                int italicFlag = input.get() & 0xff;
+                if (italicFlag > 1) throw invalidPayload();
+                italic = italicFlag == 1;
+                count = input.getInt();
+            } else {
+                throw invalidPayload();
+            }
             if (count < 0 || count > input.remaining() / 5) throw invalidPayload();
 
             List<Segment> segments = new ArrayList<>(count);
             for (int i = 0; i < count; i++) {
                 if (!input.hasRemaining()) throw invalidPayload();
-                Color color = input.get() == 0 ? null : new Color(input.getInt(), true);
+                int colorFlag = input.get() & 0xff;
+                if (colorFlag > 1) throw invalidPayload();
+                Color color = colorFlag == 0 ? null : new Color(input.getInt(), true);
                 if (input.remaining() < 4) throw invalidPayload();
                 int length = input.getInt();
                 if (length < 0 || length > input.remaining()) throw invalidPayload();
@@ -65,11 +99,22 @@ public class sms_cAddMarkupText extends BaseCommandPlugin {
                 segments.add(new Segment(new String(text, StandardCharsets.UTF_8), color));
             }
             if (input.hasRemaining()) throw invalidPayload();
-            return segments;
+            return new Markup(font, italic, segments);
         } catch (RuntimeException e) {
             if (e instanceof IllegalArgumentException) throw e;
             throw invalidPayload();
         }
+    }
+
+    private static String fontFromCode(int code) {
+        return switch (code) {
+            case 0 -> null;
+            case 1 -> "insignia";
+            case 2 -> "orbitron";
+            case 3 -> "victor";
+            case 4 -> "small_insignia";
+            default -> throw invalidPayload();
+        };
     }
 
     private static byte[] decodeHex(String encoded) {
@@ -88,5 +133,6 @@ public class sms_cAddMarkupText extends BaseCommandPlugin {
         return new IllegalArgumentException("Invalid encoded story markup");
     }
 
+    private record Markup(String font, boolean italic, List<Segment> segments) {}
     private record Segment(String text, Color color) {}
 }

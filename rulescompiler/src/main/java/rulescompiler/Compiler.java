@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -19,26 +20,52 @@ public final class Compiler {
     private static final String HEADER = "id,trigger,conditions,script,text,options,notes";
     private static final Pattern SCENE_REFERENCE = Pattern.compile("\\{\\{scene\\.([^}]+)}}");
     private static final Pattern MARKUP_TAG = Pattern.compile("</?[A-Za-z][A-Za-z0-9]*(?:\\s*=[^<>]*|\\s+[^<>]*)?\\s*/?>");
+    private static final Pattern TOKEN_WORD = Pattern.compile("[A-Za-z][A-Za-z0-9_.-]*");
 
     private Compiler() {}
 
     public static void main(String[] args) throws IOException {
-        Path input = args.length > 0 ? Path.of(args[0]) : Path.of("data/campaign/rules.yaml");
-        Path output = args.length > 1 ? Path.of(args[1]) : input.resolveSibling("rules.csv");
-        String csv = compile(Files.readString(input, StandardCharsets.UTF_8));
+        Path input = null;
+        Path output = null;
+        boolean debugTokens = false;
+        for (String arg : args) {
+            if ("--debug".equals(arg)) {
+                debugTokens = true;
+            } else if (arg.startsWith("--debug=")) {
+                String value = arg.substring("--debug=".length());
+                if (!"true".equalsIgnoreCase(value) && !"false".equalsIgnoreCase(value)) {
+                    throw new IllegalArgumentException("Expected --debug=true or --debug=false");
+                }
+                debugTokens = Boolean.parseBoolean(value);
+            } else if (input == null) {
+                input = Path.of(arg);
+            } else if (output == null) {
+                output = Path.of(arg);
+            } else {
+                throw new IllegalArgumentException("Unexpected compiler argument: " + arg);
+            }
+        }
+        if (input == null) input = Path.of("data/campaign/rules.yaml");
+        if (output == null) output = input.resolveSibling("rules.csv");
+        String csv = compile(Files.readString(input, StandardCharsets.UTF_8), debugTokens);
         Files.writeString(output, csv, StandardCharsets.UTF_8);
-        System.out.println("Compiled " + input + " to " + output);
+        System.out.println("Compiled " + input + " to " + output + " (debug tokens: " + debugTokens + ")");
     }
 
     public static String compile(String yaml) {
+        return compile(yaml, false);
+    }
+
+    public static String compile(String yaml, boolean debugTokens) {
         Map<String, Object> root = YamlReader.parse(yaml);
         onlyKeys(root, Set.of("interactions", "rawRules"), "story rules");
         List<RuleRow> rows = new ArrayList<>();
         Set<String> ruleIds = new LinkedHashSet<>();
+        TokenRepository tokens = new TokenRepository(debugTokens, root);
 
         Map<String, Object> interactions = optionalMap(root.get("interactions"), "interactions");
         for (Map.Entry<String, Object> interactionEntry : interactions.entrySet()) {
-            compileInteraction(interactionEntry.getKey(), interactionEntry.getValue(), rows, ruleIds);
+            compileInteraction(interactionEntry.getKey(), interactionEntry.getValue(), rows, ruleIds, tokens);
         }
         Map<String, Object> rawRules = optionalMap(root.get("rawRules"), "rawRules");
         for (Map.Entry<String, Object> ruleEntry : rawRules.entrySet()) {
@@ -72,32 +99,48 @@ public final class Compiler {
                 optionalString(rule, "notes", path)));
     }
 
-    private static void compileInteraction(String id, Object raw, List<RuleRow> rows, Set<String> ruleIds) {
+    private static void compileInteraction(String id, Object raw, List<RuleRow> rows, Set<String> ruleIds,
+                                            TokenRepository tokens) {
         validateIdentifier(id, "interactions");
         String path = "interactions." + id;
         Map<String, Object> interaction = requireMap(raw, path);
-        onlyKeys(interaction, Set.of("trigger", "condition", "starts", "scenes", "handlers"), path);
+        onlyKeys(interaction, Set.of("trigger", "condition", "startScript", "optionSets", "starts", "scenes", "handlers"), path);
         String trigger = optionalString(interaction, "trigger", path);
         if (trigger == null) trigger = "OpenInteractionDialog";
         String conditions = optionalString(interaction, "condition", path);
+        String startScript = optionalString(interaction, "startScript", path);
         Map<String, Object> rawScenes = scenesMap(interaction.get("scenes"), path + ".scenes");
-        if (rawScenes.isEmpty()) throw new IllegalArgumentException("Expected at least one scene at " + path + ".scenes");
+        Map<String, Object> rawOptionSets = optionalMap(interaction.get("optionSets"), path + ".optionSets");
+        Map<String, List<OptionSpec>> optionSets = new LinkedHashMap<>();
+        for (Map.Entry<String, Object> optionSet : rawOptionSets.entrySet()) {
+            validateIdentifier(optionSet.getKey(), path + ".optionSets");
+            optionSets.put(optionSet.getKey(), parseOptions(optionSet.getValue(),
+                    path + ".optionSets." + optionSet.getKey(), rawScenes));
+        }
+        Map<String, Object> handlers = optionalMap(interaction.get("handlers"), path + ".handlers");
+        if (rawScenes.isEmpty() && handlers.isEmpty()) {
+            throw new IllegalArgumentException("Expected at least one scene or handler at " + path);
+        }
         Map<String, Object> starts;
         if (interaction.containsKey("starts")) {
-            starts = requireMap(interaction.get("starts"), path + ".starts");
-            if (starts.isEmpty()) throw new IllegalArgumentException("Expected at least one start at " + path + ".starts");
+            if (rawScenes.isEmpty()) {
+                throw new IllegalArgumentException("Starts require at least one scene at " + path + ".scenes");
+            }
+            starts = startsMap(interaction.get("starts"), path + ".starts");
+        } else if (!rawScenes.isEmpty()) {
+            starts = new LinkedHashMap<>();
+            String firstScene = alphabeticalEntries(rawScenes).get(0).getKey();
+            starts.put(firstScene, Map.of("scene", firstScene));
         } else {
             starts = new LinkedHashMap<>();
-            String firstScene = rawScenes.keySet().iterator().next();
-            starts.put(firstScene, Map.of("scene", firstScene));
         }
 
         Map<String, SceneSpec> scenes = new LinkedHashMap<>();
-        for (Map.Entry<String, Object> entry : rawScenes.entrySet()) {
+        for (Map.Entry<String, Object> entry : alphabeticalEntries(rawScenes)) {
             validateIdentifier(entry.getKey(), path + ".scenes");
             String scenePath = path + ".scenes." + entry.getKey();
             Map<String, Object> scene = requireMap(entry.getValue(), scenePath);
-            onlyKeys(scene, Set.of("text", "variants", "continue", "script", "optionsFrom", "options"), scenePath);
+            onlyKeys(scene, Set.of("text", "variants", "continue", "script", "on", "optionsFrom", "options"), scenePath);
             if (scene.containsKey("text") && scene.containsKey("variants")) {
                 throw new IllegalArgumentException("Use either text or variants, not both, at " + scenePath);
             }
@@ -124,20 +167,24 @@ public final class Compiler {
             }
             validateOptionText(continueText, scenePath + ".continue");
             String script = optionalString(scene, "script", scenePath);
-            String optionsFrom = optionalString(scene, "optionsFrom", scenePath);
+            EventSpec event = parseEvent(scene.get("on"), scenePath + ".on");
+            List<String> optionsFrom = optionalStringList(scene.get("optionsFrom"), scenePath + ".optionsFrom");
             List<OptionSpec> options = parseOptions(scene.get("options"), scenePath + ".options", rawScenes);
-            scenes.put(entry.getKey(), new SceneSpec(pages, continueText, script, optionsFrom, options));
-        }
-
-        for (Map.Entry<String, SceneSpec> entry : scenes.entrySet()) {
-            String optionsFrom = entry.getValue().optionsFrom;
-            if (optionsFrom != null && !scenes.containsKey(optionsFrom)) {
-                throw new IllegalArgumentException("Unknown optionsFrom scene '" + optionsFrom + "' at " + path + ".scenes." + entry.getKey());
+            List<OptionSpec> allOptions = new ArrayList<>();
+            Set<String> allOptionIds = new LinkedHashSet<>();
+            addOptions(allOptions, allOptionIds, options, scenePath + ".options");
+            for (String optionSetName : optionsFrom) {
+                List<OptionSpec> optionSet = optionSets.get(optionSetName);
+                if (optionSet == null) {
+                    throw new IllegalArgumentException("Unknown option set '" + optionSetName + "' at " + scenePath + ".optionsFrom");
+                }
+                addOptions(allOptions, allOptionIds, optionSet, scenePath + ".optionsFrom");
             }
+            scenes.put(entry.getKey(), new SceneSpec(pages, continueText, script, event, allOptions));
         }
 
         String prefix = interactionPrefix(id);
-        for (Map.Entry<String, Object> startEntry : starts.entrySet()) {
+        for (Map.Entry<String, Object> startEntry : alphabeticalEntries(starts)) {
             validateIdentifier(startEntry.getKey(), path + ".starts");
             String startPath = path + ".starts." + startEntry.getKey();
             Map<String, Object> start = requireMap(startEntry.getValue(), startPath);
@@ -147,21 +194,30 @@ public final class Compiler {
                 throw new IllegalArgumentException("Unknown start scene '" + sceneId + "' at " + startPath);
             }
             String startConditions = combine(conditions, condition(start.get("condition"), startPath + ".condition"));
-            String script = appendScript(resolveSceneReferences(optionalString(start, "script", startPath), id, scenes),
-                    "FireAll " + sceneTrigger(id, sceneId));
-            addRow(rows, ruleIds, new RuleRow(prefix + ".open." + slug(startEntry.getKey()), trigger,
+            String script = appendScript(resolveSceneReferences(startScript, id, scenes, tokens),
+                    resolveSceneReferences(optionalString(start, "script", startPath), id, scenes, tokens));
+            script = appendScript(script, "FireAll " + sceneTrigger(id, sceneId, tokens));
+            addRow(rows, ruleIds, new RuleRow(tokens.name(prefix + ".open." + slug(startEntry.getKey())), trigger,
                     startConditions, script, "", "", ""));
         }
 
-        for (Map.Entry<String, SceneSpec> sceneEntry : scenes.entrySet()) {
+        for (Map.Entry<String, SceneSpec> sceneEntry : alphabeticalEntries(scenes)) {
+            EventSpec event = sceneEntry.getValue().event;
+            if (event != null) {
+                addRow(rows, ruleIds, new RuleRow(tokens.name(prefix + ".event." + slug(sceneEntry.getKey())), event.trigger,
+                        event.condition, event.fire + " " + sceneTrigger(id, sceneEntry.getKey(), tokens), "", "", ""));
+            }
+        }
+
+        for (Map.Entry<String, SceneSpec> sceneEntry : alphabeticalEntries(scenes)) {
             String sceneId = sceneEntry.getKey();
             SceneSpec scene = sceneEntry.getValue();
             for (int pageIndex = 0; pageIndex < scene.pages.size(); pageIndex++) {
                 boolean firstPage = pageIndex == 0;
                 boolean lastPage = pageIndex == scene.pages.size() - 1;
-                String triggerForPage = pageTrigger(id, sceneId, pageIndex + 1);
+                String triggerForPage = pageTrigger(id, sceneId, pageIndex + 1, tokens);
                 String bodyScript = firstPage
-                        ? resolveSceneReferences(scene.script, id, scenes) : "";
+                        ? resolveSceneReferences(scene.script, id, scenes, tokens) : "";
                 String text = scene.pages.get(pageIndex);
                 if (containsMarkup(text)) {
                     bodyScript = prependScript(markupCommand(text), bodyScript);
@@ -170,36 +226,31 @@ public final class Compiler {
 
                 List<OptionGroup> optionGroups = new ArrayList<>();
                 if (!lastPage) {
-                    String optionId = optionTriggerId(id, sceneId, "continue_page_" + (pageIndex + 1));
+                    String optionId = tokens.name(optionTriggerName(id, sceneId,
+                            scene.continueText + " page " + (pageIndex + 1)));
                     CompiledOption nextPage = new CompiledOption(optionId, scene.continueText, "", null);
                     addPageAdvanceRule(rows, ruleIds, prefix, sceneId, pageIndex + 1, optionId,
-                            pageTrigger(id, sceneId, pageIndex + 2));
+                            pageTrigger(id, sceneId, pageIndex + 2, tokens), scene.continueText, tokens);
                     optionGroups.add(new OptionGroup("", new ArrayList<>(List.of(nextPage))));
                 } else {
                     for (OptionSpec option : scene.options) {
                         boolean hasExplicitId = option.actions.containsKey("id");
-                        String optionId = hasExplicitId ? option.id : optionTriggerId(id, sceneId, option.id);
+                        String optionId = hasExplicitId ? option.id
+                                : tokens.name(optionTriggerName(id, sceneId, option.text));
                         String order = option.actions.containsKey("order")
                                 ? formatOrder(parseOrder(option.actions.get("order"), option.path + ".order")) + ":" : "";
                         CompiledOption compiled = new CompiledOption(optionId, option.text, order, option.shortcut);
-                        if (option.branches.isEmpty()) {
-                            addOptionGroup(optionGroups, "", compiled);
-                            if (!hasExplicitId) {
-                                addChoiceRule(rows, ruleIds, prefix, id, scenes, sceneId, option.id,
-                                        optionId, option.path, option.actions, "", null);
-                            }
+                        addOptionGroup(optionGroups, option.visibility, compiled);
+                        if (option.cases.isEmpty() && option.hasAction) {
+                            addChoiceRule(rows, ruleIds, prefix, id, scenes, sceneId, option.text,
+                                    optionId, option.path, option.actions, "", null, tokens);
                         } else {
-                            for (OptionBranch branch : option.branches) {
-                                addOptionGroup(optionGroups, branch.conditions, compiled);
-                                addChoiceRule(rows, ruleIds, prefix, id, scenes, sceneId, option.id,
-                                        optionId, option.path + ".goto." + branch.number, branch.actions,
-                                        branch.conditions, branch.number);
+                            for (OptionCase choiceCase : option.cases) {
+                                addChoiceRule(rows, ruleIds, prefix, id, scenes, sceneId, option.text,
+                                        optionId, option.path + ".cases." + choiceCase.number, choiceCase.actions,
+                                        choiceCase.conditions, choiceCase.number, tokens);
                             }
                         }
-                    }
-                    if (scene.optionsFrom != null) {
-                        SceneSpec optionsScene = scenes.get(scene.optionsFrom);
-                        bodyScript = appendScript(bodyScript, "FireAll " + pageTrigger(id, scene.optionsFrom, optionsScene.pages.size()));
                     }
                 }
 
@@ -210,8 +261,8 @@ public final class Compiler {
                     addOptionLines(initialOptions, optionLines);
                     bodyScript = appendScript(bodyScript, shortcutScript(initialOptions));
                 }
-                String ruleId = prefix + ".scene." + slug(sceneId)
-                        + (pageIndex == 0 ? "" : ".page." + (pageIndex + 1));
+                String ruleId = tokens.name(prefix + ".scene." + slug(sceneId)
+                        + (pageIndex == 0 ? "" : ".page." + (pageIndex + 1)));
                 addRow(rows, ruleIds, new RuleRow(ruleId, triggerForPage, "", bodyScript,
                         text, String.join("\n", optionLines), ""));
 
@@ -219,26 +270,26 @@ public final class Compiler {
                 for (OptionGroup group : optionGroups) {
                     List<String> groupLines = new ArrayList<>();
                     addOptionLines(group.options, groupLines);
-                    addRow(rows, ruleIds, new RuleRow(ruleId + ".options." + ++optionGroup,
+                    addRow(rows, ruleIds, new RuleRow(tokens.name(prefix + ".scene." + slug(sceneId)
+                            + (pageIndex == 0 ? "" : ".page." + (pageIndex + 1)) + ".options." + ++optionGroup),
                             triggerForPage, group.condition, shortcutScript(group.options),
                             "", String.join("\n", groupLines), ""));
                 }
             }
         }
 
-        Map<String, Object> handlers = optionalMap(interaction.get("handlers"), path + ".handlers");
         for (Map.Entry<String, Object> handlerEntry : handlers.entrySet()) {
             validateIdentifier(handlerEntry.getKey(), path + ".handlers");
             String handlerPath = path + ".handlers." + handlerEntry.getKey();
             Map<String, Object> handler = requireMap(handlerEntry.getValue(), handlerPath);
             onlyKeys(handler, Set.of("trigger", "condition", "script", "text", "options", "notes"), handlerPath);
-            String script = resolveSceneReferences(optionalString(handler, "script", handlerPath), id, scenes);
+            String script = resolveSceneReferences(optionalString(handler, "script", handlerPath), id, scenes, tokens);
             String text = optionalString(handler, "text", handlerPath);
             if (containsMarkup(text)) {
                 script = prependScript(markupCommand(text), script);
                 text = "";
             }
-            addRow(rows, ruleIds, new RuleRow(prefix + ".handler." + slug(handlerEntry.getKey()),
+            addRow(rows, ruleIds, new RuleRow(tokens.name(prefix + ".handler." + slug(handlerEntry.getKey())),
                     requiredString(handler, "trigger", handlerPath),
                     optionalString(handler, "condition", handlerPath),
                     script,
@@ -263,23 +314,50 @@ public final class Compiler {
 
     private static void addChoiceRule(List<RuleRow> rows, Set<String> ruleIds, String prefix,
                                       String interactionId, Map<String, SceneSpec> scenes,
-                                      String sceneId, String optionKey, String optionId, String actionPath,
-                                      Map<String, Object> action, String branchConditions, Integer branchNumber) {
-        String selectionScript = resolveSceneReferences(optionalString(action, "script", actionPath), interactionId, scenes);
+                                      String sceneId, String optionText, String optionId, String actionPath,
+                                      Map<String, Object> action, String caseConditions, Integer caseNumber,
+                                      TokenRepository tokens) {
+        String selectionScript = resolveSceneReferences(optionalString(action, "script", actionPath),
+                interactionId, scenes, tokens);
         String gotoScene = optionalString(action, "goto", actionPath);
-        if (gotoScene != null) selectionScript = appendScript(selectionScript, "FireAll " + sceneTrigger(interactionId, gotoScene));
+        if (gotoScene != null) selectionScript = appendScript(selectionScript,
+                "FireAll " + sceneTrigger(interactionId, gotoScene, tokens));
         String selectionText = optionalString(action, "response", actionPath);
         if (containsMarkup(selectionText)) {
             selectionScript = prependScript(markupCommand(selectionText), selectionScript);
             selectionText = "";
         }
         String selectionOptions = optionalString(action, "options", actionPath);
-        String choiceId = prefix + ".choice." + slug(sceneId) + "." + slug(optionKey);
-        if (branchNumber != null) choiceId += ".branch." + branchNumber;
+        String choiceName = prefix + ".choice." + slug(sceneId) + "." + slug(optionText);
+        if (caseNumber != null) choiceName += ".case." + caseNumber;
+        String choiceId = tokens.name(choiceName);
         addRow(rows, ruleIds, new RuleRow(choiceId, "DialogOptionSelected",
-                combine("$option == " + optionId, branchConditions), selectionScript,
+                combine("$option == " + optionId, caseConditions), selectionScript,
                 selectionText == null ? "" : selectionText,
                 selectionOptions == null ? "" : selectionOptions, ""));
+    }
+
+    private static EventSpec parseEvent(Object raw, String path) {
+        if (raw == null) return null;
+        Map<String, Object> event = requireMap(raw, path);
+        onlyKeys(event, Set.of("trigger", "condition", "fire"), path);
+        String fire = optionalString(event, "fire", path);
+        if (fire == null) fire = "FireAll";
+        if (!"FireAll".equals(fire) && !"FireBest".equals(fire)) {
+            throw new IllegalArgumentException("Expected FireAll or FireBest at " + path + ".fire");
+        }
+        return new EventSpec(requiredString(event, "trigger", path),
+                condition(event.get("condition"), path + ".condition"), fire);
+    }
+
+    private static void addOptions(List<OptionSpec> target, Set<String> ids,
+                                   List<OptionSpec> source, String path) {
+        for (OptionSpec option : source) {
+            if (!ids.add(option.id)) {
+                throw new IllegalArgumentException("Duplicate option id '" + option.id + "' at " + path);
+            }
+            target.add(option);
+        }
     }
 
     private static List<OptionSpec> parseOptions(Object raw, String path, Map<String, Object> scenes) {
@@ -306,7 +384,7 @@ public final class Compiler {
             } else {
                 action = new LinkedHashMap<>(requireMap(entry.getValue(), optionPath + "." + label));
             }
-            onlyKeys(action, Set.of("id", "goto", "script", "response", "options", "shortcut", "order"), optionPath);
+            onlyKeys(action, Set.of("id", "condition", "cases", "goto", "script", "response", "options", "shortcut", "order"), optionPath);
 
             String explicitOptionId = optionalString(action, "id", optionPath);
             boolean hasExplicitId = explicitOptionId != null;
@@ -316,46 +394,39 @@ public final class Compiler {
                 throw new IllegalArgumentException("Duplicate option id '" + optionId + "' at " + path);
             }
 
-            String next = action.get("goto") instanceof String scene ? scene : null;
-            if (action.containsKey("goto") && next == null && !(action.get("goto") instanceof List<?>)) {
-                throw new IllegalArgumentException("Expected a scene name or list of conditional branches at " + optionPath + ".goto");
-            }
-            List<OptionBranch> branches = new ArrayList<>();
-            if (action.containsKey("goto") && !(action.get("goto") instanceof String)) {
-                if (!(action.get("goto") instanceof List<?> branchList)) {
-                    throw new IllegalArgumentException("Expected a scene name or list of conditional branches at " + optionPath + ".goto");
+            String visibility = condition(action.get("condition"), optionPath + ".condition");
+            String next = optionalString(action, "goto", optionPath);
+            List<OptionCase> cases = new ArrayList<>();
+            if (action.containsKey("cases")) {
+                if (action.containsKey("goto") || action.containsKey("script") || action.containsKey("response") || action.containsKey("options")) {
+                    throw new IllegalArgumentException("Cases cannot be combined with option-level goto, script, response, or options at " + optionPath);
                 }
-                if (branchList.isEmpty()) throw new IllegalArgumentException("Expected at least one branch at " + optionPath + ".goto");
-                Set<String> branchConditions = new LinkedHashSet<>();
-                for (int branchIndex = 0; branchIndex < branchList.size(); branchIndex++) {
-                    String branchPath = optionPath + ".goto[" + branchIndex + "]";
-                    Map<String, Object> branch = requireMap(branchList.get(branchIndex), branchPath);
-                    onlyKeys(branch, Set.of("condition", "scene", "script", "response", "options"), branchPath);
-                    String branchCondition = condition(branch.get("condition"), branchPath + ".condition");
-                    if (branchCondition.isBlank()) {
-                        throw new IllegalArgumentException("Conditional branch requires condition at " + branchPath);
+                Object rawCases = action.get("cases");
+                if (!(rawCases instanceof List<?> caseList)) {
+                    throw new IllegalArgumentException("Expected an ordered list of cases at " + optionPath + ".cases");
+                }
+                if (caseList.isEmpty()) throw new IllegalArgumentException("Expected at least one case at " + optionPath + ".cases");
+                Set<String> caseConditions = new LinkedHashSet<>();
+                for (int caseIndex = 0; caseIndex < caseList.size(); caseIndex++) {
+                    String casePath = optionPath + ".cases[" + caseIndex + "]";
+                    Map<String, Object> choiceCase = requireMap(caseList.get(caseIndex), casePath);
+                    onlyKeys(choiceCase, Set.of("condition", "goto", "script", "response", "options"), casePath);
+                    String caseCondition = condition(choiceCase.get("condition"), casePath + ".condition");
+                    if (caseCondition.isBlank()) {
+                        throw new IllegalArgumentException("Conditional case requires condition at " + casePath);
                     }
-                    if (!branchConditions.add(branchCondition)) {
-                        throw new IllegalArgumentException("Conditional branches cannot repeat the same condition at " + branchPath);
+                    if (!caseConditions.add(caseCondition)) {
+                        throw new IllegalArgumentException("Cases cannot repeat the same condition at " + casePath);
                     }
 
-                    Map<String, Object> branchAction = new LinkedHashMap<>();
-                    String branchScene = optionalString(branch, "scene", branchPath);
-                    if (branchScene != null) {
-                        validateNextScene(branchScene, scenes, branchPath);
-                        branchAction.put("goto", branchScene);
+                    Map<String, Object> caseAction = new LinkedHashMap<>(choiceCase);
+                    caseAction.remove("condition");
+                    String caseScene = optionalString(caseAction, "goto", casePath);
+                    if (caseScene != null) validateNextScene(caseScene, scenes, casePath);
+                    if (caseAction.isEmpty()) {
+                        throw new IllegalArgumentException("Case must define goto, script, response, or options at " + casePath);
                     }
-                    String branchScript = optionalString(branch, "script", branchPath);
-                    if (branchScript != null) branchAction.put("script", branchScript);
-                    String branchResponse = optionalString(branch, "response", branchPath);
-                    if (branchResponse != null) branchAction.put("response", branchResponse);
-                    String branchOptions = optionalString(branch, "options", branchPath);
-                    if (branchOptions != null) branchAction.put("options", branchOptions);
-                    if (branchAction.isEmpty()) {
-                        throw new IllegalArgumentException("Conditional branch must define scene, script, response, or options at " + branchPath);
-                    }
-                    branches.add(new OptionBranch(branchIndex + 1,
-                            branchCondition, branchAction));
+                    cases.add(new OptionCase(caseIndex + 1, caseCondition, caseAction));
                 }
             } else if (next != null) {
                 validateNextScene(next, scenes, optionPath);
@@ -363,23 +434,14 @@ public final class Compiler {
 
             String script = optionalString(action, "script", optionPath);
             optionalString(action, "response", optionPath);
-            if (!branches.isEmpty() && (script != null || action.containsKey("response") || action.containsKey("options"))) {
-                throw new IllegalArgumentException("Conditional goto branches cannot be combined with option-level script, response, or options at " + optionPath);
-            }
-            if (hasExplicitId && (action.containsKey("goto") || script != null
-                    || action.containsKey("response") || action.containsKey("options"))) {
-                throw new IllegalArgumentException("Options with an explicit id cannot define goto, script, response, or options at " + optionPath);
-            }
-            String shortcut = optionalString(action, "shortcut", optionPath);
-            if (shortcut != null && !"ESC".equalsIgnoreCase(shortcut)) {
-                throw new IllegalArgumentException("Unsupported shortcut '" + shortcut + "' at " + optionPath);
-            }
-            if (!hasExplicitId && branches.isEmpty() && next == null && script == null
-                    && !action.containsKey("response") && !action.containsKey("options")) {
-                throw new IllegalArgumentException("Option must define goto, script, response, options, or conditional goto branches at " + optionPath);
+            boolean hasAction = next != null || script != null || action.containsKey("response")
+                    || action.containsKey("options") || !cases.isEmpty();
+            String shortcut = normalizeShortcut(optionalString(action, "shortcut", optionPath), optionPath);
+            if (!hasExplicitId && !hasAction) {
+                throw new IllegalArgumentException("Option must define goto, script, response, options, or cases at " + optionPath);
             }
             if (action.containsKey("order")) parseOrder(action.get("order"), optionPath + ".order");
-            options.add(new OptionSpec(optionId, label, optionPath, action, branches, shortcut));
+            options.add(new OptionSpec(optionId, label, optionPath, action, cases, shortcut, visibility, hasAction));
         }
         return options;
     }
@@ -407,7 +469,28 @@ public final class Compiler {
         return strings;
     }
 
+    private static List<String> optionalStringList(Object raw, String path) {
+        if (raw == null) return List.of();
+        if (raw instanceof String value) {
+            if (value.isBlank()) throw new IllegalArgumentException("Expected a non-empty identifier at " + path);
+            return List.of(value);
+        }
+        if (!(raw instanceof List<?> values)) {
+            throw new IllegalArgumentException("Expected a name or ordered list of names at " + path);
+        }
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < values.size(); i++) {
+            Object value = values.get(i);
+            if (!(value instanceof String string) || string.isBlank()) {
+                throw new IllegalArgumentException("Expected a non-empty name at " + path + "[" + i + "]");
+            }
+            result.add(string);
+        }
+        return result;
+    }
+
     private static Map<String, Object> scenesMap(Object raw, String path) {
+        if (raw == null) return new LinkedHashMap<>();
         if (raw instanceof Map<?, ?>) return requireMap(raw, path);
         if (!(raw instanceof List<?> sceneList)) {
             throw new IllegalArgumentException("Expected a list of scenes at " + path);
@@ -430,6 +513,39 @@ public final class Compiler {
         return scenes;
     }
 
+    private static Map<String, Object> startsMap(Object raw, String path) {
+        if (raw instanceof Map<?, ?>) {
+            Map<String, Object> starts = requireMap(raw, path);
+            if (starts.isEmpty()) throw new IllegalArgumentException("Expected at least one start at " + path);
+            return starts;
+        }
+        if (!(raw instanceof List<?> startList)) {
+            throw new IllegalArgumentException("Expected a mapping of starts at " + path);
+        }
+        if (startList.isEmpty()) throw new IllegalArgumentException("Expected at least one start at " + path);
+
+        Map<String, Object> starts = new LinkedHashMap<>();
+        for (int i = 0; i < startList.size(); i++) {
+            String startPath = path + "[" + i + "]";
+            Map<String, Object> startEntry = requireMap(startList.get(i), startPath);
+            if (startEntry.size() != 1) {
+                throw new IllegalArgumentException("Expected a single start entry at " + startPath);
+            }
+            Map.Entry<String, Object> entry = startEntry.entrySet().iterator().next();
+            if (starts.containsKey(entry.getKey())) {
+                throw new IllegalArgumentException("Duplicate start id '" + entry.getKey() + "' at " + startPath);
+            }
+            starts.put(entry.getKey(), entry.getValue());
+        }
+        return starts;
+    }
+
+    private static <T> List<Map.Entry<String, T>> alphabeticalEntries(Map<String, T> map) {
+        List<Map.Entry<String, T>> entries = new ArrayList<>(map.entrySet());
+        entries.sort(Map.Entry.comparingByKey(String.CASE_INSENSITIVE_ORDER.thenComparing(Comparator.naturalOrder())));
+        return entries;
+    }
+
     private static void validateOptionText(String text, String path) {
         if (text == null) return;
         if (text.isBlank()) throw new IllegalArgumentException("Expected non-empty option text at " + path);
@@ -440,8 +556,10 @@ public final class Compiler {
     }
 
     private static void addPageAdvanceRule(List<RuleRow> rows, Set<String> ruleIds, String prefix,
-                                           String sceneId, int pageNumber, String optionId, String nextTrigger) {
-        String choiceId = prefix + ".choice." + slug(sceneId) + ".continue.page." + pageNumber;
+                                           String sceneId, int pageNumber, String optionId, String nextTrigger,
+                                           String continueText, TokenRepository tokens) {
+        String choiceId = tokens.name(prefix + ".choice." + slug(sceneId) + "."
+                + slug(continueText) + ".page." + pageNumber);
         addRow(rows, ruleIds, new RuleRow(choiceId, "DialogOptionSelected",
                 "$option == " + optionId, "FireAll " + nextTrigger, "", "", ""));
     }
@@ -452,27 +570,42 @@ public final class Compiler {
         }
     }
 
-    private static String pageTrigger(String interactionId, String sceneId, int pageNumber) {
-        String trigger = sceneTrigger(interactionId, sceneId);
-        return pageNumber == 1 ? trigger : trigger + ".page." + pageNumber;
+    private static String pageTrigger(String interactionId, String sceneId, int pageNumber,
+                                      TokenRepository tokens) {
+        String trigger = interactionPrefix(interactionId) + ".scene." + slug(sceneId);
+        return tokens.name(pageNumber == 1 ? trigger : trigger + ".page." + pageNumber);
     }
 
     private static String shortcutScript(List<CompiledOption> options) {
         List<String> commands = new ArrayList<>();
         for (CompiledOption option : options) {
-            if ("ESC".equalsIgnoreCase(option.shortcut)) {
-                commands.add("SetShortcut " + option.id + " \"ESCAPE\"");
-            }
+            if (option.shortcut != null) commands.add("SetShortcut " + option.id + " \"" + option.shortcut + "\"");
         }
         return String.join("\n", commands);
     }
 
-    private static String sceneTrigger(String interactionId, String sceneId) {
-        return interactionPrefix(interactionId) + ".scene." + slug(sceneId);
+    private static String normalizeShortcut(String shortcut, String path) {
+        if (shortcut == null) return null;
+        String normalized = shortcut.toUpperCase(Locale.ROOT);
+        if (normalized.length() == 1 && ((normalized.charAt(0) >= 'A' && normalized.charAt(0) <= 'Z')
+                || (normalized.charAt(0) >= '0' && normalized.charAt(0) <= '9'))) {
+            return normalized;
+        }
+        return switch (normalized) {
+            case "ESC", "ESCAPE" -> "ESCAPE";
+            case "SPACE" -> "SPACE";
+            case "ENTER" -> "RETURN";
+            default -> throw new IllegalArgumentException("Unsupported shortcut '" + shortcut + "' at " + path
+                    + "; use one ASCII letter/digit, ESC, SPACE, or ENTER");
+        };
     }
 
-    private static String optionTriggerId(String interactionId, String sceneId, String optionId) {
-        return interactionPrefix(interactionId) + ".option." + slug(sceneId) + "." + slug(optionId);
+    private static String sceneTrigger(String interactionId, String sceneId, TokenRepository tokens) {
+        return tokens.name(interactionPrefix(interactionId) + ".scene." + slug(sceneId));
+    }
+
+    private static String optionTriggerName(String interactionId, String sceneId, String optionText) {
+        return interactionPrefix(interactionId) + ".option." + slug(sceneId) + "." + slug(optionText);
     }
 
     private static String interactionPrefix(String interactionId) {
@@ -488,7 +621,8 @@ public final class Compiler {
         return "sms_cAddMarkupText " + encoded;
     }
 
-    private static String resolveSceneReferences(String script, String interactionId, Map<String, SceneSpec> scenes) {
+    private static String resolveSceneReferences(String script, String interactionId, Map<String, SceneSpec> scenes,
+                                                 TokenRepository tokens) {
         if (script == null) return "";
         Matcher matcher = SCENE_REFERENCE.matcher(script);
         StringBuffer result = new StringBuffer();
@@ -497,7 +631,8 @@ public final class Compiler {
             if (!scenes.containsKey(sceneId)) {
                 throw new IllegalArgumentException("Unknown scene reference '" + sceneId + "' in script");
             }
-            matcher.appendReplacement(result, Matcher.quoteReplacement(sceneTrigger(interactionId, sceneId)));
+            matcher.appendReplacement(result,
+                    Matcher.quoteReplacement(sceneTrigger(interactionId, sceneId, tokens)));
         }
         matcher.appendTail(result);
         return result.toString();
@@ -553,7 +688,7 @@ public final class Compiler {
     }
 
     private static String prependScript(String first, String second) {
-        return appendScript(second, first);
+        return appendScript(first, second);
     }
     private static float parseOrder(Object raw, String path) {
         try {
@@ -627,12 +762,51 @@ public final class Compiler {
         }
     }
 
-    private record SceneSpec(List<String> pages, String continueText, String script, String optionsFrom,
+    private static final class TokenRepository {
+        private final boolean debug;
+        private final Map<String, String> mappings = new LinkedHashMap<>();
+        private final Set<String> usedNames = new LinkedHashSet<>();
+        private int nextName;
+
+        private TokenRepository(boolean debug, Object source) {
+            this.debug = debug;
+            reserveSourceTokens(source);
+        }
+
+        private String name(String fullName) {
+            if (debug) return fullName;
+            String existing = mappings.get(fullName);
+            if (existing != null) return existing;
+            String shortName;
+            do {
+                shortName = "sms." + nextName++;
+            } while (!usedNames.add(shortName));
+            mappings.put(fullName, shortName);
+            return shortName;
+        }
+
+        private void reserveSourceTokens(Object value) {
+            if (value instanceof String string) {
+                Matcher matcher = TOKEN_WORD.matcher(string);
+                while (matcher.find()) usedNames.add(matcher.group());
+            } else if (value instanceof Map<?, ?> map) {
+                for (Map.Entry<?, ?> entry : map.entrySet()) {
+                    reserveSourceTokens(entry.getKey());
+                    reserveSourceTokens(entry.getValue());
+                }
+            } else if (value instanceof Iterable<?> values) {
+                for (Object item : values) reserveSourceTokens(item);
+            }
+        }
+    }
+
+    private record SceneSpec(List<String> pages, String continueText, String script, EventSpec event,
                              List<OptionSpec> options) {}
     private record OptionSpec(String id, String text, String path, Map<String, Object> actions,
-                              List<OptionBranch> branches, String shortcut) {}
+                              List<OptionCase> cases, String shortcut, String visibility, boolean hasAction) {}
     private record CompiledOption(String id, String label, String order, String shortcut) {}
-    private record OptionBranch(int number, String conditions, Map<String, Object> actions) {}
+    private record OptionCase(int number, String conditions, Map<String, Object> actions) {}
+    private record EventSpec(String trigger, String condition, String fire) {}
     private record OptionGroup(String condition, List<CompiledOption> options) {}
     private record RuleRow(String id, String trigger, String conditions, String script, String text, String options, String notes) {}
 }

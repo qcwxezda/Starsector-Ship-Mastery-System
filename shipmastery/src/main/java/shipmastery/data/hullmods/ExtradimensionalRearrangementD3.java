@@ -10,7 +10,7 @@ import shipmastery.util.Utils;
 
 public class ExtradimensionalRearrangementD3 extends BaseHullMod {
 
-    public static float HULL_DAMAGE_PER_SECOND = 0.01f;
+    public static final float HULL_DAMAGE_PER_SECOND = 0.01f;
 
     public float getStrength(MutableShipStatsAPI stats) {
         return HULL_DAMAGE_PER_SECOND * (stats == null ? 1f : stats.getDynamic().getValue(Stats.DMOD_EFFECT_MULT));

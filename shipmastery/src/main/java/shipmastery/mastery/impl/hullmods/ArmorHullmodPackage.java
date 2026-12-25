@@ -12,7 +12,7 @@ import shipmastery.util.Utils;
 
 public class ArmorHullmodPackage extends HullmodPackage {
 
-    public static float REQ_NOT_MET_MULT = 10f/15f;
+    public static final float REQ_NOT_MET_MULT = 10f/15f;
 
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipVariantAPI selectedVariant,

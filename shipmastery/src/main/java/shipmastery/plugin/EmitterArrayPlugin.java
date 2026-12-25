@@ -46,11 +46,11 @@ public class EmitterArrayPlugin extends BaseCustomEntityPlugin {
     private transient SectorEntityToken prevEmitter;
     private transient float texOffset = 0f;
     private transient boolean inited = false;
-    FaderUtil leftFader = new FaderUtil(0f, TRANSITION_SECONDS);
-    FaderUtil centerFader = new FaderUtil(0f, TRANSITION_SECONDS);
-    FaderUtil rightFader = new FaderUtil(0f, TRANSITION_SECONDS);
-    FaderUtil colorFader = new FaderUtil(0f, 3f*TRANSITION_SECONDS);
-    FaderUtil shieldFader = new FaderUtil(0f, TRANSITION_SECONDS);
+    final FaderUtil leftFader = new FaderUtil(0f, TRANSITION_SECONDS);
+    final FaderUtil centerFader = new FaderUtil(0f, TRANSITION_SECONDS);
+    final FaderUtil rightFader = new FaderUtil(0f, TRANSITION_SECONDS);
+    final FaderUtil colorFader = new FaderUtil(0f, 3f*TRANSITION_SECONDS);
+    final FaderUtil shieldFader = new FaderUtil(0f, TRANSITION_SECONDS);
     int leftPower = 0, centerPower = 0, rightPower = 0;
     float leftPowerRender = 0f, centerPowerRender = 0f, rightPowerRender = 0f;
 
