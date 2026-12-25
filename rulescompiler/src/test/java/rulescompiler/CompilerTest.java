@@ -13,24 +13,28 @@ public final class CompilerTest {
         compilesHandlerOnlyInteractions();
         compilesEventBoundScenesAndSharedStartScripts();
         compilesOptionSetsVisibilityAndCases();
+        compilesMultipleOptionSets();
         compilesDebugGeneratedOptionIdsFromText();
         compilesCompactTokenMapping();
         compilesExplicitIdsWithGeneratedActions();
         rejectsInvalidSceneEventsAndOptionSetReferences();
-        resolvesYamlAliasesForReusableOptionActions();
+        resolvesYamlAliasesForReusableOptionsAndScripts();
         compilesScenesAndEscapesCsv();
+        compilesQualifiedSceneReferencesAndSceneGoto();
+        rejectsInvalidSceneReferences();
+        rejectsUnknownSceneGotos();
         compilesKeyboardShortcuts();
         compilesExplicitIdsWithoutGeneratedChoiceRules();
         compilesRawRulesWithoutChangingStockFields();
         parsesMarkupAndPreservesLiteralLessThan();
+        parsesBuiltInColorMarkup();
         parsesFontAndItalicMarkup();
         rejectsMalformedMarkup();
         keepsPlainScalarsAsStrings();
         compilesProjectCampaignRules();
-        compilesMapFormStarts();
-        rejectsDuplicateStartIdsInLists();
+        compilesSceneNamedStarts();
+        rejectsListFormScenesAndStarts();
         preservesOverlappingStartConditions();
-        rejectsDuplicateSceneIdsInLists();
         rejectsMissingSceneTargets();
         rejectsUnrepresentableOptionLabels();
         rejectsDeprecatedSchemaKeys();
@@ -43,8 +47,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         text:
@@ -115,26 +118,25 @@ public final class CompilerTest {
                   demo:
                     condition: "$global.base score:10"
                     starts:
-                      selected:
-                        scene: farewell
-                        condition: "$global.shared score:7"
-                      fallback:
-                        scene: greeting
-                        condition: "$global.shared score:3"
+                      farewell: |-
+                        $global.shared score:7
+                      greeting:
+                        - condition: "$global.shared score:3"
                     scenes:
                       greeting: {}
                       farewell: {}
                 """;
         String explicitCsv = compileDebug(explicitStarts);
-        check(explicitCsv.contains("sms.demo.open.selected"), "explicit map-form starts compile");
-        check(explicitCsv.indexOf("sms.demo.open.fallback") < explicitCsv.indexOf("sms.demo.open.selected"),
+        check(explicitCsv.contains("sms.demo.open.farewell"), "scene-named starts compile");
+        check(explicitCsv.indexOf("sms.demo.open.farewell") < explicitCsv.indexOf("sms.demo.open.greeting"),
                 "start rules are emitted alphabetically, independent of YAML map order");
         check(explicitCsv.contains("$global.base score:10\n$global.shared score:3")
                         && explicitCsv.contains("$global.base score:10\n$global.shared score:7"),
                 "compiler preserves authored native scores without adjusting them for ordering");
         check(!explicitCsv.contains("$global.shared score:4") && !explicitCsv.contains("$global.shared score:8"),
                 "alphabetical rule ordering does not inject condition scores");
-        check(!explicitCsv.contains("sms.demo.open.greeting"), "explicit starts suppress the inferred default start");
+        check(explicitCsv.lines().filter(line -> line.contains("\"OpenInteractionDialog\"")).count() == 2,
+                "explicit scene-named starts suppress an additional inferred default start");
     }
 
     private static void compilesHandlerOnlyInteractions() {
@@ -163,19 +165,18 @@ public final class CompilerTest {
         String yaml = """
                 interactions:
                   demo:
-                    startScript: ShowDefaultVisual
+                    script: ShowDefaultVisual
                     starts:
-                      - opening:
-                          scene: greeting
-                          script: $visited = true
+                      greeting:
+                        - script: $visited = true
                     scenes:
-                      - greeting: {}
-                      - eventScene:
-                          on:
-                            trigger: DemoEvent
-                            condition: $eventEnabled
-                            fire: FireBest
-                          text: Event arrived.
+                      greeting: {}
+                      eventScene:
+                        on:
+                          trigger: DemoEvent
+                          condition: $eventEnabled
+                          fire: FireBest
+                        text: Event arrived.
                 """;
 
         String csv = compileDebug(yaml);
@@ -195,19 +196,19 @@ public final class CompilerTest {
                             script: DismissDialog
                             shortcut: ESC
                     scenes:
-                      - menu:
-                          optionsFrom: [common]
-                          options:
-                            - Assess the station:
-                                condition:
-                                  - $stationShutdown
-                                  - $stationUnsealed
-                                cases:
-                                  - condition: "!$defendersDefeated"
-                                    goto: assessment
-                                  - condition: $defendersDefeated
-                                    script: SalvageEntity showCost
-                      - assessment: {}
+                      menu:
+                        optionSets: common
+                        options:
+                          - Assess the station:
+                              condition:
+                                - $stationShutdown
+                                - $stationUnsealed
+                              cases:
+                                - condition: "!$defendersDefeated"
+                                  goto: assessment
+                                - condition: $defendersDefeated
+                                  script: SalvageEntity showCost
+                      assessment: {}
                 """;
 
         String csv = compileDebug(yaml);
@@ -237,7 +238,7 @@ public final class CompilerTest {
                           - Native:
                               id: externalNative
                           - "Power down the structure": target
-                        optionsFrom: [common]
+                        optionSets: common
                       target: {}
                 """;
 
@@ -256,13 +257,48 @@ public final class CompilerTest {
                 "generated selection rules match their readable option IDs");
     }
 
+    private static void compilesMultipleOptionSets() {
+        String scalarYaml = """
+                interactions:
+                  demo:
+                    optionSets:
+                      common:
+                        - Leave:
+                            script: DismissDialog
+                      extra:
+                        - Continue:
+                            script: DismissDialog
+                    scenes:
+                      menu:
+                        optionSets: common, extra
+                """;
+        String listYaml = scalarYaml.replace("optionSets: common, extra", "optionSets: [common, extra]");
+
+        String scalarCsv = compileDebug(scalarYaml);
+        check(scalarCsv.equals(compileDebug(listYaml)),
+                "comma-separated option sets are equivalent to an ordered YAML list");
+        check(scalarCsv.contains("sms.demo.option.menu.leave:Leave")
+                        && scalarCsv.contains("sms.demo.option.menu.continue:Continue")
+                        && scalarCsv.contains("DismissDialog"),
+                "a scene imports every comma-separated option set in order");
+
+        String commaInId = """
+                interactions:
+                  demo:
+                    optionSets:
+                      invalid,name: []
+                    scenes:
+                      menu: {}
+                """;
+        expectFailure(commaInId, "Option set IDs cannot contain commas");
+    }
+
     private static void compilesCompactTokenMapping() {
         String yaml = """
                 interactions:
                   demo:
                     starts:
-                      opening:
-                        scene: menu
+                      menu:
                     scenes:
                       menu:
                         text: Visible dialogue remains unchanged.
@@ -340,13 +376,13 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     scenes:
-                      - menu:
-                          options:
-                            - Forfeit:
-                                id: sms_oInsuranceForfeit
-                                script: sms_cInsuranceFraudForfeit
-                                goto: forfeited
-                      - forfeited: {}
+                      menu:
+                        options:
+                          - Forfeit:
+                              id: sms_oInsuranceForfeit
+                              script: sms_cInsuranceFraudForfeit
+                              goto: forfeited
+                      forfeited: {}
                 """;
 
         String csv = compileDebug(yaml);
@@ -361,10 +397,10 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     scenes:
-                      - eventScene:
-                          on:
-                            trigger: DemoEvent
-                            fire: FireSometimes
+                      eventScene:
+                        on:
+                          trigger: DemoEvent
+                          fire: FireSometimes
                 """;
         expectFailure(invalidFire, "Expected FireAll or FireBest");
 
@@ -372,8 +408,8 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     scenes:
-                      - menu:
-                          optionsFrom: [missing]
+                      menu:
+                        optionSets: missing
                 """;
         expectFailure(unknownSet, "Unknown option set 'missing'");
 
@@ -381,31 +417,34 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     scenes:
-                      - menu:
-                          options:
-                            - Choice:
-                                cases:
-                                  - condition: $route
-                                    script: First
-                                  - condition: $route
-                                    script: Second
+                      menu:
+                        options:
+                          - Choice:
+                              cases:
+                                - condition: $route
+                                  script: First
+                                - condition: $route
+                                  script: Second
                 """;
         expectFailure(duplicateCase, "cannot repeat the same condition");
     }
 
-    private static void resolvesYamlAliasesForReusableOptionActions() {
+    private static void resolvesYamlAliasesForReusableOptionsAndScripts() {
         String yaml = """
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: first
+                      first:
                     scenes:
                       first:
+                        script: &showSalvageOptions |-
+                          SalvageEntity showCost
+                          FireAll PopulateSalvageOptions2
                         options:
                           - Leave: &leaveAction
                               script: DismissDialog
                       second:
+                        script: *showSalvageOptions
                         options:
                           - Leave: *leaveAction
                 """;
@@ -413,6 +452,10 @@ public final class CompilerTest {
         String csv = compileDebug(yaml);
         check(csv.contains("sms.demo.choice.first.leave"), "anchored option compiles at its first use");
         check(csv.contains("sms.demo.choice.second.leave"), "aliased option action compiles at its second use");
+        check(csv.contains("\"sms.demo.scene.first\",\"sms.demo.scene.first\",,\"SalvageEntity showCost\nFireAll PopulateSalvageOptions2\""),
+                "anchored script is compiled as a scalar");
+        check(csv.contains("\"sms.demo.scene.second\",\"sms.demo.scene.second\",,\"SalvageEntity showCost\nFireAll PopulateSalvageOptions2\""),
+                "aliased script is compiled identically");
     }
 
     private static void keepsPlainScalarsAsStrings() {
@@ -420,8 +463,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         text: no
@@ -441,9 +483,8 @@ public final class CompilerTest {
                   demo:
                     condition: "$customType == demo score:500"
                     starts:
-                      - opening:
-                          scene: greeting
-                          condition: "!$global.visited"
+                      greeting:
+                        - condition: "!$global.visited"
                     scenes:
                       greeting:
                         text: |-
@@ -462,7 +503,7 @@ public final class CompilerTest {
                                   script: DismissDialog
                       farewell:
                         text: <color=#9BFF00>Goodbye.</color>
-                        script: sms_cReturn {{scene.greeting}}
+                        script: sms_cReturn {{greeting}}
                         options:
                           - Leave:
                               script: DismissDialog
@@ -486,7 +527,7 @@ public final class CompilerTest {
 
         String csv = compileDebug(yaml);
         check(csv.startsWith("id,trigger,conditions,script,text,options,notes\n"), "CSV header");
-        check(csv.contains("sms.demo.open.opening"), "generated entry rule uses dotted namespace");
+        check(csv.contains("sms.demo.open.greeting"), "generated entry rule uses the exact scene name");
         check(csv.contains("FireAll sms.demo.scene.greeting"), "start scene trigger");
         check(csv.contains("sms.demo.option.greeting.continue:Continue"), "debug option ID includes its display text");
         check(csv.contains("sms.demo.option.greeting.conditional:Conditional"), "conditional branches share one displayed option ID and text");
@@ -518,6 +559,84 @@ public final class CompilerTest {
         check(csv.contains("sms.demo.handler.external"), "interaction handler compiles as a namespaced rule");
         check(csv.contains("DemoTrigger") && csv.contains("DoSomething"), "custom trigger handler is retained");
         check(!csv.contains("{{scene:"), "symbolic scene references resolved");
+    }
+
+    private static void compilesQualifiedSceneReferencesAndSceneGoto() {
+        String yaml = """
+                interactions:
+                  first:
+                    scenes:
+                      caller:
+                        script: Use {{destination}}
+                      destination:
+                        text:
+                          - First page.
+                          - Final page.
+                        continue: Continue
+                        script: Use {{interactions.second.scenes.target}}
+                        goto: final
+                      final: {}
+                  second:
+                    scenes:
+                      target: {}
+                """;
+
+        String csv = compileDebug(yaml);
+                check(csv.contains("Use sms.first.scene.destination"),
+                        "shorthand scene references use the current interaction");
+        check(csv.contains("Use sms.second.scene.target"), "qualified cross-interaction references resolve");
+                check(csv.contains("\"sms.first.scene.destination.page.2\",\"sms.first.scene.destination.page.2\",,"
+                                + "\"FireAll sms.first.scene.final\""),
+                "scene goto runs after the final text page");
+    }
+
+    private static void rejectsInvalidSceneReferences() {
+        String legacyReference = """
+                interactions:
+                  demo:
+                    scenes:
+                      greeting:
+                        script: "Call {{scene.greeting}}"
+                """;
+        expectFailure(legacyReference, "Invalid scene reference");
+
+        String unknownLocalReference = """
+                interactions:
+                  demo:
+                    scenes:
+                      greeting:
+                        script: "Call {{missing}}"
+                """;
+        expectFailure(unknownLocalReference, "Unknown scene reference");
+
+        String unknownQualifiedReference = """
+                interactions:
+                  demo:
+                    scenes:
+                      greeting:
+                        script: "Call {{interactions.demo.scenes.missing}}"
+                """;
+        expectFailure(unknownQualifiedReference, "Unknown scene in scene reference");
+
+        String unknownInteractionReference = """
+                interactions:
+                  demo:
+                    scenes:
+                      greeting:
+                        script: "Call {{interactions.missing.scenes.target}}"
+                """;
+        expectFailure(unknownInteractionReference, "Unknown interaction in scene reference");
+    }
+
+    private static void rejectsUnknownSceneGotos() {
+        String yaml = """
+                interactions:
+                  demo:
+                    scenes:
+                      greeting:
+                        goto: missing
+                """;
+        expectFailure(yaml, "Unknown next scene 'missing'");
     }
 
     private static void compilesKeyboardShortcuts() {
@@ -594,8 +713,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         options:
@@ -613,8 +731,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         options:
@@ -653,7 +770,7 @@ public final class CompilerTest {
         check(parsed.segments().size() == 2 && parsed.segments().get(1).color().getRGB() == 0xffff6400,
                 "font and italic styles preserve inline color spans");
         String encoded = MarkupEncoding.encode(parsed);
-        check(encoded.startsWith("000000020301"), "font, italic, and color data use markup payload version two");
+        check(encoded.startsWith("030100000002"), "markup payload starts with font, italic, and segment data");
 
         String yaml = """
                 interactions:
@@ -668,6 +785,36 @@ public final class CompilerTest {
 
         expectMarkupFailure("Normal <i>italic</i> text");
         expectMarkupFailure("<font=unknown>unsupported font</font>");
+    }
+
+    private static void parsesBuiltInColorMarkup() {
+        String markup = "<color=positive>Good</color> and <color=negative>bad</color>";
+        MarkupParser.ParsedText parsed = MarkupParser.parse(markup);
+        check(parsed.text().equals("Good and bad"), "built-in color tags are removed from rendered text");
+        check(parsed.segments().size() == 3, "built-in colors produce independently renderable segments");
+        check(parsed.segments().get(0).builtInColor() == MarkupParser.BuiltInColor.POSITIVE,
+                "positive color label is preserved as a runtime color token");
+        check(parsed.segments().get(2).builtInColor() == MarkupParser.BuiltInColor.NEGATIVE,
+                "negative color label is preserved as a runtime color token");
+        String positivePayload = MarkupEncoding.encode(MarkupParser.parse("<color=positive>up</color>"));
+        check(positivePayload.equals("00000000000102000000027570"),
+                "positive color markup uses the unversioned payload encoding: " + positivePayload);
+        check(MarkupEncoding.encode(MarkupParser.parse("<color=negative>down</color>")).equals(
+                        "0000000000010300000004646f776e"),
+                "negative color markup uses the unversioned payload encoding");
+
+        String yaml = """
+                interactions:
+                  colors:
+                    scenes:
+                      greeting:
+                        text: '<color=positive>Good</color> and <color=negative>bad</color>'
+                """;
+        String csv = compileDebug(yaml);
+        check(csv.contains("sms_cAddMarkupText " + MarkupEncoding.encode(parsed)),
+                "built-in color scene text is routed through the markup renderer");
+
+        expectMarkupFailure("<color=unknown>unsupported color</color>");
     }
 
     private static void rejectsMalformedMarkup() {
@@ -778,43 +925,52 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: missing
+                      missing:
                     scenes:
                       greeting:
                         text: Hello.
                 """;
-        expectFailure(yaml, "Unknown start scene");
+        expectFailure(yaml, "Start key must exactly match a scene name");
     }
 
-    private static void compilesMapFormStarts() {
+    private static void compilesSceneNamedStarts() {
         String yaml = """
                 interactions:
                   demo:
                     starts:
-                      opening:
-                        scene: greeting
+                      greeting: "!$global.visited"
+                      farewell:
+                        - condition: $global.visited
+                        - script: $global.returned = true
+                    scenes:
+                      greeting: {}
+                      farewell: {}
+                """;
+        String csv = compileDebug(yaml);
+        check(csv.contains("\"sms.demo.open.greeting\",\"OpenInteractionDialog\",\"!$global.visited\""),
+                "a start key names its scene and a scalar value supplies its condition");
+        check(csv.contains("\"sms.demo.open.farewell\",\"OpenInteractionDialog\",\"$global.visited\",\"$global.returned = true\nFireAll sms.demo.scene.farewell\""),
+                "start field lists preserve condition and script behavior");
+    }
+
+    private static void rejectsListFormScenesAndStarts() {
+        String listStarts = """
+                interactions:
+                  demo:
+                    starts:
+                      - greeting: "!$global.visited"
                     scenes:
                       greeting: {}
                 """;
-        String csv = compileDebug(yaml);
-        check(csv.contains("sms.demo.open.opening"), "map-form starts are accepted");
-    }
+        expectFailure(listStarts, "Expected a mapping at interactions.demo.starts");
 
-    private static void rejectsDuplicateStartIdsInLists() {
-        String yaml = """
+        String listScenes = """
                 interactions:
                   demo:
-                    starts:
-                      - opening:
-                          scene: greeting
-                      - opening:
-                          scene: farewell
                     scenes:
                       - greeting: {}
-                      - farewell: {}
                 """;
-        expectFailure(yaml, "Duplicate start id 'opening'");
+        expectFailure(listScenes, "Expected a mapping at interactions.demo.scenes");
     }
 
     private static void preservesOverlappingStartConditions() {
@@ -822,28 +978,15 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      first:
-                        scene: greeting
-                      second:
-                        scene: farewell
+                      greeting:
+                      farewell:
                     scenes:
                       greeting: {}
                       farewell: {}
                 """;
         String csv = compileDebug(yaml);
-        check(csv.contains("\"sms.demo.open.first\",\"OpenInteractionDialog\",,\"FireAll sms.demo.scene.greeting\""),
+        check(csv.contains("\"sms.demo.open.greeting\",\"OpenInteractionDialog\",,\"FireAll sms.demo.scene.greeting\""),
                 "unconditional starts remain native rules rather than receiving compiler priority scores");
-    }
-
-    private static void rejectsDuplicateSceneIdsInLists() {
-        String yaml = """
-                interactions:
-                  demo:
-                    scenes:
-                      - greeting: {}
-                      - greeting: {}
-                """;
-        expectFailure(yaml, "Duplicate scene id 'greeting'");
     }
 
     private static void rejectsUnrepresentableOptionLabels() {
@@ -851,8 +994,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         options:
@@ -868,8 +1010,7 @@ public final class CompilerTest {
                   demo:
                     conditions: "$global.visible"
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting: {}
                 """;
@@ -879,20 +1020,47 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
-                          when: "$global.visible"
+                      greeting:
+                        - when: "$global.visible"
                     scenes:
                       greeting: {}
                 """;
         expectFailure(startWhen, "Unsupported field 'when'");
 
+        String oldStartScene = """
+                interactions:
+                  demo:
+                    starts:
+                      greeting:
+                        - scene: greeting
+                    scenes:
+                      greeting: {}
+                """;
+        expectFailure(oldStartScene, "Unsupported field 'scene'");
+
+        String oldStartScript = """
+                interactions:
+                  demo:
+                    startScript: ShowDefaultVisual
+                    scenes:
+                      greeting: {}
+                """;
+        expectFailure(oldStartScript, "Unsupported field 'startScript'");
+
+        String oldOptionsFrom = """
+                interactions:
+                  demo:
+                    scenes:
+                      greeting:
+                        optionsFrom: common
+                """;
+        expectFailure(oldOptionsFrom, "Unsupported field 'optionsFrom'");
+
         String optionNext = """
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         options:
@@ -905,8 +1073,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting:
                         options:
@@ -921,8 +1088,7 @@ public final class CompilerTest {
                 interactions:
                   demo:
                     starts:
-                      - opening:
-                          scene: greeting
+                      greeting:
                     scenes:
                       greeting: {}
                     handlers:

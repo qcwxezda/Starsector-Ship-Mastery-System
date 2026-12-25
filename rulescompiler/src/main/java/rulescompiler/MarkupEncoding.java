@@ -7,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 
 public final class MarkupEncoding {
     private static final char[] HEX = "0123456789abcdef".toCharArray();
-    private static final int FORMAT_VERSION = 2;
 
     private MarkupEncoding() {}
 
@@ -15,13 +14,18 @@ public final class MarkupEncoding {
         try {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream output = new DataOutputStream(bytes)) {
-                output.writeInt(FORMAT_VERSION);
                 output.writeByte(fontCode(parsed.font()));
                 output.writeBoolean(parsed.italic());
                 output.writeInt(parsed.segments().size());
                 for (MarkupParser.Segment segment : parsed.segments()) {
-                    output.writeBoolean(segment.color() != null);
-                    if (segment.color() != null) output.writeInt(segment.color().getRGB());
+                    if (segment.builtInColor() != null) {
+                        output.writeByte(segment.builtInColor() == MarkupParser.BuiltInColor.POSITIVE ? 2 : 3);
+                    } else if (segment.color() != null) {
+                        output.writeByte(1);
+                        output.writeInt(segment.color().getRGB());
+                    } else {
+                        output.writeByte(0);
+                    }
                     byte[] text = segment.text().getBytes(StandardCharsets.UTF_8);
                     output.writeInt(text.length);
                     output.write(text);

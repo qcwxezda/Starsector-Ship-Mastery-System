@@ -20,7 +20,7 @@ public final class MarkupParser {
         List<Highlight> highlights = new ArrayList<>();
         List<Segment> segments = new ArrayList<>();
         Deque<TagFrame> tags = new ArrayDeque<>();
-        State state = new State(null, null, false);
+        State state = new State(null, null, null, false);
         TextStyle textStyle = null;
         int position = 0;
 
@@ -54,15 +54,23 @@ public final class MarkupParser {
             } else {
                 State next = switch (name) {
                     case "color" -> {
-                        if (value == null || !value.matches("#[0-9a-fA-F]{6}")) {
-                            throw new IllegalArgumentException("Color markup must use a six-digit hex color");
+                        if (value == null) {
+                            throw new IllegalArgumentException("Color markup must use a six-digit hex color, positive, or negative");
                         }
-                        yield new State(Color.decode(value), state.font(), state.italic());
+                        if (value.matches("#[0-9a-fA-F]{6}")) {
+                            yield new State(Color.decode(value), null, state.font(), state.italic());
+                        }
+                        yield switch (value.toLowerCase(Locale.ROOT)) {
+                            case "positive" -> new State(null, BuiltInColor.POSITIVE, state.font(), state.italic());
+                            case "negative" -> new State(null, BuiltInColor.NEGATIVE, state.font(), state.italic());
+                            default -> throw new IllegalArgumentException(
+                                    "Color markup must use a six-digit hex color, positive, or negative");
+                        };
                     }
-                    case "font" -> new State(state.color(), normalizeFont(value), state.italic());
+                    case "font" -> new State(state.color(), state.builtInColor(), normalizeFont(value), state.italic());
                     case "i", "em" -> {
                         if (value != null) throw new IllegalArgumentException("Italic markup does not take a value");
-                        yield new State(state.color(), state.font(), true);
+                        yield new State(state.color(), state.builtInColor(), state.font(), true);
                     }
                     default -> throw new IllegalArgumentException("Unsupported markup tag: " + tagText);
                 };
@@ -87,13 +95,18 @@ public final class MarkupParser {
         int start = text.length();
         text.append(value);
         Color color = state.color();
-        if (color != null) highlights.add(new Highlight(start, text.length(), color));
+        BuiltInColor builtInColor = state.builtInColor();
+        if (color != null || builtInColor != null) {
+            highlights.add(new Highlight(start, text.length(), color, builtInColor));
+        }
 
-        if (!segments.isEmpty() && Objects.equals(segments.get(segments.size() - 1).color(), color)) {
+        if (!segments.isEmpty()
+                && Objects.equals(segments.get(segments.size() - 1).color(), color)
+                && segments.get(segments.size() - 1).builtInColor() == builtInColor) {
             Segment previous = segments.remove(segments.size() - 1);
-            segments.add(new Segment(previous.text() + value, color));
+            segments.add(new Segment(previous.text() + value, color, builtInColor));
         } else {
-            segments.add(new Segment(value, color));
+            segments.add(new Segment(value, color, builtInColor));
         }
         return nextStyle;
     }
@@ -110,11 +123,13 @@ public final class MarkupParser {
         };
     }
 
-    public record Highlight(int start, int end, Color color) {}
-    public record Segment(String text, Color color) {}
+    public record Highlight(int start, int end, Color color, BuiltInColor builtInColor) {}
+    public record Segment(String text, Color color, BuiltInColor builtInColor) {}
     public record ParsedText(String text, List<Highlight> highlights, List<Segment> segments, String font, boolean italic) {}
 
+    public enum BuiltInColor { POSITIVE, NEGATIVE }
+
     private record TagFrame(String name, State previous) {}
-    private record State(Color color, String font, boolean italic) {}
+    private record State(Color color, BuiltInColor builtInColor, String font, boolean italic) {}
     private record TextStyle(String font, boolean italic) {}
 }

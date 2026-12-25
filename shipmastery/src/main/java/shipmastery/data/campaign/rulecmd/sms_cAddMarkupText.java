@@ -65,32 +65,28 @@ public class sms_cAddMarkupText extends BaseCommandPlugin {
         byte[] bytes = decodeHex(encoded);
         try {
             ByteBuffer input = ByteBuffer.wrap(bytes).order(ByteOrder.BIG_ENDIAN);
-            if (input.remaining() < 4) throw invalidPayload();
-            int version = input.getInt();
-            String font = null;
-            boolean italic = false;
-            int count;
-            if (version == 1) {
-                if (input.remaining() < 4) throw invalidPayload();
-                count = input.getInt();
-            } else if (version == 2) {
-                if (input.remaining() < 6) throw invalidPayload();
-                font = fontFromCode(input.get() & 0xff);
-                int italicFlag = input.get() & 0xff;
-                if (italicFlag > 1) throw invalidPayload();
-                italic = italicFlag == 1;
-                count = input.getInt();
-            } else {
-                throw invalidPayload();
-            }
+            if (input.remaining() < 6) throw invalidPayload();
+            String font = fontFromCode(input.get() & 0xff);
+            int italicFlag = input.get() & 0xff;
+            if (italicFlag > 1) throw invalidPayload();
+            boolean italic = italicFlag == 1;
+            int count = input.getInt();
             if (count < 0 || count > input.remaining() / 5) throw invalidPayload();
 
             List<Segment> segments = new ArrayList<>(count);
             for (int i = 0; i < count; i++) {
                 if (!input.hasRemaining()) throw invalidPayload();
                 int colorFlag = input.get() & 0xff;
-                if (colorFlag > 1) throw invalidPayload();
-                Color color = colorFlag == 0 ? null : new Color(input.getInt(), true);
+                Color color = switch (colorFlag) {
+                    case 0 -> null;
+                    case 1 -> {
+                        if (input.remaining() < 4) throw invalidPayload();
+                        yield new Color(input.getInt(), true);
+                    }
+                    case 2 -> Misc.getPositiveHighlightColor();
+                    case 3 -> Misc.getNegativeHighlightColor();
+                    default -> throw invalidPayload();
+                };
                 if (input.remaining() < 4) throw invalidPayload();
                 int length = input.getInt();
                 if (length < 0 || length > input.remaining()) throw invalidPayload();
