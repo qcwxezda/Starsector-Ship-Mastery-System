@@ -1,3 +1,1 @@
-rootProject.name = 'Ship Mastery System'
-
-include 'shipmastery', 'rulescompiler'
+rootProject.name = 'Workspace'

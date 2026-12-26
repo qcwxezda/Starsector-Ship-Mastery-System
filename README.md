@@ -92,9 +92,9 @@ A Starsector mod that allows the player to gain mastery in ship hulls to unlock 
 
 ## Building
 
-- The root project is the mod distribution and release-task aggregator. The mod code is the `shipmastery` subproject (`shipmastery/src/main/java` and `shipmastery/src/main/resources`); the independent YAML compiler is the `rulescompiler` subproject (`rulescompiler/src/main/java` and `rulescompiler/src/test/java`).
-- Run `.\gradlew.bat :shipmastery:check` to verify only the mod module, or `check` to verify both subprojects.
-- Run `.\gradlew.bat :rulescompiler:testRules` to run the rules compiler and markup parser tests, or `.\gradlew.bat :rulescompiler:compileRules` to generate the campaign rules without compiling the mod sources.
-- Run `.\gradlew.bat preRelease` to build the mod JAR, generate `data/campaign/rules.csv`, and update the root `mod_info.json` and `shipmastery.version` from the Gradle version.
-- Run `.\gradlew.bat releaseMod` to ZIP the files currently present in the mod root into `build/distributions/Ship Mastery System.zip`. This task does not build or generate files; run `preRelease` first when you need fresh release files.
+- `shipmastery/` and `rulescompiler/` are independent Gradle builds with their own `settings.gradle`; the mod root itself is not a Gradle project.
+- Run `.\shipmastery\gradlew.bat -p shipmastery check` to verify the mod project, or `.\rulescompiler\gradlew.bat -p rulescompiler testRules` to test the compiler project.
+- Run `.\rulescompiler\gradlew.bat -p rulescompiler compileRules` to generate the mod-root `data/campaign/rules.csv!`.
+- Run `.\shipmastery\gradlew.bat -p shipmastery preRelease` to build the mod JAR, generate campaign rules through the separate compiler build, and update `mod_info.json` and `shipmastery.version` from the mod project version.
+- Run `.\shipmastery\gradlew.bat -p shipmastery releaseMod` to ZIP the files currently present in the mod root into `shipmastery/build/distributions/Ship Mastery System.zip`. This task does not build or generate files; run `preRelease` first when you need fresh release files.
 - SnakeYAML and the story-rules compiler are build-only; the release contains the generated CSV, not `rules.yaml` or SnakeYAML.

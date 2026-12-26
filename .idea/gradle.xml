@@ -8,8 +8,22 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/shipmastery" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/rulescompiler" />
+        <option name="modules">
+          <set>
             <option value="$PROJECT_DIR$/rulescompiler" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/shipmastery" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/shipmastery" />
           </set>
         </option>
       </GradleProjectSettings>

@@ -519,6 +519,7 @@
     <pattern value="shipmastery.integrations.achievements.WinBattleHighMastery" />
     <pattern value="shipmastery.mastery.impl.combat.ZeroFluxResidue" />
     <pattern value="shipmastery.mastery.stats.combat.ZeroFluxSpeedBoost" />
+    <pattern value="rulescompiler.Compiler" method="main" />
   </component>
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="FrameworkDetectionExcludesConfiguration">

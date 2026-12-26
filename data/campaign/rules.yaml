@@ -357,6 +357,7 @@ interactions:
 
           It's too late to make amends now. A hostile swarm of ships is rapidly closing in on your location.
 
+
   sms_concealed_station:
     trigger: OpenInteractionDialog
     condition: "$customType == sms_concealed_station score:100"
@@ -527,6 +528,7 @@ interactions:
           sms_cNotifyStationSalvaged
           FireBest PostSalvagePerform
 
+
   sms_insurance_fleet:
     trigger: OpenCommLink
     condition: |-
@@ -594,6 +596,7 @@ interactions:
           AddText "You're being hailed by the $faction $otherShipOrFleet." $faction.baseColor
           $hailing = true 0
 
+
   sms_campaign_item_callbacks:
     handlers:
       blankConstruct:
@@ -635,6 +638,7 @@ interactions:
           sms_cConcealedProbeAddHullmod
           $sms_TriedToAddHullmod = true
           SalvageEntity checkAccidents
+
 
   sms_curator_greeting:
     trigger: OpenCommLink
